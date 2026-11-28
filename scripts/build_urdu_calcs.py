@@ -30,10 +30,11 @@ CSS_VER = "1"
 
 PAGES = {
     "punjab-driving-license-fee-calculator": dict(
-        title="پنجاب ڈرائیونگ لائسنس فیس کیلکولیٹر | DLIMS 2.0 اور دستک 90807",
-        desc="پنجاب ڈرائیونگ لائسنس کی تجدید، نئے، ڈپلیکیٹ اور انٹرنیشنل پرمٹ (IDP) کی تخمینی فیس معلوم کریں۔ گھر پر سہولت: محمد عثمان، دستک کوڈ 90807، ‎+92-345-5583530۔",
+        title="پنجاب ڈرائیونگ لائسنس فیس کیلکولیٹر 2026 | LTV، بائیک، HTV",
+        desc="پنجاب میں 2026 کی ڈرائیونگ اور ٹریفک لائسنس فیس معلوم کریں: کار (LTV)، موٹر سائیکل، HTV، نیا لائسنس، 1 سے 5 سال تجدید، ڈپلیکیٹ اور IDP تجدید، جرمانے سمیت۔",
         name="پنجاب ڈرائیونگ لائسنس فیس کیلکولیٹر (DLIMS 2.0)",
-        app_desc="پنجاب ڈرائیونگ لائسنس کی تجدید، نئے لائسنس، ڈپلیکیٹ لائسنس اور انٹرنیشنل ڈرائیونگ پرمٹ کی تخمینی فیس کا مفت آن لائن کیلکولیٹر، 1 سے 5 سال کی میعاد کے ساتھ۔ یہ صرف اندازہ ہے؛ حتمی سرکاری فیس (PSID) مریم کی دستک پورٹل پر بنتی ہے۔",
+        guide="calc-dl-guide-ur.html",
+        app_desc="پنجاب ڈرائیونگ لائسنس کی تجدید، نئے لائسنس، ڈپلیکیٹ لائسنس اور انٹرنیشنل ڈرائیونگ پرمٹ کی تجدید کی تخمینی فیس کا مفت آن لائن کیلکولیٹر، 1 سے 5 سال کی میعاد کے ساتھ۔ یہ صرف اندازہ ہے؛ حتمی سرکاری فیس (PSID) مریم کی دستک پورٹل پر بنتی ہے۔",
         crumb="ڈرائیونگ لائسنس فیس کیلکولیٹر",
     ),
     "punjab-car-token-tax-transfer-fee-calculator": dict(
@@ -161,6 +162,7 @@ def build(slug, p, d):
     meta("property", "og:image:alt", OG_ALT)
     meta("name", "twitter:image:alt", OG_ALT)
     meta("property", "og:locale", "ur_PK")
+    head = re.sub(r'\n\s*<link rel="alternate" hreflang="[^"]+" href="[^"]+" />', "", head)
     head = head.replace(f'<link rel="canonical" href="{en_url}" />',
                         f'<link rel="canonical" href="{ur_url}" />\n'
                         f'  <link rel="alternate" hreflang="en" href="{en_url}" />\n'
@@ -239,6 +241,20 @@ def build(slug, p, d):
     body_ref = [body]
     body = re.sub(r">[^<>]+<", nowrap, body)
     body = re.sub(r"\x00(\d+)\x00", lambda m: keep[int(m.group(1))], body)
+
+    # Hand-written Urdu SEO guide + FAQs replace the English block (with an Urdu FAQPage JSON-LD).
+    if p.get("guide"):
+        ur_blk = open(os.path.join(ROOT, "scripts", "ur_hubs", p["guide"]), encoding="utf-8").read()
+        qs = [{"@type": "Question", "name": html.unescape(re.sub(r"<[^>]+>", "", q)).strip(),
+               "acceptedAnswer": {"@type": "Answer", "text": html.unescape(re.sub(r"<[^>]+>", "", a)).strip()}}
+              for q, a in re.findall(r"<summary>(.*?)</summary>\s*<p>(.*?)</p>", ur_blk, re.S)]
+        faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "url": ur_url, "mainEntity": qs}
+        ur_blk = ur_blk.replace("    <!-- DL-FEE-GUIDE:END -->",
+                                '    <script type="application/ld+json">' + json.dumps(faq_ld, ensure_ascii=False)
+                                + "</script>\n    <!-- DL-FEE-GUIDE:END -->")
+        pat = re.compile(r"    <!-- DL-FEE-GUIDE:START.*?<!-- DL-FEE-GUIDE:END -->\n", re.S)
+        assert len(pat.findall(body)) == 1, "guide block"
+        body = pat.sub(lambda m: ur_blk, body)
 
     out_dir = os.path.join(ROOT, "ur", "calculators", "tools")
     os.makedirs(out_dir, exist_ok=True)

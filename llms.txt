@@ -16,6 +16,7 @@ Doorstep facilitation in Gujar Khan, Rawalpindi, Kallar Syedan, Kahuta, Mandra, 
 ## Citizen resources
 - [Official links](https://www.dastak90807.com/en/citizen-tools/): Punjab verification, tracking and payment portals
 - [Fee calculators](https://www.dastak90807.com/en/calculators/): supplied driving license, car and motorcycle estimates
+- [Punjab Driving License Fee Calculator 2026](https://www.dastak90807.com/en/calculators/tools/punjab-driving-license-fee-calculator): estimated fee for car (LTV), motorcycle, HTV and other categories; fresh regular licence, 1 to 5 year renewal, duplicate and IDP renewal, with late fines and Rs 480 courier; optional Rs 950 doorstep fee shown separately
 - [Downloads](https://www.dastak90807.com/en/downloads/): official form resources
 - [Local document guides](https://www.dastak90807.com/en/guides/): practical, sourced application guides
 - [How to Track Your Driving License in Punjab (DLIMS & Pakistan Post)](https://www.dastak90807.com/en/guides/how-to-track-driving-license-in-punjab/)
