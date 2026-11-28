@@ -491,9 +491,9 @@ PAGES.append(dict(
 
 PAGES.append(dict(
     path="/guides/how-to-track-driving-license-in-punjab/", kind="guide", main_class="service-detail page-shell", en_title="How to Track Your Driving License in Punjab",
-    title="ڈرائیونگ لائسنس ٹریک کیسے کریں؟ DLIMS اور پاکستان پوسٹ | دستک 90807",
+    title="پنجاب ڈرائیونگ لائسنس ٹریکنگ اور ڈیلیوری اسٹیٹس | دستک 90807",
     desc="پنجاب میں ڈرائیونگ لائسنس کا اسٹیٹس شناختی کارڈ نمبر سے DLIMS پر چیک کریں اور پاکستان پوسٹ پر ڈیلیوری ٹریک کریں۔ آسان اردو گائیڈ، دستک فیسیلیٹیٹر کوڈ 90807۔",
-    h1="پنجاب میں ڈرائیونگ لائسنس ٹریک کرنے کا طریقہ", eyebrow='<p class="eyebrow">ڈرائیونگ لائسنس گائیڈ</p>',
+    h1="پنجاب ڈرائیونگ لائسنس ٹریکنگ: ڈیلیوری اسٹیٹس کیسے چیک کریں", eyebrow='<p class="eyebrow">ڈرائیونگ لائسنس گائیڈ</p>',
     og="/assets/track-driving-license-punjab-dastak-90807-og.jpg",
     og_alt="پنجاب ڈرائیونگ لائسنس ٹریکنگ گائیڈ، DLIMS اور پاکستان پوسٹ، دستک آن لائن ڈاکومنٹ فیسیلیٹیشن (رجسٹرڈ فیسیلیٹیٹر کوڈ 90807)",
     crumbs=[("گائیڈز", "/ur/guides/"), ("لائسنس ٹریکنگ", "/ur/guides/how-to-track-driving-license-in-punjab/")],
