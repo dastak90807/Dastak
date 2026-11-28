@@ -144,9 +144,11 @@
       display: none !important;
     }
 
+    .nw, .ltr { white-space: nowrap; }
+
     .urdu-text {
-      font-family: 'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', serif;
-      line-height: 2.25;
+      font-family: 'Noto Sans Arabic', Tahoma, 'Segoe UI', sans-serif;
+      line-height: 1.9;
       direction: rtl;
     }
 
@@ -1746,7 +1748,7 @@
       ].join("");
       const _SIG_TOKENS = [
         "OTA4MDc=",
-        "MDM0NS01NTgzNTMw",
+        "MzQ1NTU4MzUzMA==",
         "ZGFzdGFrLnB1bmphYi5nb3YucGs=",
         "RGFzdGFrIE9ubGluZSBEb2N1bWVudCBGYWNpbGl0YXRpb24="
       ];
@@ -1837,19 +1839,28 @@
 
       function verifyBrandIntegrity() {
         if (brandLocked) return false;
+        // Guards ONLY the visible attribution in #dastakOfficialFooter: the 4 core Dastak 90807 tokens.
+        // Headings, FAQ, SEO text and the phone format (+92-345-... or 0345-...) can change freely.
         const footer = $("dastakOfficialFooter");
         let ok = Boolean(footer);
-        if (ok && _w.getComputedStyle) {
-          const cs = _w.getComputedStyle(footer);
-          if (cs.display === "none" || cs.visibility === "hidden" || cs.opacity === "0") ok = false;
+        if (ok) {
+          const cs = _w.getComputedStyle ? _w.getComputedStyle(footer) : null;
+          if (cs && (cs.display === "none" || cs.visibility === "hidden" || cs.opacity === "0")) ok = false;
         }
         if (ok) {
-          const txt = footer.textContent || "";
+          const raw = (footer.textContent || "").normalize("NFKC");
+          const textNorm = raw.replace(/\s+/g, " ").toLowerCase();
+          const digitsOnly = raw.replace(/\D/g, "");
           for (let i = 0; i < _SIG_TOKENS.length; i++) {
-            if (txt.indexOf(atob(_SIG_TOKENS[i])) === -1) { ok = false; break; }
+            const tok = atob(_SIG_TOKENS[i]);
+            const hit = /^\d+$/.test(tok) ? digitsOnly.indexOf(tok) !== -1 : textNorm.indexOf(tok.toLowerCase()) !== -1;
+            if (!hit) { ok = false; break; }
           }
         }
-        if (!ok) { lockCalculator(); return false; }
+        if (!ok) {
+          lockCalculator();
+          return false;
+        }
         return true;
       }
 
