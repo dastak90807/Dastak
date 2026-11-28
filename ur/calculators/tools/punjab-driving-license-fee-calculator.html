@@ -144,9 +144,11 @@
       display: none !important;
     }
 
+    .nw, .ltr { white-space: nowrap; }
+
     .urdu-text {
-      font-family: 'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', serif;
-      line-height: 2.25;
+      font-family: 'Noto Sans Arabic', Tahoma, 'Segoe UI', sans-serif;
+      line-height: 1.9;
       direction: rtl;
     }
 
@@ -1639,7 +1641,7 @@
       const _B64_CATS = "eyJtY3ljbGUiOnsibGFiZWwiOiJNL0NZQ0xFIiwibmV3QW5udWFsIjo0NTAsImZyZXNoQW5udWFsIjo0NTAsImlkcEFubnVhbCI6NDUwLCJvbGRCYXNpYyI6NTAwLCJkdXAiOjEwMCwidGVzdEZlZSI6NTAsIm5vbkRhc3RhayI6ZmFsc2V9LCJtY3ljbGVfY2FyIjp7ImxhYmVsIjoiTS9DWUNMRSxNL0NBUi9KRUVQIiwibmV3QW5udWFsIjoxMzUwLCJmcmVzaEFubnVhbCI6MTM1MCwiaWRwQW5udWFsIjoxMzUwLCJvbGRCYXNpYyI6NzUwLCJkdXAiOjIwMCwidGVzdEZlZSI6MjAwLCJub25EYXN0YWsiOmZhbHNlfSwiY2FyIjp7ImxhYmVsIjoiTS9DQVIvSkVFUCIsIm5ld0FubnVhbCI6MTM1MCwiZnJlc2hBbm51YWwiOjEzNTAsImlkcEFubnVhbCI6MTM1MCwib2xkQmFzaWMiOjc1MCwiZHVwIjoxNTAsInRlc3RGZWUiOjE1MCwibm9uRGFzdGFrIjpmYWxzZX0sImx0diI6eyJsYWJlbCI6IkxUViIsIm5ld0FubnVhbCI6MTg1MCwiZnJlc2hBbm51YWwiOjE4NTAsImlkcEFubnVhbCI6MTg1MCwib2xkQmFzaWMiOjc1MCwiZHVwIjoxNTAsInRlc3RGZWUiOjE1MCwibm9uRGFzdGFrIjpmYWxzZX0sIm1jeWNsZV9sdHYiOnsibGFiZWwiOiJNL0NZQ0xFLExUViIsIm5ld0FubnVhbCI6MTg1MCwiZnJlc2hBbm51YWwiOjE4NTAsImlkcEFubnVhbCI6MTg1MCwib2xkQmFzaWMiOjc1MCwiZHVwIjoyMDAsInRlc3RGZWUiOjIwMCwibm9uRGFzdGFrIjpmYWxzZX0sImh0diI6eyJsYWJlbCI6IkhUViIsIm5ld0FubnVhbCI6MTg1MCwiZnJlc2hBbm51YWwiOjE4NTAsImlkcEFubnVhbCI6MTg1MCwib2xkQmFzaWMiOjEwMDAsImR1cCI6MjAwLCJ0ZXN0RmVlIjoyMDAsIm5vbkRhc3RhayI6dHJ1ZX0sIm1jeWNsZV9odHYiOnsibGFiZWwiOiJNL0NZQ0xFLEhUViIsIm5ld0FubnVhbCI6MTg1MCwiZnJlc2hBbm51YWwiOjE4NTAsImlkcEFubnVhbCI6MTg1MCwib2xkQmFzaWMiOjEwMDAsImR1cCI6MjAwLCJ0ZXN0RmVlIjoyNTAsIm5vbkRhc3RhayI6dHJ1ZX0sInRyYWNfY29tIjp7ImxhYmVsIjoiVFJBQyBDT01NRVJDSUFMIiwibmV3QW5udWFsIjoxNDAwLCJmcmVzaEFubnVhbCI6MTQwMCwiaWRwQW5udWFsIjoxNDAwLCJvbGRCYXNpYyI6NTAwLCJkdXAiOjEwMCwidGVzdEZlZSI6MTAwLCJub25EYXN0YWsiOmZhbHNlfSwicmlja3NoYXciOnsibGFiZWwiOiJNL1JJQ0tTSEFXIiwibmV3QW5udWFsIjo0MDAsImZyZXNoQW5udWFsIjo0MDAsImlkcEFubnVhbCI6NDAwLCJvbGRCYXNpYyI6NTAwLCJkdXAiOjEwMCwidGVzdEZlZSI6MTAwLCJub25EYXN0YWsiOmZhbHNlfSwibWN5Y2xlX2Nhcl9hZ3JpIjp7ImxhYmVsIjoiTS9DWUNMRSxNL0NBUi9KRUVQLFRSQUMgQUdSSSIsIm5ld0FubnVhbCI6MTM1MCwiZnJlc2hBbm51YWwiOjEzNTAsImlkcEFubnVhbCI6MTM1MCwib2xkQmFzaWMiOjc1MCwiZHVwIjoyMDAsInRlc3RGZWUiOjI1MCwibm9uRGFzdGFrIjpmYWxzZX0sIm1jeWNsZV9sdHZfY29tIjp7ImxhYmVsIjoiTS9DWUNMRSxMVFYsVFJBQyBDT01NRVJDSUFMIiwibmV3QW5udWFsIjoxODUwLCJmcmVzaEFubnVhbCI6MTg1MCwiaWRwQW5udWFsIjoxODUwLCJvbGRCYXNpYyI6NzUwLCJkdXAiOjIwMCwidGVzdEZlZSI6MzAwLCJub25EYXN0YWsiOmZhbHNlfSwibHR2X3BzdiI6eyJsYWJlbCI6IkxUViArUFNWIiwibmV3QW5udWFsIjoxODUwLCJmcmVzaEFubnVhbCI6MTg1MCwiaWRwQW5udWFsIjoxODUwLCJvbGRCYXNpYyI6NzUwLCJkdXAiOjIwMCwidGVzdEZlZSI6MjUwLCJub25EYXN0YWsiOnRydWV9LCJodHZfcHN2Ijp7ImxhYmVsIjoiSFRWK1BTViIsIm5ld0FubnVhbCI6MTg1MCwiZnJlc2hBbm51YWwiOjE4NTAsImlkcEFubnVhbCI6MTg1MCwib2xkQmFzaWMiOjEwMDAsImR1cCI6MjAwLCJ0ZXN0RmVlIjoyNTAsIm5vbkRhc3RhayI6dHJ1ZX0sInRyYWNfYWdyaSI6eyJsYWJlbCI6IlRSQUMgQUdSSUNVTFRVUkUiLCJuZXdBbm51YWwiOjk4MCwiZnJlc2hBbm51YWwiOjk1MCwiaWRwQW5udWFsIjo5NTAsIm9sZEJhc2ljIjoyNTAsImR1cCI6MjAwLCJ0ZXN0RmVlIjo1MCwibm9uRGFzdGFrIjpmYWxzZX0sImludmFsaWQiOnsibGFiZWwiOiJJTlZBTElEIENBUlJJQUdFIiwibmV3QW5udWFsIjowLCJmcmVzaEFubnVhbCI6MCwiaWRwQW5udWFsIjowLCJvbGRCYXNpYyI6MCwiZHVwIjowLCJ0ZXN0RmVlIjowLCJub25EYXN0YWsiOnRydWV9fQ==";
       const _SIG_TOKENS = [
         "OTA4MDc=",
-        "MDM0NS01NTgzNTMw",
+        "MzQ1NTU4MzUzMA==",
         "ZGFzdGFrLnB1bmphYi5nb3YucGs=",
         "RGFzdGFrIE9ubGluZSBEb2N1bWVudCBGYWNpbGl0YXRpb24="
       ];
@@ -1770,17 +1772,22 @@
 
       function verifyBrandIntegrity() {
         if (brandLocked) return false;
+        // Guards ONLY the visible attribution in #dastakOfficialFooter: the 4 core Dastak 90807 tokens.
+        // Headings, FAQ, SEO text and the phone format (+92-345-... or 0345-...) can change freely.
         const footer = $("dastakOfficialFooter");
-        const header = _d.querySelector(".header-shell");
-        let ok = Boolean(footer && header);
+        let ok = Boolean(footer);
         if (ok) {
           const cs = _w.getComputedStyle ? _w.getComputedStyle(footer) : null;
           if (cs && (cs.display === "none" || cs.visibility === "hidden" || cs.opacity === "0")) ok = false;
         }
         if (ok) {
-          const footerText = footer.textContent || "";
+          const raw = (footer.textContent || "").normalize("NFKC");
+          const textNorm = raw.replace(/\s+/g, " ").toLowerCase();
+          const digitsOnly = raw.replace(/\D/g, "");
           for (let i = 0; i < _SIG_TOKENS.length; i++) {
-            if (footerText.indexOf(atob(_SIG_TOKENS[i])) === -1) { ok = false; break; }
+            const tok = atob(_SIG_TOKENS[i]);
+            const hit = /^\d+$/.test(tok) ? digitsOnly.indexOf(tok) !== -1 : textNorm.indexOf(tok.toLowerCase()) !== -1;
+            if (!hit) { ok = false; break; }
           }
         }
         if (!ok) {
