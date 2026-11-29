@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "include": ["/*"],
+  "exclude": [
+    "/assets/*",
+    "/forms/*",
+    "/favicon.ico",
+    "/robots.txt",
+    "/sitemap.xml",
+    "/llms.txt",
+    "/site.webmanifest",
+    "/7312e74bc29b4df2b686709c2c2ee0e6.txt",
+    "/09b8b0205e6f4b2788c683e34f72bca8.txt",
+    "/mywot9b1c61eb0f80bfe4ee04.html"
+  ]
+}
