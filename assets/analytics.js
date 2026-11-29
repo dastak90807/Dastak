@@ -7,6 +7,12 @@
   if (window.__dastakAnalytics) return;
   window.__dastakAnalytics = true;
 
+  // Count real visitors only: the live website, not preview copies or local tests,
+  // and not Google's PageSpeed / Lighthouse robots (they inflate visitor numbers).
+  const LIVE_HOSTS = ['www.dastak90807.com', 'dastak90807.com'];
+  if (!LIVE_HOSTS.includes(location.hostname)) return;
+  if (/Chrome-Lighthouse|Google Page Speed Insights|PTST|HeadlessChrome/i.test(navigator.userAgent)) return;
+
   const MEASUREMENT_ID = 'G-1HYLLE98MM';
 
   window.dataLayer = window.dataLayer || [];

@@ -24,7 +24,7 @@
   if (!window.__dastakAnalytics) {
     const analytics = document.createElement('script');
     analytics.defer = true;
-    analytics.src = '/assets/analytics.js?v=2';
+    analytics.src = '/assets/analytics.js?v=3';
     document.head.appendChild(analytics);
   }
 
