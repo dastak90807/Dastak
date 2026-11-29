@@ -700,7 +700,7 @@ _EL_CALC = "/ur/calculators/tools/punjab-driving-license-fee-calculator"
 
 PAGES.append(dict(
     path="/guides/punjab-e-license-download/", kind="guide", main_class="service-detail page-shell", en_title="Punjab e-License Download",
-    faq_h2="پنجاب ای لائسنس ڈاؤن لوڈ: اکثر پوچھے جانے والے سوالات", date="2026-11-29", css=["/assets/guide-extras.css?v=2"], meta="شائع: 29 نومبر 2026 · تحریر: محمد عثمان، رجسٹرڈ فیسیلیٹیٹر",
+    faq_h2="پنجاب ای لائسنس ڈاؤن لوڈ: اکثر پوچھے جانے والے سوالات", date="2026-11-29", css=["/assets/guide-extras.css?v=3"], meta="شائع: 29 نومبر 2026 · تحریر: محمد عثمان، رجسٹرڈ فیسیلیٹیٹر",
     title="پنجاب ای لائسنس ڈاؤن لوڈ: DLIMS ای ڈرائیونگ لائسنس | دستک",
     desc="DLIMS سے پنجاب ای لائسنس (ای ڈرائیونگ لائسنس) شناختی کارڈ اور تاریخ پیدائش سے ڈاؤن لوڈ کریں، کیو آر کوڈ سے تصدیق کریں اور عام مسائل حل کریں۔ مفت گائیڈ۔",
     h1="پنجاب ای لائسنس ڈاؤن لوڈ: DLIMS سے ای ڈرائیونگ لائسنس کا طریقہ", eyebrow='<p class="eyebrow">ڈرائیونگ لائسنس گائیڈ · مفت معلومات</p>',
