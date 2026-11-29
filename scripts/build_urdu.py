@@ -713,7 +713,7 @@ def _ll_top(b):
     return b.replace(k, '</div>' + _LL_CTA_TOP + '\n<nav class="guide-contents', 1).replace("<!--IMG_STEPS_UR-->", _LL_IMG_STEPS).replace("<!--IMG_TIPS_UR-->", _LL_IMG_TIPS)
 
 _LL_IMG_STEPS = '<figure class="guide-figure"><img src="/assets/learner-license-punjab-steps-dastak-90807.webp" width="1200" height="668" loading="lazy" decoding="async" alt="پنجاب میں لرنر پرمٹ سے ڈرائیونگ لائسنس تک 5 مراحل کا انفوگرافک: لرنر پرمٹ کی درخواست، 42 دن پریکٹس، سائن ٹیسٹ، روڈ ٹیسٹ، ڈرائیونگ لائسنس، دستک 90807"></figure>'
-_LL_IMG_TIPS = ""
+_LL_IMG_TIPS = '<figure class="guide-figure"><img src="/assets/learner-license-punjab-driving-test-tips-dastak-90807.webp" width="1186" height="661" loading="lazy" decoding="async" alt="ہیلمٹ پہنے نوجوان موٹر سائیکل سوار ڈرائیونگ ٹیسٹ کی پریکٹس کر رہا ہے، پنجاب ڈرائیونگ ٹیسٹ پاس کرنے کی 3 تجاویز: ٹریفک نشانات سیکھیں، 42 دن پریکٹس کریں، ہیلمٹ پہنیں، دستک 90807"></figure>'
 
 PAGES.append(dict(
     path="/guides/learner-license-punjab-online/", kind="guide", main_class="service-detail page-shell", en_title="Learner License Punjab Online",
