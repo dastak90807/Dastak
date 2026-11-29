@@ -712,7 +712,7 @@ def _ll_top(b):
     assert b.count(k) == 1
     return b.replace(k, '</div>' + _LL_CTA_TOP + '\n<nav class="guide-contents', 1).replace("<!--IMG_STEPS_UR-->", _LL_IMG_STEPS).replace("<!--IMG_TIPS_UR-->", _LL_IMG_TIPS)
 
-_LL_IMG_STEPS = ""
+_LL_IMG_STEPS = '<figure class="guide-figure"><img src="/assets/learner-license-punjab-steps-dastak-90807.webp" width="1200" height="668" loading="lazy" decoding="async" alt="پنجاب میں لرنر پرمٹ سے ڈرائیونگ لائسنس تک 5 مراحل کا انفوگرافک: لرنر پرمٹ کی درخواست، 42 دن پریکٹس، سائن ٹیسٹ، روڈ ٹیسٹ، ڈرائیونگ لائسنس، دستک 90807"></figure>'
 _LL_IMG_TIPS = ""
 
 PAGES.append(dict(
