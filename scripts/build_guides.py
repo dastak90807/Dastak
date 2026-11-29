@@ -11,7 +11,7 @@ data = json.load(open(os.path.join(ROOT, 'assets/guides.json'), encoding='utf-8'
 guides = sorted(data['guides'], key=lambda g: g['date'], reverse=True)  # stable: ties keep list order
 e = lambda s: html.escape(s, quote=True)
 def card(g, home):
-    href = ('guides/%s/index.html' if home else '%s/index.html') % g['slug']
+    href = ('guides/%s/' if home else '%s/') % g['slug']  # clean folder URL (no index.html redirect)
     ga = 'home_guide_click' if home else 'guide_read'
     if g.get('thumb'):
         media = '<div class="guide-illustration has-thumb"><img src="/assets/%s" width="%d" height="%d" loading="lazy" decoding="async" alt="%s"></div>' % (g['thumb'], g['thumb_w'], g['thumb_h'], e(g['thumb_alt']))
