@@ -1221,23 +1221,23 @@ PHASE5_PAGES.append("/faqs/")
 PAGES.append(dict(
     path="/disclaimer/", kind="page", en_title="Disclaimer",
     title="ڈسکلیمر | دستک 90807",
-    desc="دستک 90807 ایک آزاد فیسیلیٹیشن سروس ہے، سرکاری دفتر یا ویب سائٹ نہیں۔ فیس سرکاری سسٹم بناتا ہے۔ منظوری یا وقت کی کوئی ضمانت نہیں۔",
+    desc="دستک 90807 ایک آزاد رجسٹرڈ سٹیزن فیسیلیٹیٹر (کوڈ 90807) ہے، کوئی سرکاری محکمہ یا سرکاری پورٹل نہیں۔ فیس کے اندازے اور گائیڈز صرف رہنمائی ہیں۔",
     h1="ڈسکلیمر", og="/assets/dastak-online-document-facilitation-punjab-og.jpg?v=1",
-    crumbs=[("ڈسکلیمر", "/ur/disclaimer/")], faqs=[]))
+    crumbs=[("ڈسکلیمر", "/ur/disclaimer/")], faqs=[], date="2026-11-29"))
 PHASE5_PAGES.append("/disclaimer/")
 PAGES.append(dict(
-    path="/privacy/", kind="page", en_title="Privacy",
+    path="/privacy/", kind="page", en_title="Privacy Policy",
     title="پرائیویسی پالیسی | دستک 90807",
-    desc="آپ کی دستاویزات صرف آپ کی درخواست کے لیے استعمال ہوتی ہیں اور کام مکمل ہوتے ہی ڈیلیٹ کر دی جاتی ہیں۔ ہم کبھی پاس ورڈ یا OTP نہیں مانگتے۔",
+    desc="دستک 90807 آپ کی دستاویزات اور رابطے کی معلومات کیسے استعمال کرتا ہے، انہیں کب تک رکھتا ہے، اور یہ ویب سائٹ کون سے اینالیٹکس ٹولز اور کوکیز استعمال کرتی ہے۔",
     h1="پرائیویسی پالیسی", og="/assets/dastak-online-document-facilitation-punjab-og.jpg?v=1",
-    crumbs=[("پرائیویسی پالیسی", "/ur/privacy/")], faqs=[]))
+    crumbs=[("پرائیویسی پالیسی", "/ur/privacy/")], faqs=[], date="2026-11-29"))
 PHASE5_PAGES.append("/privacy/")
 PAGES.append(dict(
-    path="/terms/", kind="page", en_title="Terms",
-    title="شرائط | دستک 90807",
-    desc="دستک 90807 کی خدمات کی شرائط: فیس اور رقم کی واپسی، کوئی ضمانت نہیں، اور آپ کی ذمہ داری۔ رجسٹرڈ فیسیلیٹیٹر کوڈ 90807۔",
-    h1="شرائط", og="/assets/dastak-online-document-facilitation-punjab-og.jpg?v=1",
-    crumbs=[("شرائط", "/ur/terms/")], faqs=[]))
+    path="/terms/", kind="page", en_title="Terms & Conditions",
+    title="شرائط و ضوابط | دستک 90807",
+    desc="دستک 90807 کی شرائط و ضوابط: بکنگ کا طریقہ، PSID کے ذریعے فیس کی ادائیگی، رقم کی واپسی اور منسوخی، پراسیسنگ کا وقت اور آپ کی ذمہ داری۔",
+    h1="شرائط و ضوابط", og="/assets/dastak-online-document-facilitation-punjab-og.jpg?v=1",
+    crumbs=[("شرائط و ضوابط", "/ur/terms/")], faqs=[], date="2026-11-29"))
 PHASE5_PAGES.append("/terms/")
 
 
