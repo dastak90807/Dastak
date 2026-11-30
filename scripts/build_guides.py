@@ -21,11 +21,12 @@ def card(g, home):
             '<h3><a data-ga-event="%s" href="%s">%s</a></h3><p>%s</p><a data-ga-event="%s" class="btn y" href="%s">Read guide <span aria-hidden="true">↗</span></a></div></article>'
             % (g['category'], media, e(g['eyebrow']), ga, href, e(g['title']), e(g['summary']), ga, href))
 import datetime
-CAT = {'driving':'Driving License','vehicle':'Vehicle & Excise','police':'Police','civil':'Domicile & Civil'}
+CAT = {'driving':'Driving License','vehicle':'Vehicle & Excise','police':'Police','civil':'Domicile & Civil','dastak':'Dastak'}
 REL = {'driving':[('Service page','/en/services/renewal-of-regular-license/'),('Fee calculator','/en/calculators/tools/punjab-driving-license-fee-calculator')],
        'vehicle':[('Token Tax service','/en/services/token-tax/'),('Fee calculator','/en/calculators/tools/punjab-car-token-tax-transfer-fee-calculator')],
        'police':[('Service page','/en/services/character-certificate/')],
-       'civil':[('Service page','/en/services/domicile-certificate/')]}
+       'civil':[('Service page','/en/services/domicile-certificate/')],
+       'dastak':[('How it works','/en/how-it-works/'),('Fee calculator','/en/calculators/')]}
 def fdate(d): 
     x = datetime.date.fromisoformat(d); return '%d %s %d' % (x.day, x.strftime('%b'), x.year)
 def card2(g, feat=False):
