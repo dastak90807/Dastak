@@ -39,3 +39,10 @@ html[dir="rtl"] .cb2 .cb-t small .cb-dot{margin-right:0;margin-left:6px}
 html[dir="rtl"] .cb2 .cb-ur{text-align:left}
 html[dir="rtl"] .cb2 .cb-go svg{transform:scaleX(-1)}
 html[dir="rtl"] .cb2 .cb-t{overflow:hidden}html[dir="rtl"] .cb2 .cb-t b{white-space:normal;font-size:14.5px}
+
+/* Phones: on the homepage the chat button appears only after scrolling past the hero (class set by chatbot.js) */
+@media(max-width:800px){body.cb-home:not(.cb-scrolled):not(.cb-open) .cb-btn{opacity:0;visibility:hidden;pointer-events:none}body.cb-home .cb-btn{transition:opacity .25s ease,visibility .25s}}
+@media(max-width:800px) and (prefers-reduced-motion:reduce){body.cb-home .cb-btn{transition:none}}
+/* Bottom bar on phones: Call uses the green outline style (green = WhatsApp, green outline = Call) */
+.bar .btn.y[href^="tel:"]{background:#fff;color:var(--g);border:2px solid var(--g)}
+.bar .btn.y[href^="tel:"]:hover{background:var(--mint)}

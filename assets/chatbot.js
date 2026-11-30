@@ -100,7 +100,7 @@ var S=UR?{ask:'سوال پوچھیں',close:'✕ بند کریں',title:'دست�
  :{ask:'Ask a question',close:'✕ Close chat',title:'Ask Dastak 90807',sub:'Automated help · instant',wa:'WhatsApp',closeA:'Close chat',note:'Automated helper, not a government service. ',noteB:'Never type your CNIC, passwords or OTPs.',lab:'Your question',ph:'Type your question…',send:'Send',ft:'Registered Facilitator Code 90807 · Independent service',hi:'Assalam o Alaikum! What do you need help with? Tap a button or type your question.',hiEn:'',waMsg:'Assalam o Alaikum. I have a question.'};
 function init(){
  if(document.getElementById('cbp'))return;
- var css=document.createElement('link');css.rel='stylesheet';css.href='/assets/chatbot.css?v=2';document.head.appendChild(css);
+ var css=document.createElement('link');css.rel='stylesheet';css.href='/assets/chatbot.css?v=3';document.head.appendChild(css);
  var btn=el('button','cb-btn',S.ask);btn.type='button';btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-controls','cbp');
  var p=el('div','cb-p cb2');p.id='cbp';p.setAttribute('role','dialog');p.setAttribute('aria-label',S.title);p.hidden=true;
  var h=el('div','cb-h');var av=el('span','cb-av');av.innerHTML=ICON;h.appendChild(av);
@@ -134,6 +134,8 @@ function init(){
   if(o){ga('chat_open');if(!log.children.length){add('b',S.hi);var ur=el('span','cb-ur',UR?S.hiEn:'سوال لکھیں یا نیچے بٹن دبائیں');if(UR){ur.lang='en';ur.dir='ltr';}else{ur.lang='ur';ur.dir='rtl';}log.lastChild.appendChild(ur);}if(window.matchMedia&&window.matchMedia('(pointer:fine)').matches)i.focus();}else btn.focus();}
  btn.addEventListener('click',function(){open(p.hidden);});x.addEventListener('click',function(){open(false);});
  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!p.hidden)open(false);});
+ // Homepage only: on phones the chat button waits until the visitor scrolls past the hero (CSS in chatbot.css)
+ if(document.querySelector('main.home')){document.body.classList.add('cb-home');var cbS=function(){document.body.classList.toggle('cb-scrolled',window.scrollY>400);};cbS();window.addEventListener('scroll',cbS,{passive:true});}
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
