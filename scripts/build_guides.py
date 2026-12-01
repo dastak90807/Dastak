@@ -87,6 +87,13 @@ def main():
         if SITE + u not in ll: bad.append('llms.txt missing ' + u)
         if u not in si: bad.append('search-index.json missing ' + u)
         if g.get('thumb') and not os.path.exists(os.path.join(ROOT, 'assets', g['thumb'])): bad.append('missing thumb ' + g['thumb'])
+        page = os.path.join(ROOT, 'en/guides/%s/index.html' % g['slug'])
+        if os.path.exists(page):
+            head = rd('en/guides/%s/index.html' % g['slug']).split('</head>')[0]
+            ur = '/ur/guides/%s/' % g['slug']
+            for lang, href in (('en', u), ('ur', ur), ('x-default', u)):
+                if '<link rel="alternate" hreflang="%s" href="%s%s">' % (lang, SITE, href) not in head:
+                    bad.append('hreflang %s missing on %s' % (lang, u))
     print('\n'.join(bad) if bad else 'check OK: all guides in sitemap, llms.txt, search index; files exist')
     sys.exit(1 if bad else 0)
 main()
