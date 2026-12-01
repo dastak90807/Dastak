@@ -114,7 +114,7 @@ function init(){
   var b=c[3]?el('button','cb-chip'):el('a','cb-chip cb-chip-w');
   if(c[3])b.type='button';else{b.href=wa(S.waMsg);b.rel='noopener';}
   if(c[0]){var ic=el('span','cb-ic',c[0]);ic.setAttribute('aria-hidden','true');b.appendChild(ic);}
-  var tx=el('span','cb-ct');if(UR){tx.appendChild(el('b','',c[2]));}else{tx.appendChild(el('b','',c[1]));var u=el('small','',c[2]);u.lang='ur';u.dir='rtl';tx.appendChild(u);}b.appendChild(tx);
+  var tx=el('span','cb-ct');if(UR){tx.appendChild(el('b','',c[2]));}else{tx.appendChild(el('b','',c[1]));tx.appendChild(document.createTextNode(' '));var u=el('small','',c[2]);u.lang='ur';u.dir='rtl';tx.appendChild(u);}b.appendChild(tx);
   b.addEventListener('click',function(){ga(c[3]?'chat_quick_tap':'chat_whatsapp_handoff',{tool_name:c[1]});if(c[3])send(c[3],c[1]);});
   chips.appendChild(b);
  });
