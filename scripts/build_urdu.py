@@ -1495,10 +1495,11 @@ HOME_GUIDES = ('<section class="wrap guides ur-home-guides" id="guides"><p class
 HOME_BODY = (
     '<section class="hero"><div class="wrap two"><div>'
     f'<span class="chip">رجسٹرڈ فیسیلیٹیٹر · مریم کی دستک · کوڈ {CODE}</span>'
-    '<h1>دستک آن لائن ڈاکومنٹ فیسیلیٹیشن <span>پورے پنجاب میں آن لائن · گوجرخان اور راولپنڈی میں گھر کی دہلیز پر</span></h1>'
-    '<p class="hero-tagline">گھر بیٹھے اپلائی کریں، دفتر جانے کی ضرورت نہیں۔</p>'
-    f'<p class="lead">پولیس، ڈرائیونگ لائسنس، گاڑی اور ڈومیسائل جیسی سرکاری خدمات کے لیے پنجاب میں کہیں سے بھی گھر بیٹھے اپلائی کریں، رجسٹرڈ فیسیلیٹیٹر محمد عثمان (کوڈ {CODE}) کے ساتھ۔ '
-    'گوجرخان اور راولپنڈی میں گھر پر وزٹ۔ <a href="#verify">تصدیق کیسے کریں؟</a></p>'
+    '<h1>دستک آن لائن ڈاکومنٹ فیسیلیٹیشن <span>آپ کی دستاویزات، گھر بیٹھے</span></h1>'
+    f'<p class="hero-services">ڈرائیونگ لائسنس، پولیس سرٹیفیکیٹ، گاڑی ٹرانسفر اور <a href="/ur/services/">دستک کی دیگر خدمات {ARROW}</a></p>'
+    '<p class="hero-coverage">پورے پنجاب اور بیرونِ ملک آن لائن · گوجرخان اور راولپنڈی میں گھر کی دہلیز پر</p>'
+    '<p class="lead">لمبی قطاروں اور دفتروں کے غیر ضروری چکروں سے بچیں۔ رجسٹرڈ فیسیلیٹیٹر محمد عثمان سارا کام شروع سے آخر تک خود کرتے ہیں اور واٹس ایپ یا دستک ایپ پر ہر اپ ڈیٹ دیتے ہیں۔ '
+    '<a href="#verify">تصدیق کیسے کریں؟</a></p>'
     f'<div class="row"><a class="btn g" data-ga-event="hero_whatsapp_click" href="{wa_link("دستک سروس میں رہنمائی")}">واٹس ایپ: {PHONE}</a>'
     f'<a class="btn y hero-calc" data-ga-event="hero_calculator_click" href="#fee-calculators">فیس معلوم کریں {ARROW}</a>'
     f'<a class="btn o hero-call" data-ga-event="hero_call_click" href="tel:+923455583530">{HP["call"]}کال کریں {PHONE}</a></div></div>'
@@ -1523,7 +1524,7 @@ HOME_BODY = HOME_BODY.replace("سرٹیفیکیٹ", "سرٹیفیکیٹ").replac
 
 PAGES.append(dict(
     path="/", kind="hub", raw=True, main_class="home home-ur", en_title="Home",
-    css=["/assets/home-wide.css", "/assets/home-refinement.css?v=20261126a", "/assets/guide-cards.css?v=1"], js=["/assets/home-refinement.js?v=third1"],
+    css=["/assets/home-wide.css", "/assets/home-refinement.css?v=20261126a", "/assets/guide-cards.css?v=1", "/assets/hero-lines.css?v=1"], js=["/assets/home-refinement.js?v=third1"],
     title="دستک 90807 | گھر بیٹھے سرکاری دستاویزات، گوجرخان اور پنجاب",
     desc="ڈرائیونگ لائسنس، پولیس کریکٹر سرٹیفیکیٹ، گاڑی کی منتقلی، ٹوکن ٹیکس اور ڈومیسائل میں گھر بیٹھے مدد۔ مریم کی دستک فیسیلیٹیٹر کوڈ 90807۔ واٹس ایپ ‎+92-345-5583530۔",
     h1="دستک آن لائن ڈاکومنٹ فیسیلیٹیشن", og="/assets/dastak-online-document-facilitation-punjab-og.jpg",

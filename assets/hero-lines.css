@@ -1,0 +1,6 @@
+/* Homepage hero: services line + coverage line (loaded only on /en/ and /ur/) */
+.home .hero .hero-services{font-size:clamp(1.05rem,1.8vw,1.35rem);font-weight:700;color:var(--g);margin:14px 0 6px;line-height:1.45;text-align:start}
+.home .hero .hero-services a{color:var(--dg);text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.home .hero .hero-services .btn-arrow{width:14px;height:14px;vertical-align:-1px}
+.home .hero .hero-coverage{font-size:clamp(.95rem,1.4vw,1.05rem);font-weight:600;color:var(--ink);opacity:.85;margin:0 0 14px;text-align:start}
+@media(min-width:900px){.home .hero .hero-services,.home .hero .hero-coverage,.home .hero .lead{max-width:520px}}
