@@ -4,3 +4,6 @@
 .home .hero .hero-services .btn-arrow{width:14px;height:14px;vertical-align:-1px}
 .home .hero .hero-coverage{font-size:clamp(.95rem,1.4vw,1.05rem);font-weight:600;color:var(--ink);opacity:.85;margin:0 0 14px;text-align:start}
 @media(min-width:900px){.home .hero .hero-services,.home .hero .hero-coverage,.home .hero .lead{max-width:520px}}
+/* Urdu desktop: soften only the photo's inner edge into the hero background (urdu-rtl.css turns the mask off), and let the Urdu lines use the full text column */
+@media(min-width:981px){html[dir="rtl"] body .home .hero .art img{-webkit-mask-image:linear-gradient(270deg,transparent 0%,rgba(0,0,0,.55) 7%,#000 16%);mask-image:linear-gradient(270deg,transparent 0%,rgba(0,0,0,.55) 7%,#000 16%)}
+html[dir="rtl"] .home .hero .hero-services,html[dir="rtl"] .home .hero .hero-coverage,html[dir="rtl"] .home .hero .lead{max-width:none}}
