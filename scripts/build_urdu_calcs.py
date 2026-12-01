@@ -25,7 +25,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = "https://www.dastak90807.com"
 DICT_FILE = os.path.join(ROOT, "scripts", "ur_hubs", "calculator-tools.json")
-JS_VER = "1"
+JS_VER = "2"
 CSS_VER = "1"
 
 PAGES = {
@@ -125,8 +125,8 @@ def jsonld(slug, p):
         "offers": {"@type": "Offer", "price": "0", "priceCurrency": "PKR"},
         "areaServed": [{"@type": "City", "name": "Gujar Khan"}, {"@type": "City", "name": "Rawalpindi"},
                        {"@type": "AdministrativeArea", "name": "Punjab"}],
-        "provider": {"@type": "ProfessionalService", "name": "Dastak Online Document Facilitation",
-                     "url": BASE, "telephone": "+92-345-5583530"},
+        "provider": {"@type": "LocalBusiness", "@id": f"{BASE}/#org",
+                     "name": "Dastak Online Document Facilitation"},
     }
     crumbs = {
         "@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
