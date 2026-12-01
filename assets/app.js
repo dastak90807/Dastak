@@ -24,6 +24,22 @@
 
 document.querySelectorAll('.announcement-toggle').forEach((toggle) => {
   const announcement = toggle.closest('.top');
+  // The page HTML holds the notice once; the scrolling loop needs 4 copies, made here.
+  const track = announcement.querySelector('.announcement-track');
+  const first = track && track.querySelector('.announcement-message');
+  if (!first) return;
+  for (let i = track.querySelectorAll('.announcement-message').length; i < 4; i += 1) {
+    const copy = first.cloneNode(true);
+    copy.classList.add('announcement-copy');
+    copy.setAttribute('aria-hidden', 'true');
+    copy.querySelectorAll('a').forEach((link) => {
+      const span = document.createElement('span');
+      span.className = 'gold';
+      span.textContent = link.textContent;
+      link.replaceWith(span);
+    });
+    track.appendChild(copy);
+  }
   const pauseLabel = toggle.getAttribute('aria-label');
   const resumeLabel = toggle.dataset.resumeLabel || pauseLabel.replace('Pause ', 'Resume ');
   toggle.hidden = false;

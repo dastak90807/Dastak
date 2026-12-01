@@ -1,6 +1,13 @@
 (() => {
   const loader = document.getElementById('dastak-loader');
   if (!loader || window.self !== window.top) return;
+  // Screen-reader status text lives here, not in the page HTML, so crawlers don't read it as page content.
+  if (!loader.querySelector('.dastak-loader-status')) {
+    const status = document.createElement('span');
+    status.className = 'dastak-loader-status';
+    status.textContent = (document.documentElement.lang || '').toLowerCase().startsWith('ur') ? 'صفحہ لوڈ ہو رہا ہے…' : 'Loading page…';
+    loader.prepend(status);
+  }
   let showTimer;
   let hideTimer;
   let safetyTimer;
@@ -27,13 +34,13 @@
     initial = firstArrival;
     if (firstArrival) activate();
     else showTimer = setTimeout(activate, 150);
-    safetyTimer = setTimeout(hide, firstArrival ? 600 : 3500);
+    safetyTimer = setTimeout(hide, firstArrival ? 350 : 3500);
   };
   const ready = () => {
     clearTimeout(hideTimer);
     if (!initial) return hide();
     // A short first-visit introduction; never delay navigation or page rendering.
-    hideTimer = setTimeout(hide, Math.max(0, 450 - (performance.now() - shownAt)));
+    hideTimer = setTimeout(hide, Math.max(0, 300 - (performance.now() - shownAt)));
   };
   let firstVisit = true;
   try {
