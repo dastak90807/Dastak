@@ -904,7 +904,7 @@ PAGES.append(dict(
 _AB = "/ur/guides/punjab-driving-license-renewal-from-abroad/"
 _AB_IMG = "/assets/punjab-driving-license-renewal-from-abroad-overseas-pakistanis-dastak-90807"
 _AB_STEPS_ALT = "بیرون ملک سے پنجاب ڈرائیونگ لائسنس کی تجدید کے 4 مراحل: دستاویزات بھیجنا، تصویر اور شناختی کارڈ، PSID ادائیگی اور پنجاب میں اہلِ خانہ کو کارڈ کی ترسیل، دستک آن لائن ڈاکومنٹ فیسیلیٹیشن (کوڈ 90807)"
-_AB_HERO_ALT = "بیرون ملک مقیم پاکستانی دستک ایپ کے ذریعے پنجاب ڈرائیونگ لائسنس آن لائن رینیو کر رہا ہے، گوجرخان اور راولپنڈی میں دستک آن لائن ڈاکومنٹ فیسیلیٹیشن (رجسٹرڈ فیسیلیٹیٹر کوڈ 90807)"
+_AB_HERO_ALT = "بیرون ملک مقیم پاکستانی سرکاری دستک ایپ کے ذریعے پنجاب ڈرائیونگ لائسنس آن لائن رینیو کر رہا ہے، دستک آن لائن ڈاکومنٹ فیسیلیٹیشن (رجسٹرڈ فیسیلیٹیٹر کوڈ 90807)، پنجاب، پاکستان"
 _CALC_UR = "/ur/calculators/tools/punjab-driving-license-fee-calculator"
 _WA_AB = WA + "?text=" + "%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%DB%8C%DA%A9%D9%85%DB%94%20%D9%85%DB%8C%DA%BA%20%D8%A8%DB%8C%D8%B1%D9%88%D9%86%20%D9%85%D9%84%DA%A9%20%D9%85%D9%82%DB%8C%D9%85%20%DB%81%D9%88%DA%BA%20%D8%A7%D9%88%D8%B1%20%D9%BE%D9%86%D8%AC%D8%A7%D8%A8%20%DA%88%D8%B1%D8%A7%D8%A6%DB%8C%D9%88%D9%86%DA%AF%20%D9%84%D8%A7%D8%A6%D8%B3%D9%86%D8%B3%20%D8%B1%DB%8C%D9%86%DB%8C%D9%88%20%DA%A9%D8%B1%D9%88%D8%A7%D9%86%D8%A7%20%DA%86%D8%A7%DB%81%D8%AA%D8%A7%20%DB%81%D9%88%DA%BA%DB%94"
 _N = lambda s: f'<span class="ltr">{s}</span>'
