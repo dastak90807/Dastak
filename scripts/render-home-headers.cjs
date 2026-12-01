@@ -1,5 +1,6 @@
 // Run after editing shared-header.js: node scripts/render-home-headers.cjs
-// Keep one source for the header, but include homepage markup before first paint.
+// Keep one source for the header, but include homepage markup before first paint,
+// and write assets/header-en.html + header-ur.html for the server to insert on all other pages.
 const fs = require('node:fs');
 const vm = require('node:vm');
 const path = require('node:path');
@@ -24,4 +25,10 @@ for (const lang of ['en', 'ur']) {
   const styles = '<link rel="stylesheet" href="/assets/shared-header.css?v=10"><link rel="stylesheet" href="/assets/lang-switch.css?v=4">';
   if (!html.includes('/assets/shared-header.css?v=10')) html = html.replace('</head>', styles + '</head>');
   fs.writeFileSync(file, html);
+  // Same markup for every other page: functions/_middleware.js inserts it on the server
+  // (the language-switch link is filled in per page there from the page's hreflang tags).
+  const generic = header.replace(/(<a class="lang-switch" href=")[^"]*(")/, '$1{{SWITCH_HREF}}$2');
+  if (!generic.includes('{{SWITCH_HREF}}')) throw new Error('Language switch link not found');
+  fs.writeFileSync(path.join(root, 'assets', `header-${lang}.html`),
+    `<!-- Generated from assets/shared-header.js by scripts/render-home-headers.cjs. Do not edit by hand. -->\n${header.length ? generic : ''}\n`);
 }

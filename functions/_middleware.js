@@ -1,5 +1,7 @@
-// Injects the shared footer (assets/footer.html, or assets/footer-ur.html on /ur/ pages) into every HTML page on the server.
-// If anything fails, the page's own footer is served unchanged.
+// Injects the shared footer (assets/footer.html, or assets/footer-ur.html on /ur/ pages) into every HTML page on the server,
+// and the shared header (assets/header-en.html / header-ur.html, generated from shared-header.js) on pages that
+// draw it with shared-header.js and have no header yet. If anything fails, the page is served as before
+// (shared-header.js still draws the header in the browser).
 export async function onRequest(context) {
   const response = await context.next();
   const type = response.headers.get("content-type") || "";
@@ -8,9 +10,26 @@ export async function onRequest(context) {
     const url = new URL(context.request.url);
     // Urdu pages (/ur/...) get the Urdu footer; every other page gets the English one.
     const footerPath = url.pathname.startsWith("/ur/") || url.pathname === "/ur" ? "/assets/footer-ur.html" : "/assets/footer.html";
-    const footerRes = await context.env.ASSETS.fetch(new URL(footerPath, url.origin));
+    const isUrdu = footerPath === "/assets/footer-ur.html";
+    const isCalc = url.pathname.includes("/calculators/tools/");
+    const [footerRes, headerRes] = await Promise.all([
+      context.env.ASSETS.fetch(new URL(footerPath, url.origin)),
+      isCalc ? null : context.env.ASSETS.fetch(new URL(isUrdu ? "/assets/header-ur.html" : "/assets/header-en.html", url.origin)).catch(() => null),
+    ]);
     if (!footerRes.ok) return response;
     const footerHtml = await footerRes.text();
+    let headerHtml = "";
+    if (headerRes && headerRes.ok) {
+      const h = (await headerRes.text()).replace(/<!--[\s\S]*?-->/g, "").trim();
+      if (h.startsWith('<header class="hd">') && h.includes("{{SWITCH_HREF}}")) headerHtml = h;
+    }
+    // Language switch target: this page's own hreflang twin, else the same fallback shared-header.js uses.
+    let rest = url.pathname.replace(/index\.html$/, "");
+    if (!rest.endsWith("/")) rest += "/";
+    rest = rest.replace(/^\/(en|ur)\//, "/");
+    let switchHref = isUrdu ? "/en" + rest : "/ur/";
+    let hasHeader = false;
+    let headerDone = false;
     if (!footerHtml.includes("clean-footer")) return response;
     // Stylesheet links in the footer file are moved into <head> (unless the page already loads them),
     // so the browser finds them early instead of at the very end of the page.
@@ -20,6 +39,27 @@ export async function onRequest(context) {
     const hrefOf = (link) => (link.match(/\bhref="([^"]+)"/) || [])[1] || "";
     const loaded = new Set();
     const out = new HTMLRewriter()
+      .on('head link[rel="alternate"][hreflang]', {
+        element(el) {
+          const lang = el.getAttribute("hreflang");
+          if (lang !== (isUrdu ? "en" : "ur")) return;
+          const p = pathOf(el.getAttribute("href") || "");
+          if (p.startsWith(isUrdu ? "/en/" : "/ur/")) switchHref = p;
+        }
+      })
+      .on("header.hd", {
+        element() { hasHeader = true; }
+      })
+      .on('script[src^="/assets/shared-header.js"]', {
+        element(el) {
+          if (!headerHtml || hasHeader || headerDone) return;
+          headerDone = true;
+          // Header CSS right before the header (same URLs shared-header.js would add), so it is styled at first paint.
+          const css = ['<link rel="stylesheet" href="/assets/shared-header.css?v=13">', '<link rel="stylesheet" href="/assets/lang-switch.css?v=4">']
+            .filter((link) => !loaded.has(pathOf(hrefOf(link)))).join("");
+          el.before(css + headerHtml.replace("{{SWITCH_HREF}}", switchHref), { html: true });
+        }
+      })
       .on('head link[rel="stylesheet"]', {
         element(el) { loaded.add(pathOf(el.getAttribute("href") || "")); }
       })
