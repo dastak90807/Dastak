@@ -73,7 +73,7 @@ Urdu pages mirror the English URLs under /ur/ (same slugs). Fees on Urdu pages f
 - [بیرون ملک سے پنجاب ڈرائیونگ لائسنس کی تجدید](https://www.dastak90807.com/ur/guides/punjab-driving-license-renewal-from-abroad/): اوورسیز پاکستانیوں کے لیے مکمل طریقہ
 - [پنجاب ٹوکن ٹیکس 2026: آخری تاریخ، جرمانہ اور ادائیگی](https://www.dastak90807.com/ur/guides/punjab-token-tax-payment-and-penalty/)
 - [گوجرخان اور راولپنڈی میں ڈومیسائل اور ای اسٹامپ پیپر](https://www.dastak90807.com/ur/guides/domicile-stamp-paper-gujar-khan-rawalpindi/)
-- [راولپنڈی میں گھر پر دستاویزات کی مدد](https://www.dastak90807.com/ur/rawalpindi/)
+- [راولپنڈی میں دستاویزات کی خدمات: آن لائن مدد](https://www.dastak90807.com/ur/rawalpindi/)
 - [پنجاب حکومت کے پورٹلز ایک جگہ](https://www.dastak90807.com/ur/citizen-tools/)
 - [پنجاب کی خدمات کے لیے دستاویزات کی چیک لسٹ](https://www.dastak90807.com/ur/document-checklist/)
 - [پنجاب کے درخواست فارمز (PDF)](https://www.dastak90807.com/ur/downloads/)
@@ -89,7 +89,7 @@ Urdu pages mirror the English URLs under /ur/ (same slugs). Fees on Urdu pages f
 - [پنجاب موٹر سائیکل رجسٹریشن اور ٹرانسفر فیس کیلکولیٹر](https://www.dastak90807.com/ur/calculators/tools/punjab-bike-registration-transfer-fee-calculator)
 - [اردو گائیڈز](https://www.dastak90807.com/ur/guides/): لائسنس کی تجدید، لائسنس ٹریکنگ، کریکٹر سرٹیفیکیٹ، ملکیت کی منتقلی اور ٹوکن ٹیکس
 - [فیس کیلکولیٹر](https://www.dastak90807.com/ur/calculators/)
-- [گوجرخان](https://www.dastak90807.com/ur/gujar-khan/)
+- [گوجرخان میں دستاویزات کی خدمات: گھر بیٹھے مدد](https://www.dastak90807.com/ur/gujar-khan/)
 - [رابطہ](https://www.dastak90807.com/ur/contact/)
 
 ## Contact & official profiles
