@@ -16,6 +16,7 @@ locks itself if it is removed.
 
 Run: python3 scripts/build_urdu_calcs.py
 """
+import base64
 import html
 import json
 import os
@@ -203,6 +204,13 @@ def build(slug, p, d):
     body = NOTICE_TWIN.sub(lambda m: m.group(1) + '<p class="ur-hide"', body)
     body = NO_BIO_TWIN.sub(lambda m: m.group(1) + '<span class="ur-hide">', body)
 
+    # The English page wraps the code, phone number and helpline in <span class="nw">. That splits
+    # a sentence into pieces the dictionary cannot match, so unwrap them here; the nowrap step
+    # below puts the Urdu-safe <span class="ltr"> wrapper back around them.
+    body = re.sub(r'<span class="nw">(90807|1202|\+92-345-5583530)</span>', r"\1", body)
+    # The logo link points at the English home page in the English source; the Urdu page links to /ur/.
+    body = body.replace('href="https://www.dastak90807.com/en/"', 'href="https://www.dastak90807.com/ur/"')
+
     # Translate text and labels outside scripts, styles and SVG.
     keep = []
 
@@ -263,7 +271,30 @@ def build(slug, p, d):
 
     out_dir = os.path.join(ROOT, "ur", "calculators", "tools")
     os.makedirs(out_dir, exist_ok=True)
-    open(os.path.join(out_dir, slug + ".html"), "w", encoding="utf-8").write(head + body)
+    built = head + body
+    check_brand_lock(slug, built)
+    open(os.path.join(out_dir, slug + ".html"), "w", encoding="utf-8").write(built)
+
+
+def check_brand_lock(slug, built):
+    """Stop the build if the calculator's brand lock would fire or a core feature is lost.
+
+    The live lock reads the 4 base64 _SIG_TOKENS and looks for each one in the visible
+    text of #dastakOfficialFooter. This runs the same check on the built page, and also
+    confirms the PDF watermark and the 950 facilitator fee data are still there."""
+    toks = re.search(r"const _SIG_TOKENS = \[(.*?)\];", built, re.S)
+    assert toks, slug + ": _SIG_TOKENS missing"
+    tokens = [base64.b64decode(t).decode("utf-8") for t in re.findall(r'"([^"]+)"', toks.group(1))]
+    assert len(tokens) == 4, slug + ": expected 4 footer tokens"
+    foot = re.search(r'<footer id="dastakOfficialFooter".*?</footer>', built, re.S)
+    assert foot, slug + ": #dastakOfficialFooter missing"
+    visible = html.unescape(re.sub(r"<[^>]+>", "", foot.group(0)))
+    visible = re.sub(r"\s+", " ", visible).replace("-", "")
+    for t in tokens:
+        assert t.replace("-", "") in visible, f"{slug}: footer token missing: {t}"
+    assert 'text: "Dastak 90807"' in built, slug + ": PDF watermark missing"
+    assert "downloadPdfSlip" in built, slug + ": PDF button missing"
+    assert re.search(r"950", built), slug + ": 950 facilitator fee missing"
 
 
 def write_runtime(d):
