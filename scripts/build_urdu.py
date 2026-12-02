@@ -1511,7 +1511,7 @@ for _en, _ur in MONTHS_UR.items():
 REVIEWS = (
     '<section class="band rev" id="reviews"><div class="wrap"><div class="home-review-heading"><div>'
     '<p class="eyebrow">ہمارے صارفین کی زبانی</p><h2>شہری کیا کہتے ہیں</h2>'
-    '<p class="sub">گوجرخان، راولپنڈی اور پورے پنجاب میں جن شہریوں کی ہم نے مدد کی، ان کے منتخب تبصرے۔</p></div>'
+    '<p class="sub">گوجرخان، راولپنڈی اور پورے پنجاب میں جن شہریوں کی ہم نے مدد کی، ان کے منتخب تبصرے۔ <a href="/ur/reviews/">تمام کسٹمر ریویوز پڑھیں</a>۔</p></div>'
     '<a class="review-badge" href="https://share.google/nmpsQYND7NTAnZzqI" target="_blank" rel="noopener" data-ga-event="home_review_cta_click" '
     'aria-label="81 گوگل ریویوز میں 5 میں سے 5.0 ریٹنگ۔ ہمارا گوگل بزنس پروفائل کھولیں">'
     + HP["review_g"] +
@@ -1586,7 +1586,7 @@ HOME_BODY = (
     f'<div class="art"><img src="/assets/muhammad-usman-dastak-90807-doorstep-facilitation-gujar-khan-urdu-rtl.webp" width="2400" height="1340" alt="{HERO_ALT}" fetchpriority="high"></div></div></section>'
     + STRIP +
     '<section class="wrap home-services" id="services" aria-labelledby="home-services-title"><p class="eyebrow">پورے پنجاب میں آن لائن · گوجرخان اور راولپنڈی میں گھر کی دہلیز پر</p>'
-    '<h2 id="home-services-title">پنجاب میں کہیں سے بھی آن لائن اپلائی کریں</h2><p class="sub">دستک 90807 پنجاب میں کہیں سے بھی اور بیرون ملک سے ڈرائیونگ لائسنس، پولیس، گاڑی اور دیگر دستک خدمات کے لیے آن لائن اپلائی کرنے میں مدد دیتی ہے۔ نیچے اپنی خدمت منتخب کر کے دستاویزات اور اگلے قدم دیکھیں۔ گوجرخان اور راولپنڈی میں گھر پر وزٹ کی سہولت موجود ہے۔</p>'
+    '<h2 id="home-services-title">پنجاب میں کہیں سے بھی آن لائن اپلائی کریں</h2><p class="sub">دستک 90807 پنجاب میں کہیں سے بھی اور بیرون ملک سے ڈرائیونگ لائسنس، پولیس، گاڑی اور دیگر دستک خدمات کے لیے آن لائن اپلائی کرنے میں مدد دیتی ہے۔ نیچے اپنی خدمت منتخب کر کے دستاویزات اور اگلے قدم دیکھیں۔ <a href="/ur/gujar-khan/">گوجرخان</a> اور <a href="/ur/rawalpindi/">راولپنڈی</a> میں گھر پر وزٹ کی سہولت موجود ہے۔</p>'
     f'<div class="home-category-grid">{CARDS_SVC}</div></section>'
     '<section class="wrap home-tools" id="citizen-tools"><p class="eyebrow">مفت فیس کیلکولیٹر</p><h2 id="fee-calculators">اپنی فیس کا اندازہ لگائیں</h2>'
     '<p class="sub">دستک 90807 ڈرائیونگ لائسنس کی تجدید، کار اور موٹر سائیکل کی ملکیت کی منتقلی اور ٹوکن ٹیکس کے مفت پنجاب فیس کیلکولیٹر دیتی ہے۔ ہر کیلکولیٹر اندازہ دکھاتا ہے جو آپ دستک 90807 کے واٹر مارک کے ساتھ PDF میں ڈاؤن لوڈ کر سکتے ہیں۔ یہ صرف اندازہ ہے، حتمی سرکاری فیس PSID چالان پر ہوتی ہے۔</p>'
