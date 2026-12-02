@@ -1366,7 +1366,7 @@ PAGES.append(dict(
 <section class="service-module"><h2>رابطے کی تفصیل</h2><table class="ur-fee"><tbody>
 <tr><th scope="row">نام</th><td>محمد عثمان، رجسٹرڈ دستک فیسیلیٹیٹر (کوڈ {CODE})</td></tr>
 <tr><th scope="row">واٹس ایپ اور کال</th><td><a href="{WA}">{PHONE}</a></td></tr>
-<tr><th scope="row">ای میل</th><td><a href="mailto:support@dastak90807.com"><span class="ltr">support@dastak90807.com</span></a><br><a href="mailto:dastak90807@zohomail.com"><span class="ltr">dastak90807@zohomail.com</span></a></td></tr>
+<tr><th scope="row">ای میل</th><td><a href="mailto:support@dastak90807.com"><span class="ltr">support@dastak90807.com</span></a></td></tr>
 <tr><th scope="row">پتہ</th><td>صندل روڈ، وارڈ نمبر 14، گوجرخان، پنجاب <span class="ltr">47850</span></td></tr>
 <tr><th scope="row">اوقات</th><td>آن لائن رابطہ کسی بھی وقت۔ گھر پر وزٹ پہلے سے وقت طے کر کے۔</td></tr>
 </tbody></table><div class="row"><a class="btn o" href="https://www.google.com/maps/search/?api=1&amp;query=Dastak+Online+Document+Facilitation+Sandal+Road+Gujar+Khan" rel="noopener">گوگل میپ پر لوکیشن</a><a class="btn o" href="https://share.google/nmpsQYND7NTAnZzqI" rel="noopener">گوگل پروفائل اور ریویوز</a></div></section>
