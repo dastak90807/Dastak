@@ -7,7 +7,8 @@ It writes ur/**/index.html. Edit the page content below, then run it again.
 Rules followed on every page:
 - Fees come only from the official Dastak training manual (V-5, 26 June 2025) or the
   official Dastak portal/app, as confirmed by the facilitator. The PSID shows the final amount.
-- Independent-facilitator disclaimer (Code 90807), no government emblems, no 1202 helpline.
+- Independent-facilitator disclaimer (Code 90807), no government emblems. The helpline 1202 stays,
+  labelled as the official Dastak helpline for verifying the facilitator, never as our own number.
 - Canonical, hreflang (en/ur/x-default), Open Graph, JSON-LD (WebPage, BreadcrumbList,
   Service or Article, FAQPage) with inLanguage "ur".
 """
@@ -427,9 +428,9 @@ PAGES.append(dict(
 
 PAGES.append(dict(
     path="/services/token-tax/", kind="service", en_title="Token Tax",
-    title="ٹوکن ٹیکس پنجاب: گھر بیٹھے جمع کروائیں | دستک 90807",
-    desc="پنجاب میں گاڑی اور موٹر سائیکل کا سالانہ ٹوکن ٹیکس گھر بیٹھے جمع کروائیں۔ صرف گاڑی کا نمبر چاہیے، PSID سے ادائیگی، کام موقع پر مکمل۔ دستک فیسیلیٹیٹر کوڈ 90807۔",
-    h1="ٹوکن ٹیکس (گاڑی اور موٹر سائیکل)", og="/assets/og/vehicles.jpg",
+    title="ٹوکن ٹیکس پنجاب: آن لائن ادائیگی میں مدد | دستک 90807",
+    desc="پنجاب میں ٹوکن ٹیکس رجسٹرڈ فیسیلیٹیٹر کے ذریعے آن لائن جمع کروائیں۔ صرف گاڑی کا نمبر چاہیے، PSID سے ادائیگی، کام موقع پر مکمل۔ کوڈ 90807۔",
+    h1="ٹوکن ٹیکس، پنجاب: فیسیلیٹیٹر کے ساتھ آن لائن ادائیگی", og="/assets/og/vehicles.jpg",
     crumbs=[("خدمات", "/ur/services/"), ("ٹوکن ٹیکس", "/ur/services/token-tax/")],
     body=service_body(
         "ٹوکن ٹیکس",
@@ -441,12 +442,14 @@ PAGES.append(dict(
          "کمرشل گاڑیوں کے لیے 3، 6، 9 ماہ یا 1 سال کی مدت منتخب کریں۔",
          "PSID پر لکھی رقم بینکنگ ایپ، جاز کیش یا ایزی پیسہ سے ادا کریں۔",
          "ادائیگی کے بعد سروس موقع پر مکمل ہو جاتی ہے۔ رسید سنبھال کر رکھیں۔"],
-        [("سرکاری ٹوکن ٹیکس", "گاڑی کے ماڈل، سال اور سرکاری پالیسی کے مطابق، PSID پر لکھا ہوتا ہے"), ("دستک فیسیلیٹیٹر چارجز", "Rs 950"),
-         ("پلیٹ فارم چارجز", "Rs 19 (تربیتی مینول کے مطابق)"), ("کمرشل گاڑیاں", "3، 6، 9 ماہ یا 1 سال"), ("حتمی رقم", "آپ کے PSID پر لکھی ہوتی ہے")],
+        [],
+        ans=dict(docs="ٹوکن ٹیکس کے لیے صرف گاڑی یا موٹر سائیکل کا رجسٹریشن نمبر چاہیے۔ سروس آپ کے لیے بنے PSID سے ادائیگی کے بعد اسی وقت مکمل ہو جاتی ہے۔ میں واٹس ایپ پر پہلے آپ کا گاڑی نمبر چیک کرتا ہوں۔ بکنگ کے وقت دستک ایپ میں موجودہ ضروریات دیکھ لیں۔", steps="پنجاب میں ٹوکن ٹیکس جمع کروانے کے لیے سرکاری دستک سٹیزن ایپ کھولیں، یہ سروس منتخب کریں اور Doorstep Delivery چنیں۔ پھر Self یا On Behalf منتخب کریں، ہمارا فیسیلیٹیٹر کوڈ لکھیں، دستاویزات تیار رکھیں اور سرکاری سسٹم کی بنائی ہوئی فیس ادا کریں۔ میں واٹس ایپ پر اسٹیٹس بتاتا رہتا ہوں۔", fee="ہمارا مفت کار اور موٹر سائیکل کیلکولیٹر استعمال کر کے ٹوکن ٹیکس کا فوری تخمینہ لیں اور PDF ڈاؤن لوڈ کریں۔ یہ صرف تخمینہ ہے۔ حتمی سرکاری فیس ادائیگی سے پہلے دستک سسٹم کے بنائے سرکاری PSID چالان پر نظر آتی ہے۔", book="ٹوکن ٹیکس ادائیگی کی بکنگ سرکاری دستک سٹیزن ایپ میں Doorstep Delivery منتخب کر کے، Self یا On Behalf چن کر اور ہمارا Facilitator Code لکھ کر کریں۔ آپ مجھے واٹس ایپ پر میسج یا کال بھی کر سکتے ہیں۔ Self Service میں Facilitator Code کا خانہ نہیں ہوتا، اس لیے ہمیشہ Doorstep Delivery چنیں۔"),
+        fee_h2="ٹوکن ٹیکس کی فیس کا اندازہ لگائیں",
+        more='<p>مزید پڑھیں: <a href="/ur/guides/punjab-token-tax-payment-and-penalty/">ٹوکن ٹیکس گائیڈ</a>۔</p>',
         related=(R["vehicle_guide"], R["transfer"], R["calc"])),
     faqs=[
         ("ٹوکن ٹیکس آن لائن کیسے جمع کروائیں؟ (Token tax online kaise jama karein)", "ہماری واٹس ایپ ٹیم کو گاڑی کا نمبر بھیجیں یا دستک ایپ میں بکنگ کریں۔ PSID بنتا ہے اور آپ موبائل سے ادائیگی کر دیتے ہیں۔"),
-        ("ٹوکن ٹیکس کتنا ہے؟", "رقم گاڑی کے ماڈل، سال اور سرکاری پالیسی کے مطابق ہوتی ہے اور PSID پر لکھی ہوتی ہے۔ ساتھ دستک فیسیلیٹیٹر چارجز 950 روپے اور پلیٹ فارم چارجز 19 روپے ہیں۔"),
+        ("ٹوکن ٹیکس کتنا ہے؟", "رقم گاڑی کے ماڈل، سال اور سرکاری پالیسی کے مطابق ہوتی ہے اور PSID پر لکھی ہوتی ہے۔ حتمی رقم ہمیشہ آپ کے PSID چالان پر نظر آتی ہے، اور اندازے کے لیے ہمارا کار اور موٹر سائیکل کیلکولیٹر استعمال کریں۔"),
         ("ٹوکن ٹیکس کے لیے کیا چاہیے؟", "صرف گاڑی یا موٹر سائیکل کا رجسٹریشن نمبر۔"),
         ("کمرشل گاڑی کا ٹوکن ٹیکس کیسے ہوتا ہے؟", "کمرشل گاڑیوں کے لیے 3، 6، 9 ماہ یا 1 سال کی مدت منتخب کی جا سکتی ہے۔"),
         ("کیا گاڑی کی ملکیت کی منتقلی سے پہلے ٹوکن ٹیکس ضروری ہے؟", "منتقلی سے پہلے واجب الادا ٹوکن ٹیکس چیک کر لیں۔ ہم دونوں کام ساتھ کروا دیتے ہیں۔"),
@@ -1636,44 +1639,44 @@ PAGES.append(dict(
 PHASE2_SERVICES.append("/services/general-police-verification/")
 PAGES.append(dict(
     path="/services/tenant-registration/", kind="service", en_title="Tenant Registration",
-    title="کرایہ دار کی رجسٹریشن پنجاب: آن لائن | دستک 90807",
-    desc="پنجاب پولیس میں کرایہ دار کی رجسٹریشن گھر بیٹھے کروائیں۔ مالک مکان اور کرایہ دار کے شناختی کارڈ، کرایہ نامہ اور تصاویر۔ دستک کوڈ 90807، گوجرخان۔",
-    h1="کرایہ دار کی رجسٹریشن", og="/assets/og/police.jpg",
+    title="کرایہ دار رجسٹریشن پنجاب: آن لائن درخواست | دستک 90807",
+    desc="پنجاب پولیس میں کرایہ دار کی رجسٹریشن رجسٹرڈ فیسیلیٹیٹر کے ذریعے آن لائن کروائیں۔ مالک اور کرایہ دار کے شناختی کارڈ، کرایہ نامہ۔ کوڈ 90807۔",
+    h1="کرایہ دار کی رجسٹریشن، پنجاب: آن لائن درخواست میں مدد", og="/assets/og/police.jpg",
     crumbs=[("خدمات", "/ur/services/"), ("کرایہ دار کی رجسٹریشن", "/ur/services/tenant-registration/")], faqs=[]))
 PHASE2_SERVICES.append("/services/tenant-registration/")
 PAGES.append(dict(
     path="/services/loss-report/", kind="service", en_title="Loss Report",
-    title="گمشدگی کی رپورٹ (لاس رپورٹ) پنجاب: آن لائن | دستک 90807",
-    desc="گم شدہ دستاویزات کی پولیس رپورٹ پنجاب میں گھر بیٹھے درج کروائیں، عموماً 3 سے 5 ورکنگ دن۔ دستاویزات کی فہرست اور بکنگ۔ دستک فیسیلیٹیٹر کوڈ 90807۔",
-    h1="گمشدگی کی رپورٹ", og="/assets/og/police.jpg",
+    title="گمشدگی رپورٹ پنجاب: آن لائن درخواست | دستک 90807",
+    desc="پنجاب میں پولیس گمشدگی رپورٹ رجسٹرڈ فیسیلیٹیٹر کے ذریعے آن لائن درج کروائیں۔ شناختی کارڈ، دستاویزات یا گاڑی کی گمشدگی پر مدد۔ کوڈ 90807۔",
+    h1="پنجاب پولیس گمشدگی رپورٹ: آن لائن درخواست میں مدد", og="/assets/og/police.jpg",
     crumbs=[("خدمات", "/ur/services/"), ("گمشدگی کی رپورٹ", "/ur/services/loss-report/")], faqs=[]))
 PHASE2_SERVICES.append("/services/loss-report/")
 PAGES.append(dict(
     path="/services/crime-report/", kind="service", en_title="Crime Report",
-    title="جرم کی رپورٹ پنجاب پولیس: آن لائن | دستک 90807",
-    desc="پنجاب پولیس میں جرم کی رپورٹ گھر بیٹھے آن لائن درج کروائیں۔ تحریری شکایت کافی، بکنگ دستک ایپ یا واٹس ایپ سے۔ دستک فیسیلیٹیٹر کوڈ 90807، گوجرخان۔",
-    h1="جرم کی رپورٹ", og="/assets/og/police.jpg",
+    title="جرم کی رپورٹ پنجاب: آن لائن درخواست | دستک 90807",
+    desc="پنجاب میں جرم کی رپورٹ رجسٹرڈ فیسیلیٹیٹر کے ذریعے درج کروائیں۔ صرف شناختی کارڈ چاہیے، کام موقع پر مکمل، پنجاب بھر سے آن لائن۔ کوڈ 90807۔",
+    h1="جرم کی رپورٹ، پنجاب: فیسیلیٹیٹر کے ساتھ آن لائن درخواست", og="/assets/og/police.jpg",
     crumbs=[("خدمات", "/ur/services/"), ("جرم کی رپورٹ", "/ur/services/crime-report/")], faqs=[]))
 PHASE2_SERVICES.append("/services/crime-report/")
 PAGES.append(dict(
     path="/services/copy-of-fir/", kind="service", en_title="Copy of FIR",
-    title="ایف آئی آر کی کاپی پنجاب: آن لائن حاصل کریں | دستک 90807",
-    desc="پنجاب میں FIR کی کاپی گھر بیٹھے حاصل کریں۔ FIR نمبر، تھانہ اور وجہ بتائیں، باقی کام ہم کرتے ہیں۔ دستک فیسیلیٹیٹر کوڈ 90807، گوجرخان۔",
-    h1="ایف آئی آر کی کاپی", og="/assets/og/police.jpg",
+    title="ایف آئی آر کاپی پنجاب: آن لائن مدد | دستک 90807",
+    desc="پنجاب میں ایف آئی آر کی کاپی رجسٹرڈ فیسیلیٹیٹر کے ذریعے آن لائن حاصل کریں۔ دستاویزات، طریقہ اور واٹس ایپ پر مدد، پنجاب بھر سے۔ کوڈ 90807۔",
+    h1="ایف آئی آر کی کاپی، پنجاب: فیسیلیٹیٹر کے ساتھ آن لائن درخواست", og="/assets/og/police.jpg",
     crumbs=[("خدمات", "/ur/services/"), ("ایف آئی آر کی کاپی", "/ur/services/copy-of-fir/")], faqs=[]))
 PHASE2_SERVICES.append("/services/copy-of-fir/")
 PAGES.append(dict(
     path="/services/traffic-challan/", kind="service", en_title="Traffic Challan",
-    title="ٹریفک چالان پنجاب: آن لائن چیک اور ادائیگی | دستک 90807",
-    desc="پنجاب میں ٹریفک چالان آن لائن چیک، ٹریک اور ادا کریں۔ شناختی کارڈ یا گاڑی کی تفصیل کافی، ادائیگی PSID سے۔ دستک فیسیلیٹیٹر کوڈ 90807۔",
-    h1="ٹریفک چالان", og="/assets/og/police.jpg",
+    title="ٹریفک چالان پنجاب: PSID اور ادائیگی | دستک 90807",
+    desc="پنجاب کا ٹریفک چالان رجسٹرڈ فیسیلیٹیٹر کے ذریعے چیک، ٹریک اور ادا کریں۔ شناختی کارڈ یا گاڑی کی تفصیل کافی، PSID آپ کے لیے بنتا ہے۔ کوڈ 90807۔",
+    h1="ٹریفک چالان، پنجاب: چیک، ٹریک اور PSID سے ادائیگی", og="/assets/og/police.jpg",
     crumbs=[("خدمات", "/ur/services/"), ("ٹریفک چالان", "/ur/services/traffic-challan/")], faqs=[]))
 PHASE2_SERVICES.append("/services/traffic-challan/")
 PAGES.append(dict(
     path="/services/safe-city-challan/", kind="service", en_title="Safe City Challan",
-    title="سیف سٹی چالان پنجاب: آن لائن چیک اور ادائیگی | دستک 90807",
-    desc="پنجاب سیف سٹی ای چالان آن لائن چیک اور PSID سے ادا کریں، کام موقع پر مکمل۔ گاڑی کا نمبر یا شناختی کارڈ کافی۔ دستک فیسیلیٹیٹر کوڈ 90807۔",
-    h1="سیف سٹی چالان", og="/assets/og/police.jpg",
+    title="سیف سٹی چالان پنجاب: PSID اور ادائیگی | دستک 90807",
+    desc="پنجاب کا سیف سٹی چالان رجسٹرڈ فیسیلیٹیٹر کے ذریعے چیک، ٹریک اور ادا کریں۔ گاڑی کا نمبر یا شناختی کارڈ کافی، PSID آپ کے لیے بنتا ہے۔ کوڈ 90807۔",
+    h1="سیف سٹی چالان، پنجاب: چیک، ٹریک اور PSID سے ادائیگی", og="/assets/og/police.jpg",
     crumbs=[("خدمات", "/ur/services/"), ("سیف سٹی چالان", "/ur/services/safe-city-challan/")], faqs=[]))
 PHASE2_SERVICES.append("/services/safe-city-challan/")
 
@@ -1708,9 +1711,9 @@ PAGES.append(dict(
 PHASE2_SERVICES.append("/services/noc-for-domicile-transfer/")
 PAGES.append(dict(
     path="/services/e-stamping/", kind="service", en_title="E-Stamping",
-    title="ای اسٹامپ پیپر پنجاب: آن لائن | دستک 90807",
-    desc="پنجاب میں ای اسٹامپ پیپر گھر بیٹھے حاصل کریں، بینک آف پنجاب سے لے کر آپ تک۔ صرف شناختی کارڈ کافی۔ دستک فیسیلیٹیٹر کوڈ 90807، گوجرخان۔",
-    h1="ای اسٹامپ پیپر", og="/assets/og/civil.jpg",
+    title="ای اسٹامپ پیپر پنجاب: آن لائن درخواست | دستک 90807",
+    desc="پنجاب میں ای اسٹامپ پیپر رجسٹرڈ فیسیلیٹیٹر کے ذریعے حاصل کریں۔ صرف شناختی کارڈ، ادائیگی PSID سے، بینک آف پنجاب سے لے کر آپ تک۔ کوڈ 90807۔",
+    h1="ای اسٹامپ پیپر، پنجاب: فیسیلیٹیٹر کے ساتھ آن لائن درخواست", og="/assets/og/civil.jpg",
     crumbs=[("خدمات", "/ur/services/"), ("ای اسٹامپ پیپر", "/ur/services/e-stamping/")], faqs=[]))
 PHASE2_SERVICES.append("/services/e-stamping/")
 PAGES.append(dict(
@@ -1743,16 +1746,16 @@ PAGES.append(dict(
 PHASE2_SERVICES.append("/services/divorce-certificate/")
 PAGES.append(dict(
     path="/services/general-inquiry-and-guide/", kind="service", en_title="General Inquiry and Guide",
-    title="مریم کی دستک: رہنمائی اور عام معلومات | دستک 90807",
-    desc="مریم کی دستک کیسے کام کرتی ہے، دستک ایپ کیسے استعمال کریں، اور سرکاری دستاویزات گھر بیٹھے کیسے حاصل کریں۔ واٹس ایپ پر سوال پوچھیں۔ کوڈ 90807۔",
-    h1="مریم کی دستک: رہنمائی اور عام معلومات", og="/assets/og/general.jpg",
+    title="مریم کی دستک: رہنمائی اور انکوائری | دستک 90807",
+    desc="مریم کی دستک کیسے کام کرتی ہے اور دستک ایپ کیسے استعمال کریں۔ گوجرخان اور پنجاب میں رجسٹرڈ فیسیلیٹیٹر سے رہنمائی لیں۔ کوڈ 90807۔",
+    h1="مریم کی دستک: رہنمائی اور عام معلومات میں مدد", og="/assets/og/general.jpg",
     crumbs=[("خدمات", "/ur/services/"), ("مریم کی دستک: رہنمائی اور عام معلومات", "/ur/services/general-inquiry-and-guide/")], faqs=[]))
 PHASE2_SERVICES.append("/services/general-inquiry-and-guide/")
 PAGES.append(dict(
     path="/services/other-punjab-dastak-services/", kind="service", en_title="Other Punjab Dastak Services",
-    title="پنجاب دستک کی دیگر خدمات | دستک 90807",
-    desc="پنجاب کے دیگر محکموں کی دستک خدمات: فشریز، فوڈ اتھارٹی، e-Biz اور مزید۔ سروس کا نام بھیجیں، میں بتاؤں گا کہ مدد ہو سکتی ہے۔ کوڈ 90807۔",
-    h1="پنجاب دستک کی دیگر خدمات", og="/assets/og/general.jpg",
+    title="وائلڈ لائف، فشریز اور e-Biz خدمات پنجاب | دستک 90807",
+    desc="وائلڈ لائف پرمٹ، فشریز ای لائسنس، فوڈ اتھارٹی اور e-Biz کی رہنمائی رجسٹرڈ فیسیلیٹیٹر سے لیں۔ پہلے واٹس ایپ پر پوچھیں۔ کوڈ 90807۔",
+    h1="وائلڈ لائف، فشریز اور e-Biz خدمات، پنجاب: مجھ سے پوچھیں", og="/assets/og/general.jpg",
     crumbs=[("خدمات", "/ur/services/"), ("پنجاب دستک کی دیگر خدمات", "/ur/services/other-punjab-dastak-services/")], faqs=[]))
 PHASE2_SERVICES.append("/services/other-punjab-dastak-services/")
 
