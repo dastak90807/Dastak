@@ -1,0 +1,26 @@
+/* Fee calculator guide + FAQs (below the tool; hidden inside the hub iframe and in print).
+   Shared by the car and motorcycle calculator pages (EN + UR). */
+.dl-guide, .dl-cta { margin-top: 22px; line-height: 1.65; color: #1e293b; font-size: 15px; }
+.dl-guide h2, .dl-cta h2 { font-size: 19px; font-weight: 800; color: #0e4b28; margin: 26px 0 8px; line-height: 1.35; }
+.dl-guide h2:first-of-type, .dl-cta h2 { margin-top: 4px; }
+.dl-cta h3 { font-size: 16px; font-weight: 800; color: #0e4b28; margin: 18px 0 8px; }
+.dl-guide p, .dl-cta p { margin: 0 0 10px; }
+.dl-answer { background: #f0f9f3; border-inline-start: 4px solid #146336; padding: 10px 14px; border-radius: 8px; font-weight: 500; }
+.dl-list, .dl-links { margin: 0 0 12px; padding-inline-start: 22px; list-style: disc; }
+.dl-list li, .dl-links li { margin: 4px 0; }
+.dl-guide a, .dl-cta a:not(.dl-btn-green):not(.dl-btn-yellow) { color: #146336; font-weight: 700; text-decoration: underline; }
+.dl-guide-crumbs { font-size: 13px; color: #475569; margin-bottom: 10px; }
+.dl-guide-crumbs a { text-decoration: none !important; }
+.dl-faq details { border: 1px solid #d7e8dc; border-radius: 10px; padding: 10px 14px; margin: 8px 0; background: #fff; }
+.dl-faq summary { cursor: pointer; font-weight: 800; color: #0e4b28; }
+.dl-faq details p { margin: 8px 0 0; }
+.dl-cta { border: 2px solid #f3b722; background: #fffdf5; }
+.dl-cta-line { font-size: 14px; color: #0e4b28; }
+.dl-cta-btns { display: flex; flex-wrap: wrap; gap: 10px; margin: 6px 0 4px; }
+.dl-btn-green, .dl-btn-yellow { display: inline-flex; align-items: center; gap: 6px; padding: 11px 18px; border-radius: 999px; font-weight: 800; text-decoration: none; min-height: 44px; }
+.dl-btn-green { background: #146336; color: #fff; }
+.dl-btn-yellow { background: #f3b722; color: #0e4b28; }
+.dl-guide .ltr, .dl-cta .ltr { white-space: nowrap; direction: ltr; unicode-bidi: isolate; display: inline-block; }
+.dl-disclaimer { font-size: 12.5px; color: #475569; border-top: 1px solid #e2e8f0; padding-top: 10px; margin-top: 14px; }
+body.is-embedded .dl-guide, body.is-embedded .dl-cta { display: none; }
+@media print { .dl-guide, .dl-cta { display: none !important; } }

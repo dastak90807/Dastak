@@ -38,17 +38,21 @@ PAGES = {
         crumb="ڈرائیونگ لائسنس فیس کیلکولیٹر",
     ),
     "punjab-car-token-tax-transfer-fee-calculator": dict(
-        title="پنجاب کار ٹوکن ٹیکس اور ٹرانسفر فیس کیلکولیٹر | دستک 90807",
-        desc="پنجاب میں کار/جیپ کا سالانہ اور لائف ٹائم ٹوکن ٹیکس (فائلر/نان فائلر) اور ملکیت کی منتقلی کی تخمینی فیس معلوم کریں۔ گھر پر سہولت: دستک کوڈ 90807، ‎+92-345-5583530۔",
+        title="پنجاب کار ٹوکن ٹیکس اور ٹرانسفر فیس کیلکولیٹر 2026",
+        desc="پنجاب میں کار کا ٹوکن ٹیکس، فائلر/نان فائلر ٹیکس اور ملکیت کی منتقلی کی تخمینی فیس معلوم کریں۔ PDF رسید کے ساتھ مفت کیلکولیٹر، دستک گوجرخان۔",
         name="پنجاب کار ٹوکن ٹیکس اور ٹرانسفر فیس کیلکولیٹر",
         app_desc="پنجاب میں کار اور جیپ کے سالانہ اور لائف ٹائم ٹوکن ٹیکس (فائلر/نان فائلر) اور ملکیت کی منتقلی کی تخمینی فیس کا مفت آن لائن کیلکولیٹر۔ یہ صرف اندازہ ہے؛ حتمی سرکاری چالان (PSID) سرکاری سسٹم بناتا ہے۔",
+        guide="calc-car-guide-ur.html",
+        marker="CALC-SEO-GUIDE",
         crumb="کار ٹوکن ٹیکس اور ٹرانسفر کیلکولیٹر",
     ),
     "punjab-bike-registration-transfer-fee-calculator": dict(
-        title="پنجاب موٹر سائیکل رجسٹریشن اور ٹرانسفر فیس کیلکولیٹر | دستک 90807",
-        desc="پنجاب میں نئی موٹر سائیکل کی رجسٹریشن، ملکیت کی منتقلی اور لائف ٹائم ٹوکن ٹیکس کی تخمینی فیس معلوم کریں۔ الیکٹرک بائیک بھی شامل۔ دستک کوڈ 90807، ‎+92-345-5583530۔",
+        title="پنجاب موٹر سائیکل رجسٹریشن اور ٹرانسفر فیس کیلکولیٹر",
+        desc="پنجاب میں موٹر سائیکل اور ای بائیک کی رجسٹریشن، ملکیت کی منتقلی اور لائف ٹائم ٹوکن ٹیکس کی تخمینی فیس معلوم کریں۔ PDF رسید کے ساتھ مفت کیلکولیٹر، دستک گوجرخان۔",
         name="پنجاب موٹر سائیکل رجسٹریشن اور ٹرانسفر فیس کیلکولیٹر",
         app_desc="پنجاب میں نئی موٹر سائیکل کی رجسٹریشن، ملکیت کی منتقلی اور لائف ٹائم ٹوکن ٹیکس کی تخمینی فیس کا مفت آن لائن کیلکولیٹر، الیکٹرک بائیک سمیت۔ یہ صرف اندازہ ہے؛ حتمی سرکاری چالان (PSID) سرکاری سسٹم بناتا ہے۔",
+        guide="calc-bike-guide-ur.html",
+        marker="CALC-SEO-GUIDE",
         crumb="موٹر سائیکل رجسٹریشن اور ٹرانسفر کیلکولیٹر",
     ),
 }
@@ -249,10 +253,11 @@ def build(slug, p, d):
                "acceptedAnswer": {"@type": "Answer", "text": html.unescape(re.sub(r"<[^>]+>", "", a)).strip()}}
               for q, a in re.findall(r"<summary>(.*?)</summary>\s*<p>(.*?)</p>", ur_blk, re.S)]
         faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "url": ur_url, "mainEntity": qs}
-        ur_blk = ur_blk.replace("    <!-- DL-FEE-GUIDE:END -->",
+        mk = p.get("marker", "DL-FEE-GUIDE")  # car and bike pages use CALC-SEO-GUIDE
+        ur_blk = ur_blk.replace(f"    <!-- {mk}:END -->",
                                 '    <script type="application/ld+json">' + json.dumps(faq_ld, ensure_ascii=False)
-                                + "</script>\n    <!-- DL-FEE-GUIDE:END -->")
-        pat = re.compile(r"    <!-- DL-FEE-GUIDE:START.*?<!-- DL-FEE-GUIDE:END -->\n", re.S)
+                                + f"</script>\n    <!-- {mk}:END -->")
+        pat = re.compile(rf"    <!-- {mk}:START.*?<!-- {mk}:END -->\n", re.S)
         assert len(pat.findall(body)) == 1, "guide block"
         body = pat.sub(lambda m: ur_blk, body)
 
