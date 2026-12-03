@@ -61,3 +61,12 @@
 .ab-vsteps b.ab-code{display:inline;color:#fff}
 .ab-area h2{font-size:20px}
 .ab-note{margin-top:12px}
+
+/* overseas section (Dec 2026) */
+.about-v2 .ab-overseas{margin:34px 0 10px}
+.about-v2 .ab-area h3{font-size:18px;line-height:1.3;color:var(--dg);margin:0 0 10px}
+.about-v2 .ab-checks{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:8px}
+.about-v2 .ab-checks li{position:relative;padding-inline-start:26px;font-size:15.5px;line-height:1.6;color:var(--mut)}
+.about-v2 .ab-checks li::before{content:"\2713";position:absolute;inset-inline-start:0;top:0;color:var(--g);font-weight:800}
+.about-v2 .ab-area .ab-note{text-align:start;padding:0;margin:0 0 14px}
+.about-v2 .ab-area .row{display:flex;flex-wrap:wrap;gap:10px}
