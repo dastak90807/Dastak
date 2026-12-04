@@ -47,10 +47,54 @@ def listing_html(gs):
             '<a class="btn g" data-ga-event="whatsapp_lead" href="https://wa.me/923455583530">Ask on WhatsApp</a></div></article>')
     return card2(gs[0], True) + '<h2 class="gp-h" id="gp-all">All guides</h2><p class="gp-sub">%d guides. Each links to its service page or calculator.</p><div class="gp-grid">' % len(gs) + ''.join(card2(g) for g in gs[1:]) + more + '</div>'
 FAQ = json.load(open(os.path.join(ROOT, 'assets/guides-faq.json'), encoding='utf-8'))
+# Shared Organization node (same as the node on the other English pages, same sameAs list as scripts/build_urdu.py SAME_AS).
+ORG = {
+    "@type": "Organization",
+    "@id": "https://www.dastak90807.com/#org",
+    "name": "Dastak Online Document Facilitation",
+    "alternateName": "Dastak 90807",
+    "url": "https://www.dastak90807.com/",
+    "logo": "https://www.dastak90807.com/assets/dastak-90807-transparent.png",
+    "image": "https://www.dastak90807.com/assets/dastak-online-document-facilitation-punjab-og.jpg?v=1",
+    "description": "Independent document facilitation service run by a registered Maryam Ki Dastak facilitator (Code 90807) in Gujar Khan, Rawalpindi and across Punjab.",
+    "contactPoint": {
+        "@type": "ContactPoint",
+        "telephone": "+92-345-5583530",
+        "contactType": "customer support",
+        "areaServed": "PK"
+    },
+    "areaServed": [
+        {
+            "@type": "AdministrativeArea",
+            "name": "Gujar Khan"
+        },
+        {
+            "@type": "AdministrativeArea",
+            "name": "Rawalpindi"
+        },
+        {
+            "@type": "AdministrativeArea",
+            "name": "Punjab"
+        }
+    ],
+    "sameAs": [
+        "https://facebook.com/Dastak90807",
+        "https://instagram.com/dastak90807",
+        "https://www.tiktok.com/@dastak90807",
+        "https://x.com/dastak90807",
+        "https://www.linkedin.com/in/dastak90807",
+        "https://www.youtube.com/@Dastak90807",
+        "https://www.snapchat.com/add/dastak90807",
+        "https://www.pinterest.com/dastak90807",
+        "https://share.google/nmpsQYND7NTAnZzqI",
+        "https://whatsapp.com/channel/0029VbEdgGRAu3aLblsW5g0Y"
+    ]
+}
 def ld_html(gs):
     items = [{'@type':'ListItem','position':i+1,'url':SITE+'/en/guides/%s/' % g['slug'],'name':g['title']} for i, g in enumerate(gs)]
     graph = [
-     {'@type':'CollectionPage','@id':SITE+'/en/guides/#page','url':SITE+'/en/guides/','name':'Punjab Driving License, Police & Vehicle Guides (Pakistan)','inLanguage':'en-PK',
+     json.loads(json.dumps(ORG)),
+     {'@type':'CollectionPage','@id':SITE+'/en/guides/#page','url':SITE+'/en/guides/','name':'Punjab License, Police & Vehicle Guides (Pakistan)','inLanguage':'en-PK',
       'description':'Step-by-step guides for Punjab driving license, police character certificate, domicile, token tax and vehicle transfer in Pakistan.',
       'isPartOf':{'@type':'WebSite','name':'Dastak Online Document Facilitation','url':SITE+'/'},
       'about':{'@type':'Organization','name':'Dastak Online Document Facilitation (Registered Facilitator Code 90807)','url':SITE+'/'},
