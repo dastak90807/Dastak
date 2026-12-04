@@ -1871,8 +1871,8 @@ PAGES.append(dict(
 PHASE4_PAGES.append("/downloads/")
 PAGES.append(dict(
     path="/how-it-works/", kind="page", en_title="How it works",
-    title="طریقہ کار: دستک سروس کیسے کام کرتی ہے | دستک 90807",
-    desc="بکنگ سے ڈیلیوری تک: دستک ایپ میں Doorstep Delivery اور کوڈ 90807، ادائیگی PSID سے، اور دستاویزات کی حفاظت۔ گوجرخان، راولپنڈی اور پورے پنجاب میں۔",
+    title="مریم کی دستک ڈور سٹیپ سروس بک کریں | کوڈ 90807",
+    desc="کوڈ 90807 کے ساتھ دستک ڈور سٹیپ سروس کیسے بک کریں: Doorstep Delivery چنیں، درخواست مکمل کریں، PSID سے ادائیگی کریں اور اپنی دستاویز ٹریک کریں۔",
     h1="طریقہ کار", og="/assets/dastak-online-document-facilitation-punjab-og.jpg?v=1",
     crumbs=[('طریقہ کار', '/ur/how-it-works/')], faqs=[]))
 PHASE4_PAGES.append("/how-it-works/")
