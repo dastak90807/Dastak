@@ -1532,16 +1532,16 @@ REVIEWS = (
     '<p class="eyebrow">ہمارے صارفین کی زبانی</p><h2>شہری کیا کہتے ہیں</h2>'
     '<p class="sub">گوجرخان، راولپنڈی اور پورے پنجاب میں جن شہریوں کی ہم نے مدد کی، ان کے منتخب تبصرے۔ <a href="/ur/reviews/">تمام کسٹمر ریویوز پڑھیں</a>۔</p></div>'
     '<a class="review-badge" href="https://share.google/nmpsQYND7NTAnZzqI" target="_blank" rel="noopener" data-ga-event="home_review_cta_click" '
-    'aria-label="81 گوگل ریویوز میں 5 میں سے 5.0 ریٹنگ۔ ہمارا گوگل بزنس پروفائل کھولیں">'
+    'aria-label="89 گوگل ریویوز میں 5 میں سے 5.0 ریٹنگ۔ ہمارا گوگل بزنس پروفائل کھولیں">'
     + HP["review_g"] +
     '<span class="review-score"><b class="ltr">5.0</b><span class="review-stars" aria-hidden="true">★★★★★</span></span>'
-    '<span class="review-meta"><b>گوگل ریٹنگ</b><small><span class="ltr">81</span> ریویوز · سب دیکھیں ←</small></span></a></div>'
+    '<span class="review-meta"><b>گوگل ریٹنگ</b><small><span class="ltr">89</span> ریویوز · سب دیکھیں ←</small></span></a></div>'
     '<div class="review-controls-row"><div class="review-controls">'
     '<button type="button" data-review-direction="1" aria-label="پچھلے تبصرے" aria-controls="home-review-track">→</button>'
     '<button type="button" data-review-direction="-1" aria-label="اگلے تبصرے" aria-controls="home-review-track">←</button></div></div>'
     '<div class="home-review-track" id="home-review-track" tabindex="0" role="region" aria-label="صارفین کے تبصرے">' + _track + '</div>'
     '<p class="sub">یہ تبصرے زیادہ تر ہمارے گوگل بزنس پروفائل اور چند فیس بک سفارشات سے لیے گئے ہیں اور صارفین کے اپنے الفاظ میں ہیں، اس لیے ان کا ترجمہ نہیں کیا گیا۔ '
-    'کچھ تبصرے اقتباس ہیں۔ 28 نومبر 2026 تک <span class="ltr">81</span> ریویوز سے گوگل ریٹنگ <span class="ltr">5.0</span>۔ ہر شخص کا تجربہ اور کام کا وقت مختلف ہو سکتا ہے۔ <a href="/ur/reviews/">تمام تبصرے پڑھیں</a></p>'
+    'کچھ تبصرے اقتباس ہیں۔ 4 دسمبر 2026 تک <span class="ltr">89</span> ریویوز سے گوگل ریٹنگ <span class="ltr">5.0</span>۔ ہر شخص کا تجربہ اور کام کا وقت مختلف ہو سکتا ہے۔ <a href="/ur/reviews/">تمام تبصرے پڑھیں</a></p>'
     '<div class="row"><a data-ga-event="home_review_cta_click" class="btn y" href="https://g.page/r/CcbPfWByTNL1ECE/review" target="_blank" rel="noopener">گوگل پر ریویو دیں</a>'
     '<a data-ga-event="home_review_cta_click" class="btn o" href="https://www.facebook.com/Dastak90807/reviews" target="_blank" rel="noopener">فیس بک پر ریویو دیں</a></div></div></section>'
 )
@@ -1878,8 +1878,8 @@ PAGES.append(dict(
 PHASE4_PAGES.append("/how-it-works/")
 PAGES.append(dict(
     path="/reviews/", kind="page", en_title="Reviews",
-    title="دستک 90807 کسٹمر ریویوز: گوگل اور فیس بک | دستک 90807",
-    desc="Google اور Facebook پر دستک 90807 کے اصل کسٹمر ریویوز پڑھیں، یا کام مکمل ہونے کے بعد اپنا ریویو دیں۔ ہم کبھی ریویوز خود نہیں لکھتے اور نہ خریدتے ہیں۔",
+    title="دستک 90807 ریویوز | گوجرخان فیسیلیٹیٹر",
+    desc="دستک 90807 کے اصل گوگل ریویوز پڑھیں، گوجرخان میں محمد عثمان کی مریم کی دستک رجسٹرڈ فیسیلیٹیٹر سروس۔ 89 گوگل ریویوز میں ریٹنگ 5.0۔",
     h1="کسٹمر ریویوز", og="/assets/dastak-online-document-facilitation-punjab-og.jpg?v=1",
     crumbs=[('کسٹمر ریویوز', '/ur/reviews/')], faqs=[]))
 PHASE4_PAGES.append("/reviews/")

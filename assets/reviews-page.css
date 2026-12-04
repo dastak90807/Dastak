@@ -1,0 +1,24 @@
+/* Reviews page (Dec 2026). Loaded only by /en/reviews/ and /ur/reviews/. */
+.page-reviews .rv{margin:0 auto}
+.page-reviews .rv-rating{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;background:#fff;border:1px solid var(--bd);border-radius:16px;padding:14px 18px;margin:18px 0;color:var(--mut);line-height:1.6}
+.page-reviews .rv-score{display:inline-flex;align-items:center;gap:8px}
+.page-reviews .rv-score b{font-size:34px;line-height:1;color:var(--dg)}
+.page-reviews .rv-stars{color:#E0A100;letter-spacing:2px;white-space:nowrap}
+.page-reviews .rv-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:16px 0}
+.page-reviews .rv-card{margin:0;background:#fff;border:1px solid var(--bd);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.page-reviews .rv-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.page-reviews .rv-chip{background:var(--mint);color:var(--dg);font-weight:700;font-size:13px;border-radius:999px;padding:4px 11px}
+.page-reviews .rv-card blockquote{margin:0;font-size:16px;line-height:1.7;color:var(--ink)}
+.page-reviews .rv-card blockquote p{margin:0}
+.page-reviews .rv-card figcaption{margin-top:auto;font-size:14px;color:var(--mut)}
+.page-reviews .rv-card figcaption strong{display:block;color:var(--ink);font-size:15px}
+.page-reviews .rv-steps{counter-reset:rv;list-style:none;margin:14px 0;padding:0;display:grid;gap:10px}
+.page-reviews .rv-steps li{position:relative;padding-inline-start:42px;line-height:1.6}
+.page-reviews .rv-steps li::before{counter-increment:rv;content:counter(rv);position:absolute;inset-inline-start:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--g);color:#fff;font-weight:800;display:grid;place-items:center}
+.page-reviews .rv-links{margin:12px 0 0;padding-inline-start:20px;display:grid;gap:6px}
+.page-reviews .rv-faq details{border:1px solid var(--bd);border-radius:14px;padding:12px 16px;margin:10px 0;background:#fff}
+.page-reviews .rv-faq summary{font-weight:700;cursor:pointer;color:var(--dg);line-height:1.5}
+.page-reviews .rv-faq details p{margin:10px 0 0;line-height:1.7}
+.page-reviews .rv-faq .row{margin-top:18px}
+@media(max-width:900px){.page-reviews .rv-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.page-reviews .rv-grid{grid-template-columns:1fr}.page-reviews .rv-score b{font-size:30px}}
