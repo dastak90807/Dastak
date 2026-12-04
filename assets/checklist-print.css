@@ -1,0 +1,22 @@
+/* Document checklist: PDF button, service link and branded print sheet */
+.checklist-v2 .ck-pdf{cursor:pointer;font:inherit;font-weight:800}
+.checklist-v2 .ck-pdf[hidden],.checklist-v2 .ck-guide[hidden]{display:none}
+.checklist-v2 .ck-guide{display:inline-block;margin-top:14px;font-weight:700;text-decoration:underline}
+#ck-print{display:none}
+@media print{
+  @page{margin:14mm}
+  body.ck-can-print>*:not(#ck-print){display:none!important}
+  body.ck-can-print{background:#fff;padding:0;margin:0}
+  body.ck-can-print #ck-print{display:block;color:#111;font-size:12pt;line-height:1.6;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #ck-print .ck-p-logo{width:190px;height:auto}
+  #ck-print h2{margin:10px 0 0;color:#0e4b28;font-size:18pt}
+  #ck-print h3{margin:4px 0;font-size:13pt}
+  #ck-print ul{list-style:none;padding:0;margin:12px 0}
+  #ck-print li{display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid #ccd;padding:7px 0;break-inside:avoid}
+  #ck-print li b{white-space:nowrap}
+  #ck-print .ok{color:#0e4b28}
+  #ck-print .miss{color:#a11}
+  #ck-print .ck-p-contact{margin:4px 0;font-weight:700}
+  #ck-print .ck-p-date,#ck-print .ck-p-disc{font-size:10pt;color:#444}
+  #ck-print .ck-p-mark{position:fixed;top:45%;left:0;right:0;text-align:center;transform:rotate(-28deg);font-size:58pt;font-weight:900;color:rgba(14,75,40,.1);direction:ltr;pointer-events:none}
+}

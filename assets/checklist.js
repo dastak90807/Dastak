@@ -12,21 +12,85 @@
   const progress = document.querySelector('.checklist-progress');
   const share = document.getElementById('checklist-share');
   let services = [];
+  const make = (tag, className, text) => {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text) node.textContent = text;
+    return node;
+  };
   const ur = (document.documentElement.lang || '').toLowerCase().startsWith('ur');
   const L = ur ? {
     ready: (a, b) => b + ' میں سے ' + a + ' ضروری دستاویزات تیار',
     head: 'پنجاب دستاویزات کی چیک لسٹ\nسروس: ', readyH: '\n\nتیار دستاویزات:\n', missH: '\n\nموجود نہیں / رہنمائی چاہیے:\n',
     noneReady: 'کوئی تیار نہیں', none: 'کوئی نہیں', pickType: 'درخواست کی قسم منتخب کریں',
     choose: 'چیک لسٹ دیکھنے کے لیے دستاویز کی قسم منتخب کریں۔', ifApp: ' (اگر لاگو ہو)',
-    data: '/assets/checklist-data-ur.json', down: '<p class="note">چیک لسٹ عارضی طور پر دستیاب نہیں۔</p>',
+    data: '/assets/checklist-data-ur.json',
+    pdf: 'پی ڈی ایف محفوظ کریں / پرنٹ', guide: 'اس سروس کی مکمل تفصیل', base: '/ur/services/',
+    title: 'پنجاب دستاویزات کی چیک لسٹ', yes: 'تیار', no: 'موجود نہیں',
+    by: 'محمد عثمان — رجسٹرڈ فیسیلیٹیٹر، کوڈ 90807', wa: 'واٹس ایپ:',
+    disc: 'دستک 90807 ایک رجسٹرڈ سٹیزن فیسیلیٹیٹر ہے، سرکاری محکمہ یا سرکاری پورٹل نہیں۔ تازہ ترین تقاضے dastak.punjab.gov.pk پر چیک کریں۔', down: '<p class="note">چیک لسٹ عارضی طور پر دستیاب نہیں۔</p>',
     labels: ['لرنر ڈرائیونگ پرمٹ', 'لائسنس کی تجدید / ڈپلیکیٹ', 'انٹرنیشنل ڈرائیونگ پرمٹ', 'گاڑی کی ملکیت کی منتقلی', 'نئی گاڑی کی رجسٹریشن', 'پولیس کریکٹر سرٹیفیکیٹ', 'پولیس گمشدگی رپورٹ', 'کرایہ دار کی رجسٹریشن', 'ڈومیسائل سرٹیفیکیٹ', 'پیدائش، نکاح یا ای اسٹامپ']
   } : {
     ready: (a, b) => a + ' of ' + b + ' required documents ready',
     head: 'Punjab document checklist\nService: ', readyH: '\n\nDocuments ready:\n', missH: '\n\nDocuments missing / need guidance:\n',
     noneReady: 'None marked ready', none: 'None', pickType: 'Select application type',
     choose: 'Choose a document type to see its checklist.', ifApp: ' (if applicable)',
-    data: '/assets/checklist-data.json', down: '<p class="note">The checklist is temporarily unavailable.</p>',
+    data: '/assets/checklist-data.json',
+    pdf: 'Save PDF / Print', guide: 'Full details for this service', base: '/en/services/',
+    title: 'Punjab Document Checklist', yes: 'Ready', no: 'Missing',
+    by: 'Muhammad Usman — Registered Facilitator, Code 90807', wa: 'WhatsApp:',
+    disc: 'Dastak 90807 is a Registered Citizen Facilitator, not a government department or official portal. Check the latest requirements on dastak.punjab.gov.pk.', down: '<p class="note">The checklist is temporarily unavailable.</p>',
     labels: ['Learner driving permit', 'License renewal / duplicate', 'International driving permit', 'Vehicle ownership transfer', 'New vehicle registration', 'Police character certificate', 'Police loss report', 'Tenant registration', 'Domicile certificate', 'Birth, marriage or e-stamp']
+  };
+
+  // Service page for each dropdown entry; arrays follow the "Application type" order.
+  const PAGES = ['learner-driving-license', ['renewal-of-regular-license', 'duplicate-driving-license'], 'renewal-international-driving-license', 'transfer-of-motor-vehicle', 'motor-vehicle-registration', 'character-certificate', 'loss-report', 'tenant-registration', 'domicile-certificate', ['birth-certificate', 'marriage-certificate', 'e-stamping']];
+
+  const pdfButton = make('button', 'btn o ck-pdf', L.pdf);
+  pdfButton.type = 'button';
+  pdfButton.hidden = true;
+  pdfButton.addEventListener('click', () => window.print());
+  const guideLink = make('a', 'ck-guide', L.guide);
+  guideLink.hidden = true;
+  share.after(pdfButton);
+  notes.after(guideLink);
+  const sheet = make('div');
+  sheet.id = 'ck-print';
+  document.body.append(sheet);
+
+  const setGuide = () => {
+    const page = PAGES[Number(selector.value)];
+    const slug = Array.isArray(page) ? (variantSelect.value === '' ? null : page[Number(variantSelect.value)]) : page;
+    guideLink.hidden = !selector.value || !slug;
+    if (!guideLink.hidden) guideLink.href = L.base + slug + '/';
+  };
+
+  const buildSheet = serviceName => {
+    const logo = make('img', 'ck-p-logo');
+    logo.src = '/assets/dastak-90807-transparent.png';
+    logo.alt = 'Dastak 90807';
+    const rows = make('ul');
+    list.querySelectorAll('input').forEach(input => {
+      const row = make('li');
+      row.append(make('span', '', input.dataset.label), make('b', input.checked ? 'ok' : 'miss', input.checked ? '✓ ' + L.yes : '✗ ' + L.no));
+      rows.append(row);
+    });
+    const contact = make('p', 'ck-p-contact', L.wa + ' ');
+    const phone = make('bdi', '', '+92-345-5583530');
+    phone.dir = 'ltr';
+    contact.append(phone, ' · www.dastak90807.com');
+    sheet.replaceChildren(
+      make('div', 'ck-p-mark', 'DASTAK 90807'), logo, make('h2', '', L.title), make('h3', '', serviceName),
+      make('p', 'ck-p-date', new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })),
+      rows, ...[...notes.children].map(note => note.cloneNode(true)),
+      make('p', 'ck-p-contact', L.by), contact, make('p', 'ck-p-disc', L.disc));
+  };
+
+  // Empties the print sheet and hides the button until a full checklist is on screen.
+  const reset = () => {
+    pdfButton.hidden = true;
+    sheet.replaceChildren();
+    document.body.classList.remove('ck-can-print');
   };
 
   const update = () => {
@@ -44,11 +108,16 @@
     const missingList = [...list.querySelectorAll('input:not(:checked)')].map(input => '❌ ' + input.dataset.label);
     const message = L.head + service.name + (variant ? ' — ' + variant.name : '') + L.readyH + (readyList.join('\n') || L.noneReady) + L.missH + (missingList.join('\n') || L.none);
     share.href = 'https://wa.me/923455583530?text=' + encodeURIComponent(message);
+    buildSheet(service.name + (variant ? ' — ' + variant.name : ''));
+    pdfButton.hidden = false;
+    document.body.classList.add('ck-can-print');
   };
 
   const show = () => {
     const service = services[Number(selector.value)];
     content.hidden = !selector.value || !service;
+    reset();
+    setGuide();
     if (content.hidden) return;
     title.textContent = service.name;
     variantField.hidden = !service.variants;
@@ -65,6 +134,8 @@
     const items = service.variants ? service.variants[Number(variantSelect.value)]?.items : service.items;
     list.replaceChildren();
     notes.replaceChildren();
+    reset();
+    setGuide();
     if (!items || (service.variants && !variantSelect.value)) {
       progressText.textContent = L.choose;
       progress.setAttribute('aria-valuenow', '0');
