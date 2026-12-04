@@ -135,7 +135,7 @@ def main():
         if os.path.exists(page):
             head = rd('en/guides/%s/index.html' % g['slug']).split('</head>')[0]
             ur = '/ur/guides/%s/' % g['slug']
-            for lang, href in (('en', u), ('ur', ur), ('x-default', u)):
+            for lang, href in (('en', u), ('x-default', u)) if g.get('en_only') else (('en', u), ('ur', ur), ('x-default', u)):
                 if '<link rel="alternate" hreflang="%s" href="%s%s">' % (lang, SITE, href) not in head:
                     bad.append('hreflang %s missing on %s' % (lang, u))
     print('\n'.join(bad) if bad else 'check OK: all guides in sitemap, llms.txt, search index; files exist')

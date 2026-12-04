@@ -1578,6 +1578,7 @@ TOOL_LINKS = ('<div class="home-tool-links"><p class="home-tool-links-label">م�
     + '</div></div><p class="home-tools-note">یہ صرف اندازہ ہے۔ سرکاری فیس پنجاب کا سرکاری سسٹم بناتا ہے۔ دستک 90807 ایک آزاد فیسیلیٹیشن سروس ہے۔</p>')
 # Newest 3 guides from assets/guides.json (same list as the English home), Urdu text from each guide's "ur" block.
 _GJ = json.load(open(os.path.join(ROOT, "assets", "guides.json"), encoding="utf-8"))["guides"]
+_GJ = [g for g in _GJ if not g.get("en_only")]  # guides without an Urdu page yet stay off the Urdu home
 _GJ = sorted(_GJ, key=lambda g: g["date"], reverse=True)  # stable: ties keep list order, like build_guides.py
 _missing_ur = [g["slug"] for g in _GJ[:3] if "ur" not in g]
 if _missing_ur:
