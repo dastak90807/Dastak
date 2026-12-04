@@ -1,0 +1,4 @@
+.card.book .book-steps{margin:14px 0 16px}
+.card.book .book-steps img{display:block;width:100%;height:auto;border-radius:12px}
+.service-detail .card.book .book-steps~.row .btn.o{background:#fff;color:var(--g);border:2px solid var(--g)}
+.service-detail .card.book .book-steps~.row .btn.o:hover{background:var(--mint)}
