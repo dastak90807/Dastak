@@ -1,0 +1,20 @@
+/* Guide pages, desktop layout (EN + UR). Loaded site-wide through the shared footer links; every rule is scoped to guides.
+   Container 1160px: main column ~780px + sticky "In this guide" sidebar 300px (switches sides automatically in RTL).
+   Below 1100px nothing here applies, so tablet and mobile keep the existing single column. */
+@media (min-width:1100px){
+  .page-shell .guide-article,
+  .service-detail>section.wrap:has(>nav.guide-contents){max-width:1160px!important;display:grid;grid-template-columns:minmax(0,1fr) 300px;column-gap:32px;row-gap:0;align-items:start}
+  .guide-article>*,
+  .service-detail>section.wrap:has(>nav.guide-contents)>*{grid-column:1;min-width:0}
+  .guide-article>header,
+  .service-detail>section.wrap:has(>nav.guide-contents)>header{grid-column:1/-1;grid-row:1}
+  .guide-article>nav.guide-contents,
+  .service-detail>section.wrap:has(>nav.guide-contents)>nav.guide-contents{grid-column:2;grid-row:2/span 80;position:sticky;top:96px;align-self:start;max-height:calc(100vh - 120px);overflow:auto;margin:0;padding:18px 18px 14px}
+  .guide-article>nav.guide-contents ul,
+  .service-detail>section.wrap:has(>nav.guide-contents)>nav.guide-contents ul{margin:.5rem 0 0;padding-inline-start:1.1rem}
+  .guide-article>nav.guide-contents li{margin:6px 0}
+  .page-shell .guide-article>section,
+  .service-detail>section.wrap:has(>nav.guide-contents)>section{padding:22px 26px}
+}
+/* Guides listing (EN + UR): same 1160px container, 3 cards per row */
+.guides-v2 .gp-wrap{max-width:1160px}
