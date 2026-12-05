@@ -55,3 +55,21 @@
 .service-directory-group a.svc:hover{background:#edf6f0;border-color:#90b8a1}
 @media(max-width:850px){.service-directory-group .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.service-directory>.wrap,.service-detail>.wrap{padding:26px 16px 36px}.service-detail .card,.service-module,.service-directory-group{padding:20px 18px;margin-bottom:18px;border-radius:12px}.service-detail h2,.service-directory h2{font-size:19px}.service-intro{padding-bottom:22px;margin-bottom:22px}.service-intro .meta{font-size:11px}.service-detail p,.service-detail li{font-size:14px}.service-detail .quick{padding:18px}.service-detail .book .row{grid-template-columns:1fr}.service-detail .book .btn.o{min-height:44px}.related-module ul,.service-directory-group .grid{grid-template-columns:1fr}.service-directory-group>p.sub{margin-left:0;margin-top:10px}.service-directory-group a.svc{min-height:60px;padding:13px 14px}.service-directory .directory-shortcuts{padding:18px}.service-directory .directory-shortcuts p{font-size:13px}}
+
+/* Desktop layout for service pages that have a booking box: 1200px wide, main text left, booking box right.
+   Under 1100px nothing here applies (phones and tablets keep the single column). Flips automatically in RTL. */
+@media (min-width:1100px){
+  .service-detail>.wrap:has(>.card.book){max-width:1200px!important;display:grid;grid-template-columns:minmax(0,1fr) 360px;column-gap:36px;align-items:start}
+  .service-detail>.wrap:has(>.card.book)>*{grid-column:1;min-width:0}
+  .service-detail>.wrap:has(>.card.book)>.service-intro,
+  .service-detail>.wrap:has(>.card.book)>.sd-glance,
+  .service-detail>.wrap:has(>.card.book)>.sd-actions,
+  .service-detail>.wrap:has(>.card.book)>.sd-trust{grid-column:1/-1}
+  .service-detail>.wrap:has(>.card.book)>.card.book{grid-column:2;grid-row:5/span 40;align-self:start;margin-bottom:0}
+  .service-detail>.wrap:has(>.card.book)>.card.book .row{flex-direction:column}
+  .service-detail>.wrap:has(>.card.book)>.card.book .row .btn{text-align:center}
+  .service-detail>.wrap:has(>.card.book)>.card.book .book-steps~ol{display:none}
+}
+@media (min-width:1100px) and (min-height:900px){
+  .service-detail>.wrap:has(>.card.book)>.card.book{position:sticky;top:96px}
+}
