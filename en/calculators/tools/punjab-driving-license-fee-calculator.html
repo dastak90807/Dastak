@@ -1212,7 +1212,7 @@
     .dl-answer { background: #f0f9f3; border-inline-start: 4px solid #146336; padding: 10px 14px; border-radius: 8px; font-weight: 500; }
     .dl-list, .dl-links { margin: 0 0 12px; padding-inline-start: 22px; list-style: disc; }
     .dl-list li, .dl-links li { margin: 4px 0; }
-    .dl-guide a, .dl-cta a:not(.dl-btn-green):not(.dl-btn-yellow) { color: #146336; font-weight: 700; text-decoration: underline; }
+    .dl-guide a, .dl-cta a:not(.dl-btn-green):not(.dl-btn-yellow):not(.dl-btn-call) { color: #146336; font-weight: 700; text-decoration: underline; }
     .dl-guide-crumbs { font-size: 13px; color: #475569; margin-bottom: 10px; }
     .dl-guide-crumbs a { text-decoration: none !important; }
     .dl-faq details { border: 1px solid #d7e8dc; border-radius: 10px; padding: 10px 14px; margin: 8px 0; background: #fff; }
@@ -1223,12 +1223,15 @@
     .dl-cta-btns { display: flex; flex-wrap: wrap; gap: 10px; margin: 6px 0 4px; }
     .dl-btn-green, .dl-btn-yellow { display: inline-flex; align-items: center; gap: 6px; padding: 11px 18px; border-radius: 999px; font-weight: 800; text-decoration: none; min-height: 44px; }
     .dl-btn-green { background: #146336; color: #fff; }
+    .dl-btn-call { display: inline-flex; align-items: center; gap: 6px; padding: 9px 18px; border-radius: 999px; font-weight: 800; text-decoration: none; min-height: 44px; border: 2px solid #146336; color: #146336; background: #fff; }
+    .dl-updated { margin: 2px 0 10px; font-size: 13px; color: #475569; }
     .dl-btn-yellow { background: #f3b722; color: #0e4b28; }
     .dl-guide .ltr, .dl-cta .ltr { white-space: nowrap; direction: ltr; unicode-bidi: isolate; display: inline-block; }
     .dl-disclaimer { font-size: 12.5px; color: #475569; border-top: 1px solid #e2e8f0; padding-top: 10px; margin-top: 14px; }
     body.is-embedded .dl-guide, body.is-embedded .dl-cta { display: none; }
     @media print { .dl-guide, .dl-cta { display: none !important; } }
   </style>
+<link rel="stylesheet" href="/assets/calc-footer.css?v=20261205">
 </head>
 <body>
   <noscript>
@@ -1661,6 +1664,7 @@
       <nav class="dl-guide-crumbs" aria-label="Breadcrumb">
         <a href="/en/">Home</a> <span aria-hidden="true">›</span> <a href="/en/calculators/">Fee Calculators</a> <span aria-hidden="true">›</span> <span>Driving License Fee Calculator</span>
       </nav>
+      <p class="dl-updated">Last updated: <time datetime="2026-12-05">5 December 2026</time></p>
 
       <h2 id="dlGuideHowTitle">How the Driving License Fee in Punjab Is Calculated</h2>
       <p class="dl-answer">The driving license fee in Punjab, Pakistan is the official yearly fee for your licence category, multiplied by the validity you choose from 1 to 5 years. A Rs 480 courier charge is added, plus a late fine if the licence expired, and a test fee for a fresh licence.</p>
@@ -1757,6 +1761,7 @@
       <p class="dl-cta-line"><strong>Registered Facilitator Code: 90807 | WhatsApp: +92-345-5583530</strong></p>
       <div class="dl-cta-btns">
         <a class="dl-btn-green" href="https://wa.me/923455583530" target="_blank" rel="noopener noreferrer" aria-label="Book driving license help on WhatsApp">Book on WhatsApp</a>
+        <a class="dl-btn-call" href="tel:+923455583530" aria-label="Call Registered Facilitator Dastak 90807">Call <span class="nw">+92-345-5583530</span></a>
         <a class="dl-btn-yellow" href="#dastakCalcContainer" aria-label="Go back to the driving license fee calculator">Calculate My Fee <span aria-hidden="true">↗</span></a>
       </div>
       <h3>Helpful Driving License Guides</h3>
@@ -1767,6 +1772,8 @@
         <li><a href="/en/guides/punjab-driving-license-renewal-from-abroad/">Driving license renewal from abroad</a></li>
         <li><a href="/en/services/duplicate-driving-license/">Duplicate driving license</a></li>
         <li><a href="/en/services/learner-driving-license/">Learner driving license</a></li>
+        <li><a href="/en/calculators/tools/punjab-car-token-tax-transfer-fee-calculator">Car token tax and transfer fee calculator</a></li>
+        <li><a href="/en/calculators/tools/punjab-bike-registration-transfer-fee-calculator">Motorcycle registration and transfer fee calculator</a></li>
       </ul>
       <p class="dl-disclaimer">Dastak Online Document Facilitation is an independent Registered Citizen Facilitator under the Government of Punjab's Maryam Ki Dastak program. It is not a government department or the official Dastak portal. Fees are set by the Government of Punjab; amounts here are estimates.</p>
     </aside>
@@ -1798,6 +1805,8 @@
     </footer>
 
   </div>
+
+  <footer class="ft clean-footer"></footer>
 
   <!-- Security Toast & Brand Integrity Lock: kept in an inert template; JS adds them to the page only when needed -->
   <template id="dastakGuardTpl">

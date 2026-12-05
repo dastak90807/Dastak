@@ -1,0 +1,60 @@
+/* Shared site footer styles for the standalone calculator pages (Dec 2026). Same rules as the site footer in site-polish.css, urdu-rtl.css and footer.css, so the injected footer looks identical. */
+.clean-footer{--dg:#0A3F35;--g:#0E7C66;--y:#F4B63D;--mint:#EAF5F1;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;text-align:start;line-height:1.5}
+.clean-footer:empty{display:none}
+.clean-footer *{box-sizing:border-box}
+/* base rules from style.css */
+.ft{background:var(--dg);color:#CFE6DF;padding:36px 20px 90px}
+.ft a,.ft span{display:block;color:#CFE6DF;margin:6px 0;font-size:14px;text-decoration:none}
+.ft a:hover{color:#fff}
+.ft h3{color:#fff;font-size:16px}
+.soc{display:flex;flex-wrap:wrap;gap:6px 14px}
+.soc a{display:inline}
+.ft .fh{color:#fff;font-size:16px;margin:0 0 8px;font-weight:700}
+.ft{overflow-wrap: anywhere;}
+.soc{gap: 8px;}
+.soc .social-icon{display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  border: 1px solid currentColor;
+  border-radius: 50%;}
+.social-icon svg{width: 21px; height: 21px;}
+.soc .social-icon:hover, .soc .social-icon:focus-visible{background: var(--mint);
+  color: var(--dg);}
+.clean-footer .footer-fineprint{flex-direction:column;align-items:center;gap:8px;text-align:center}.clean-footer .footer-fineprint p:first-child{max-width:none}
+.ft.clean-footer{padding:44px 24px 24px;background:var(--dg);color:#d6e7e1;border-top:3px solid var(--y);margin:0}
+.clean-footer .footer-grid{max-width:1152px;margin:0 auto;display:grid;grid-template-columns:1.4fr .8fr 1fr 1.25fr;gap:36px}
+.clean-footer h2{font-size:14px;font-weight:600;color:#fff;margin:0 0 16px;line-height:1.5;letter-spacing:.02em}
+.clean-footer p{margin:12px 0;font-size:13px;line-height:1.8;color:#d6e7e1}
+.clean-footer a{font-size:13px;line-height:1.7;color:#d6e7e1;margin:9px 0;text-decoration:none;overflow-wrap:anywhere}
+.clean-footer a:hover{color:var(--y);text-decoration:underline}
+.clean-footer .footer-logo{display:block;width:190px;max-width:100%;aspect-ratio:9/4;margin:0 0 4px;background:url(/assets/dastak90807-logo2.webp) left center/contain no-repeat}
+.clean-footer .footer-logo img{display:none}
+.clean-footer .footer-small{font-size:12px;color:#adcac0}
+.clean-footer .footer-small a{display:inline;font-size:inherit;margin:0;text-decoration:underline;text-underline-offset:2px}
+.clean-footer .footer-verify{font-weight:600;color:#fff}
+.clean-footer .footer-bottom{max-width:1152px;margin:28px auto 0;padding-top:20px;border-top:1px solid #ffffff24;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.clean-footer .footer-social{display:flex;align-items:center;gap:16px}
+.clean-footer .footer-social>span{font-size:12px;margin:0;color:#adcac0}
+.clean-footer .soc{display:flex;flex-wrap:wrap;gap:6px}
+.clean-footer .soc .social-icon{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;margin:0;border:1px solid #ffffff26;border-radius:50%;background:transparent;color:#d6e7e1;padding:7px}
+.clean-footer .soc .social-icon:hover{background:#ffffff10;color:var(--y)}
+.clean-footer .soc svg{width:18px;height:18px;flex:none}
+.clean-footer .footer-policies{display:flex;gap:18px;flex-wrap:wrap}
+.clean-footer .footer-policies a{font-size:12px;margin:0}
+.clean-footer .footer-fineprint{max-width:1152px;margin:18px auto 0;display:flex;justify-content:space-between;align-items:start;gap:24px}
+.clean-footer .footer-fineprint p{font-size:11px;color:#adcac0;margin:0;line-height:1.7}
+.clean-footer .footer-fineprint p:first-child{max-width:70ch}
+.clean-footer .footer-fineprint p:last-child{white-space:nowrap}
+@media(max-width:980px){.clean-footer .footer-grid{grid-template-columns:1fr 1fr;gap:28px 36px}.clean-footer .footer-bottom{align-items:start}.clean-footer .footer-social{align-items:start;flex-direction:column;gap:10px}}
+@media(max-width:700px){.ft.clean-footer{padding:32px 20px 150px}.clean-footer .footer-grid{gap:28px 20px}.clean-footer .footer-identity{grid-column:1/-1}.clean-footer .footer-contact{grid-column:1/-1}.clean-footer .footer-contact p{margin:8px 0}.clean-footer .footer-bottom,.clean-footer .footer-fineprint{flex-direction:column;gap:16px}.clean-footer .footer-social{gap:12px}.clean-footer .footer-fineprint p:last-child{white-space:normal}.clean-footer a{min-height:24px}.clean-footer .footer-grid>div:not(.footer-identity):not(.footer-contact)>a{padding:3px 0}}
+.ft.clean-footer{padding-bottom:88px}
+@media(max-width:700px){.ft.clean-footer{padding-bottom:150px}}
+html[lang="ur"] .ft .ltr,html[lang="ur"] .ft strong.ltr{display:inline;margin:0;white-space:nowrap;font-size:inherit;color:inherit}
+html[lang="ur"] .ft a.ltr,html[lang="ur"] .ft .footer-helpline a{display:inline;margin:0;font-weight:700;color:#fff}
+html[lang="ur"] .ft .footer-helpline{white-space:nowrap;margin:8px 0 0}
+html[lang="ur"] .ft .footer-contact a{white-space:nowrap}
+html[lang="ur"] .ft .nw{display:inline;margin:0;white-space:nowrap;font-size:inherit;color:inherit}
+@media print{.clean-footer{display:none}}
+html[lang="ur"] .clean-footer{font-family:'Noto Sans Arabic',Tahoma,'Segoe UI',sans-serif}

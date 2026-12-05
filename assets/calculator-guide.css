@@ -8,7 +8,7 @@
 .dl-answer { background: #f0f9f3; border-inline-start: 4px solid #146336; padding: 10px 14px; border-radius: 8px; font-weight: 500; }
 .dl-list, .dl-links { margin: 0 0 12px; padding-inline-start: 22px; list-style: disc; }
 .dl-list li, .dl-links li { margin: 4px 0; }
-.dl-guide a, .dl-cta a:not(.dl-btn-green):not(.dl-btn-yellow) { color: #146336; font-weight: 700; text-decoration: underline; }
+.dl-guide a, .dl-cta a:not(.dl-btn-green):not(.dl-btn-yellow):not(.dl-btn-call) { color: #146336; font-weight: 700; text-decoration: underline; }
 .dl-guide-crumbs { font-size: 13px; color: #475569; margin-bottom: 10px; }
 .dl-guide-crumbs a { text-decoration: none !important; }
 .dl-faq details { border: 1px solid #d7e8dc; border-radius: 10px; padding: 10px 14px; margin: 8px 0; background: #fff; }
@@ -19,6 +19,8 @@
 .dl-cta-btns { display: flex; flex-wrap: wrap; gap: 10px; margin: 6px 0 4px; }
 .dl-btn-green, .dl-btn-yellow { display: inline-flex; align-items: center; gap: 6px; padding: 11px 18px; border-radius: 999px; font-weight: 800; text-decoration: none; min-height: 44px; }
 .dl-btn-green { background: #146336; color: #fff; }
+    .dl-btn-call { display: inline-flex; align-items: center; gap: 6px; padding: 9px 18px; border-radius: 999px; font-weight: 800; text-decoration: none; min-height: 44px; border: 2px solid #146336; color: #146336; background: #fff; }
+    .dl-updated { margin: 2px 0 10px; font-size: 13px; color: #475569; }
 .dl-btn-yellow { background: #f3b722; color: #0e4b28; }
 .dl-guide .ltr, .dl-cta .ltr { white-space: nowrap; direction: ltr; unicode-bidi: isolate; display: inline-block; }
 .dl-disclaimer { font-size: 12.5px; color: #475569; border-top: 1px solid #e2e8f0; padding-top: 10px; margin-top: 14px; }

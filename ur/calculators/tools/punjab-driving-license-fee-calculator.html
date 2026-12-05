@@ -1178,7 +1178,7 @@
     .dl-answer { background: #f0f9f3; border-inline-start: 4px solid #146336; padding: 10px 14px; border-radius: 8px; font-weight: 500; }
     .dl-list, .dl-links { margin: 0 0 12px; padding-inline-start: 22px; list-style: disc; }
     .dl-list li, .dl-links li { margin: 4px 0; }
-    .dl-guide a, .dl-cta a:not(.dl-btn-green):not(.dl-btn-yellow) { color: #146336; font-weight: 700; text-decoration: underline; }
+    .dl-guide a, .dl-cta a:not(.dl-btn-green):not(.dl-btn-yellow):not(.dl-btn-call) { color: #146336; font-weight: 700; text-decoration: underline; }
     .dl-guide-crumbs { font-size: 13px; color: #475569; margin-bottom: 10px; }
     .dl-guide-crumbs a { text-decoration: none !important; }
     .dl-faq details { border: 1px solid #d7e8dc; border-radius: 10px; padding: 10px 14px; margin: 8px 0; background: #fff; }
@@ -1189,12 +1189,15 @@
     .dl-cta-btns { display: flex; flex-wrap: wrap; gap: 10px; margin: 6px 0 4px; }
     .dl-btn-green, .dl-btn-yellow { display: inline-flex; align-items: center; gap: 6px; padding: 11px 18px; border-radius: 999px; font-weight: 800; text-decoration: none; min-height: 44px; }
     .dl-btn-green { background: #146336; color: #fff; }
+    .dl-btn-call { display: inline-flex; align-items: center; gap: 6px; padding: 9px 18px; border-radius: 999px; font-weight: 800; text-decoration: none; min-height: 44px; border: 2px solid #146336; color: #146336; background: #fff; }
+    .dl-updated { margin: 2px 0 10px; font-size: 13px; color: #475569; }
     .dl-btn-yellow { background: #f3b722; color: #0e4b28; }
     .dl-guide .ltr, .dl-cta .ltr { white-space: nowrap; direction: ltr; unicode-bidi: isolate; display: inline-block; }
     .dl-disclaimer { font-size: 12.5px; color: #475569; border-top: 1px solid #e2e8f0; padding-top: 10px; margin-top: 14px; }
     body.is-embedded .dl-guide, body.is-embedded .dl-cta { display: none; }
     @media print { .dl-guide, .dl-cta { display: none !important; } }
   </style>
+<link rel="stylesheet" href="/assets/calc-footer.css?v=20261205">
 <link rel="stylesheet" href="/assets/calculator-ur.css?v=1">
 <script src="/assets/calculator-ur.js?v=2" defer></script>
 </head>
@@ -1610,6 +1613,7 @@
       <nav class="dl-guide-crumbs" aria-label="بریڈ کرمب">
         <a href="/ur/">ہوم</a> <span aria-hidden="true">‹</span> <a href="/ur/calculators/">فیس کیلکولیٹر</a> <span aria-hidden="true">‹</span> <span>ڈرائیونگ لائسنس فیس کیلکولیٹر</span>
       </nav>
+      <p class="dl-updated">آخری اپ ڈیٹ: <time datetime="2026-12-05">5 دسمبر 2026</time></p>
 
       <h2 id="dlGuideHowTitle">پنجاب میں ڈرائیونگ لائسنس فیس کا حساب کیسے لگتا ہے؟</h2>
       <p class="dl-answer">پنجاب میں ڈرائیونگ لائسنس فیس آپ کی لائسنس کیٹیگری کی سرکاری سالانہ فیس کو منتخب کردہ مدت (1 سے 5 سال) سے ضرب دے کر بنتی ہے۔ اس میں 480 روپے کوریئر چارجز شامل ہوتے ہیں، لائسنس کی میعاد ختم ہو تو جرمانہ، اور نئے لائسنس پر ٹیسٹ فیس بھی لگتی ہے۔</p>
@@ -1706,6 +1710,7 @@
       <p class="dl-cta-line"><strong>رجسٹرڈ فیسیلیٹیٹر کوڈ: <span class="ltr">90807</span> | واٹس ایپ: <span class="ltr">+92-345-5583530</span></strong></p>
       <div class="dl-cta-btns">
         <a class="dl-btn-green" href="https://wa.me/923455583530" target="_blank" rel="noopener noreferrer" aria-label="ڈرائیونگ لائسنس کے لیے واٹس ایپ پر بکنگ کریں">واٹس ایپ پر بکنگ کریں</a>
+        <a class="dl-btn-call" href="tel:+923455583530" aria-label="رجسٹرڈ فیسیلیٹیٹر دستک 90807 کو کال کریں">کال کریں <span class="nw">+92-345-5583530</span></a>
         <a class="dl-btn-yellow" href="#dastakCalcContainer" aria-label="ڈرائیونگ لائسنس فیس کیلکولیٹر پر واپس جائیں">اپنی فیس معلوم کریں <span aria-hidden="true">↖</span></a>
       </div>
       <h3>ڈرائیونگ لائسنس سے متعلق مفید گائیڈز</h3>
@@ -1716,6 +1721,8 @@
         <li><a href="/ur/guides/punjab-driving-license-renewal-from-abroad/">بیرون ملک سے ڈرائیونگ لائسنس کی تجدید</a></li>
         <li><a href="/ur/services/duplicate-driving-license/">ڈپلیکیٹ ڈرائیونگ لائسنس</a></li>
         <li><a href="/ur/services/learner-driving-license/">لرنر ڈرائیونگ لائسنس</a></li>
+        <li><a href="/ur/calculators/tools/punjab-car-token-tax-transfer-fee-calculator">کار ٹوکن ٹیکس اور ٹرانسفر فیس کیلکولیٹر</a></li>
+        <li><a href="/ur/calculators/tools/punjab-bike-registration-transfer-fee-calculator">موٹر سائیکل رجسٹریشن اور ٹرانسفر فیس کیلکولیٹر</a></li>
       </ul>
       <p class="dl-disclaimer">دستک آن لائن ڈاکومنٹ فیسیلیٹیشن حکومتِ پنجاب کے مریم کی دستک پروگرام کے تحت ایک آزاد رجسٹرڈ سٹیزن فیسیلیٹیٹر ہے۔ یہ کوئی سرکاری محکمہ یا سرکاری دستک پورٹل نہیں ہے۔ فیس حکومتِ پنجاب طے کرتی ہے؛ یہاں دی گئی رقوم صرف تخمینہ ہیں۔</p>
     </aside>
@@ -1744,6 +1751,8 @@
     </footer>
 
   </div>
+
+  <footer class="ft clean-footer"></footer>
 
   <!-- Security Toast & Brand Integrity Lock: kept in an inert template; JS adds them to the page only when needed -->
   <template id="dastakGuardTpl">
