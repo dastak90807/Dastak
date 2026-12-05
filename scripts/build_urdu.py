@@ -168,7 +168,7 @@ def page(p):
                       "areaServed": [{"@type": "AdministrativeArea", "name": n} for n in p.get("areas", ("Gujar Khan", "Rawalpindi", "Punjab"))]})
     if p.get("kind") == "guide":
         graph.append({"@type": "Article", "@id": ur_url + "#article", "headline": strip_tags(p["h1"]),
-                      "description": desc, "inLanguage": "ur", "dateModified": p.get("date", UPDATED), "datePublished": p.get("date", UPDATED),
+                      "description": desc, "inLanguage": "ur", "dateModified": p.get("date", UPDATED), "datePublished": p.get("published", p.get("date", UPDATED)),
                       "author": {"@type": "Person", "@id": SITE + "/#person", "name": "Muhammad Usman",
                                  "alternateName": "محمد عثمان", "jobTitle": "Registered Dastak Facilitator (Code 90807)"},
                       "publisher": {"@id": SITE + "/#org"}, "image": og_img, "mainEntityOfPage": ur_url})
@@ -287,6 +287,8 @@ R = {
     "vehicle_guide": ("/ur/guides/vehicle-transfer-token-tax-punjab/", "گاڑی اور بائیک ٹرانسفر گائیڈ", "دستاویزات، پاک آئی ڈی بائیومیٹرک اور PSID"),
     "domicile": ("/ur/services/domicile-certificate/", "ڈومیسائل سرٹیفیکیٹ", "دستاویزات اور طریقہ، گوجرخان اور راولپنڈی"),
     "calc": ("/ur/calculators/", "فیس کیلکولیٹر", "لائسنس، گاڑی اور موٹر سائیکل فیس کا اندازہ"),
+    "valid_guide": ("/ur/guides/pakistan-international-driving-license-valid-countries/", "پاکستان انٹرنیشنل ڈرائیونگ لائسنس: کن ممالک میں درست ہے؟", "ممالک کی فہرست اور سفر سے پہلے کی تیاری"),
+    "faq": ("/ur/faqs/", "پنجاب دستاویزی خدمات کے سوالات", "بکنگ، فیس اور دستاویزات کے جواب"),
     "gk": ("/ur/gujar-khan/", "گوجرخان میں دستک سروس", "گھر پر دستاویزات کی سہولت"),
     "contact": ("/ur/contact/", "رابطہ", f"واٹس ایپ، کال اور دفتر کا پتہ"),
 }
@@ -612,7 +614,7 @@ PAGES.append(dict(
              "<p>تجدید کے بعد بیرون ملک جانا ہے؟ انٹرنیشنل ڈرائیونگ پرمٹ درست پنجاب لائسنس کے مطابق ہونا چاہیے، اس لیے نیا کارڈ آنے کے بعد ہماری <a href=\"/ur/services/renewal-international-driving-license/\">انٹرنیشنل ڈرائیونگ پرمٹ کی تجدید</a> سروس دیکھیں۔</p>"),
         ],
         hero=("/assets/punjab-driving-license-renewal-guide-dastak-90807.webp", _RN_HERO_ALT),
-        related=(R["renew"], R["abroad_guide"], R["track"], R["elicense_guide"], ("/ur/services/duplicate-driving-license/", "ڈپلیکیٹ ڈرائیونگ لائسنس", "گم یا خراب لائسنس کی جگہ نیا کارڈ"), R["calc"]),
+        related=(R["renew"], R["abroad_guide"], R["track"], R["elicense_guide"], R["valid_guide"], ("/ur/services/duplicate-driving-license/", "ڈپلیکیٹ ڈرائیونگ لائسنس", "گم یا خراب لائسنس کی جگہ نیا کارڈ"), R["calc"]),
         sources=(("https://dastak.punjab.gov.pk/", "سرکاری دستک پورٹل (مریم کی دستک)"), ("https://dlims.punjab.gov.pk/", "پنجاب DLIMS: لائسنس کی معلومات اور تصدیق (سرکاری)")))),
     faqs=[
         ("پنجاب میں ڈرائیونگ لائسنس آن لائن کیسے رینیو کروائیں؟",
@@ -772,7 +774,7 @@ PAGES.append(dict(
              "<p>اپلائی کرنے سے پہلے پاسپورٹ یا شناختی کارڈ گم ہو گیا؟ <a href=\"/ur/services/loss-report/\">گمشدگی رپورٹ</a> بھی دستک سے آن لائن بنتی ہے۔</p>"),
         ],
         hero=("/assets/punjab-police-character-certificate-guide-dastak-90807.webp", _PC_HERO_ALT),
-        related=(R["character"], ("/ur/services/general-police-verification/", "جنرل پولیس ویریفیکیشن", "پاکستان میں نوکری اور داخلے کے لیے"), ("/ur/services/loss-report/", "گمشدگی رپورٹ", "گمشدہ دستاویزات کی آن لائن رپورٹ"), R["abroad_guide"], R["contact"]),
+        related=(R["character"], ("/ur/services/general-police-verification/", "جنرل پولیس ویریفیکیشن", "پاکستان میں نوکری اور داخلے کے لیے"), ("/ur/services/loss-report/", "گمشدگی رپورٹ", "گمشدہ دستاویزات کی آن لائن رپورٹ"), R["abroad_guide"], R["contact"], R["faq"]),
         sources=(("https://dastak.punjab.gov.pk/", "سرکاری دستک پورٹل (مریم کی دستک)"), ("https://pkm.punjab.gov.pk/", "پنجاب پولیس خدمت مرکز (سرکاری)"), ("https://pkm.punjab.gov.pk/public/app/verification", "PKM سرٹیفیکیٹ تصدیق (سرکاری)")))),
     faqs=[
         ("پنجاب میں پولیس کریکٹر سرٹیفیکیٹ آن لائن کیسے اپلائی کریں؟",
@@ -1023,7 +1025,7 @@ PAGES.append(dict(
              f"<p><a href=\"{WA}\">واٹس ایپ</a> پر پانچ منٹ کی جانچ ان میں سے تقریباً ہر مسئلے سے بچا لیتی ہے۔</p>"),
         ],
         hero=(_AB_IMG + ".webp", _AB_HERO_ALT),
-        related=(R["renew_guide"], R["track"], R["character"], R["token"], R["transfer"], R["gk"]),
+        related=(R["renew_guide"], R["track"], R["valid_guide"], R["character"], R["token"], R["transfer"], R["gk"]),
         sources=(("https://dastak.punjab.gov.pk/", "سرکاری دستک پورٹل"), ("https://dlims.punjab.gov.pk/", "پنجاب DLIMS (سرکاری)"), ("/ur/citizen-tools/", "پنجاب کے سرکاری پورٹلز کی فہرست"))),
     faqs=[
         ("کیا میں بیرون ملک سے پنجاب ڈرائیونگ لائسنس رینیو کروا سکتا ہوں؟",
