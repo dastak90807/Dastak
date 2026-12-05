@@ -4,8 +4,12 @@ SLUG = "domicile-stamp-paper-gujar-khan-rawalpindi"
 SVC = "/ur/services/domicile-certificate/"
 WA = ("https://wa.me/923455583530?text=Assalam%20o%20Alaikum.%20Mujhe%20Facilitator%20Code%2090807%20ke%20sath"
       "%20Gujar%20Khan%20mein%20domicile%20certificate%20banwana%20hai.")
-OG = "/assets/dastak-online-document-facilitation-punjab-og.jpg?v=1"
-OG_ALT = "دستک آن لائن ڈاکومنٹ فیسیلیٹیشن، رجسٹرڈ فیسیلیٹیٹر کوڈ 90807، گوجرخان اور راولپنڈی میں پنجاب کی دستاویزات میں مدد"
+OG = "/assets/domicile-certificate-gujar-khan-dastak-90807-og.jpg"
+OG_ALT = "گوجرخان میں گھر کے باہر دستاویزات کا فولڈر پکڑے رجسٹرڈ دستک فیسیلیٹیٹر اور شہری، گوجرخان اور راولپنڈی میں ڈومیسائل سرٹیفیکیٹ کی مدد کا بینر"
+HERO = "/assets/domicile-certificate-gujar-khan-dastak-90807.webp"
+HERO_ALT = OG_ALT + "، دستک آن لائن ڈاکومنٹ فیسیلیٹیشن (رجسٹرڈ فیسیلیٹیٹر کوڈ 90807)"
+DOC_ALT = "گوجرخان میں ڈومیسائل سرٹیفیکیٹ کی دستاویزات کا خاکہ: پی ون فارم، تصویر، درخواست گزار کا شناختی کارڈ یا ب فارم، والد، والدہ یا شوہر کا شناختی کارڈ، ای اسٹامپ حلف نامہ، تعلیمی سرٹیفیکیٹ اور یوٹیلیٹی بل، اور مختلف ضلع کی صورت میں این او سی کا نوٹ"
+DOC_FIG = ("<figure class=\"guide-figure\"><img src=\"/assets/domicile-certificate-documents-gujar-khan-dastak-90807.webp\" width=\"1600\" height=\"1073\" loading=\"lazy\" decoding=\"async\" alt=\"" + DOC_ALT + "\"></figure>")
 
 
 def build(ns):
@@ -47,7 +51,7 @@ def build(ns):
           '<li><b>تازہ تعلیمی سرٹیفیکیٹ:</b> درخواست گزار کے اپنے نام پر ہونا ضروری ہے۔</li>'
           '<li><b>یوٹیلیٹی بل:</b> درخواست میں لکھے پتے کا۔ ہمارے تجربے میں والد یا دادا کے نام کا بل عموماً قبول ہو جاتا ہے۔</li></ul>'
           '<p>ہر چیز کی کاپیاں اور تصدیق ایک جیسی نہیں ہوتیں۔ پہلی تصاویر واٹس ایپ پر بھیجیں تاکہ ہم بتا دیں کہ آپ کے کیس میں کیا چاہیے، اور آپ کو کچھ دو بار پرنٹ یا تصدیق نہ کروانا پڑے۔</p>'
-          + cta_mid)
+          + DOC_FIG + cta_mid)
     s3 = ('<p class="answer-block">جی ہاں۔ گوجرخان کا ڈومیسائل سرٹیفیکیٹ رجسٹرڈ دستک فیسیلیٹیٹر کے ذریعے تحصیل آفس جائے بغیر بنوایا جا سکتا ہے۔ آپ دستاویزات واٹس ایپ پر بھیجتے ہیں، فیسیلیٹیٹر سرکاری پنجاب دستک سسٹم سے جمع کرواتا ہے، اور محکمہ سرٹیفیکیٹ کی منظوری دیتا ہے۔</p>'
           '<p>شہری کا کام مختصر ہے: دستاویزات کی صاف تصاویر بھیجیں، PSID ادا کریں اور محکمے کا انتظار کریں۔ اگر کوئی اصل دستاویز یا دستخط درکار ہوں تو ہم جمع کروانے سے پہلے بتاتے ہیں، بعد میں نہیں۔</p>'
           '<p>دستک مریم کی دستک پروگرام کے تحت ایک آزاد رجسٹرڈ فیسیلیٹیٹر ہے، اور حتمی فیصلہ محکمے کا ہوتا ہے۔ شروع کرنے سے پہلے آپ پنجاب ڈومیسائل کے سرکاری پورٹل پر شرائط بھی پڑھ سکتے ہیں، اور ہمارے <a href="/ur/citizen-tools/">شہری سہولیات کے صفحے</a> پر سرکاری لنکس موجود ہیں۔</p>')
@@ -92,7 +96,7 @@ def build(ns):
     sources = (("https://dastak.punjab.gov.pk/", "سرکاری دستک پورٹل (مریم کی دستک)"),
                ("https://domicile.punjab.gov.pk/", "پنجاب ڈومیسائل پورٹل (سرکاری)"),
                ("https://es.punjab-zameen.gov.pk/", "پنجاب ای اسٹامپ پورٹل (سرکاری)"))
-    body = guide_body(quick, sections, related=related, sources=sources, doorstep=False)
+    body = guide_body(quick, sections, hero=(HERO, HERO_ALT), related=related, sources=sources, doorstep=False)
     k = '</div>\n<nav class="guide-contents'
     assert body.count(k) == 1
     body = body.replace(k, "</div>" + cta_top + '\n<nav class="guide-contents', 1)
