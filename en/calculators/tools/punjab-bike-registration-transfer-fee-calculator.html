@@ -1436,10 +1436,10 @@
 
       <!-- Staff-only verification presets (visible only with ?admin=1 or #admin in the URL) -->
       <div id="adminTestBar" class="admin-bar hidden">
-        <button type="button" class="admin-preset" onclick="loadTestPreset('transfer', '70_100', '2025', 'on_time', 'filer')" aria-label="Test 1: Transfer (2025 Model → Total 5,670) (staff test preset)">Test 1: Transfer (2025 Model → Total 5,670)</button>
-        <button type="button" class="admin-preset" onclick="loadTestPreset('transfer', '101_125', '2020', 'on_time', 'filer')" aria-label="Test 2: Transfer (2020 Model → Total 4,920) (staff test preset)">Test 2: Transfer (2020 Model → Total 4,920)</button>
-        <button type="button" class="admin-preset" onclick="loadTestPreset('transfer', '70_100', 'pre_2016', 'on_time', 'filer')" aria-label="Test 3: Transfer (2015 &amp; Older → Total 4,160) (staff test preset)">Test 3: Transfer (2015 &amp; Older → Total 4,160)</button>
-        <button type="button" class="admin-preset" onclick="loadTestPreset('registration', '70_100', '2026', 'on_time', 'filer')" aria-label="Test 4: New Reg 70cc-100cc (Total 6,250) (staff test preset)">Test 4: New Reg 70cc-100cc (Total 6,250)</button>
+        <button type="button" class="admin-preset" onclick="loadTestPreset('transfer', '71_100', '2025', 'on_time', 'filer')" aria-label="Test 1: Transfer (2025 Model → Total 5,660) (staff test preset)">Test 1: Transfer (2025 Model → Total 5,660)</button>
+        <button type="button" class="admin-preset" onclick="loadTestPreset('transfer', '101_125', '2020', 'on_time', 'filer')" aria-label="Test 2: Transfer (2020 Model → Total 4,910) (staff test preset)">Test 2: Transfer (2020 Model → Total 4,910)</button>
+        <button type="button" class="admin-preset" onclick="loadTestPreset('transfer', '71_100', 'pre_2016', 'on_time', 'filer')" aria-label="Test 3: Transfer (2015 &amp; Older → Total 4,160) (staff test preset)">Test 3: Transfer (2015 &amp; Older → Total 4,160)</button>
+        <button type="button" class="admin-preset" onclick="loadTestPreset('registration', '71_100', '2026', 'on_time', 'filer')" aria-label="Test 4: New Reg 71cc-100cc (Total 6,250) (staff test preset)">Test 4: New Reg 71cc-100cc (Total 6,250)</button>
         <button type="button" class="admin-preset" onclick="loadTestPreset('registration', '101_125', '2026', 'on_time', 'filer')" aria-label="Test 5: New Reg 101cc-125cc (Total 6,750) (staff test preset)">Test 5: New Reg 101cc-125cc (Total 6,750)</button>
         <button type="button" class="admin-preset" onclick="loadTestPreset('registration', '126_150', '2026', 'on_time', 'filer')" aria-label="Test 6: New Reg 126cc-150cc (Total 7,250) (staff test preset)">Test 6: New Reg 126cc-150cc (Total 7,250)</button>
         <button type="button" class="admin-preset" onclick="loadTestPreset('registration', 'ev_bike', '2026', 'on_time', 'filer')" aria-label="Test 7: Electric EV Bike (Total 4,250) (staff test preset)">Test 7: Electric EV Bike (Total 4,250)</button>
@@ -1461,11 +1461,13 @@
           <label for="engineCategory" class="field-label">
             2. Engine Capacity / Category <span class="req-star">*</span>
           </label>
-          <select id="engineCategory" onchange="calculateBikeFees()" class="form-select" aria-label="Engine Capacity / Category of the motorcycle">
+          <select id="engineCategory" onchange="onServiceTypeChange()" class="form-select" aria-label="Engine Capacity / Category of the motorcycle">
             <option value="" selected>-- Select Engine Capacity --</option>
-            <option value="70_100">Up to 100cc (70cc / 100cc — CD 70, Pridor)</option>
+            <option value="up_to_70">Up to 70cc (CD 70, Dream 70)</option>
+            <option value="71_100">71cc to 100cc (CD 100, Pridor)</option>
             <option value="101_125">101cc to 125cc (CG 125, YBR 125)</option>
             <option value="126_150">126cc to 150cc (GS 150, CB 150F)</option>
+            <option value="above_150">Above 150cc (2% of invoice value)</option>
             <option value="ev_bike">Electric Motorcycle (EV Bike — Token Exempt)</option>
           </select>
         </div>
@@ -1493,11 +1495,11 @@
 
         <div id="customInvoiceWrapper" class="hidden">
           <label for="customInvoicePrice" class="field-label">
-            4. Optional Invoice Price (PKR) — 1% Calc
+            4. Invoice Price (PKR) — 2% Calc (needed above 150cc)
           </label>
-          <input type="number" inputmode="numeric" id="customInvoicePrice" aria-label="Optional Invoice Price in PKR for 1 percent valuation" min="0" step="1000" oninput="calculateBikeFees()" aria-describedby="invoiceHelp" placeholder="Leave blank for standard category rate" class="form-input" />
+          <input type="number" inputmode="numeric" id="customInvoicePrice" aria-label="Invoice Price in PKR for 2 percent registration fee" min="0" step="1000" oninput="calculateBikeFees()" aria-describedby="invoiceHelp" placeholder="Leave blank for standard category rate" class="form-input" />
           <p id="invoiceWarn" class="field-warn hidden" role="alert">Invoice amount looks too high — standard category fee is being used instead.</p>
-          <p id="invoiceHelp" class="field-help">Standard base fee applies automatically; enter showroom invoice price if you want exact 1% valuation.</p>
+          <p id="invoiceHelp" class="field-help">Motorcycles above 150cc pay 2% of the showroom invoice price as registration fee. Enter the invoice price for the exact amount.</p>
         </div>
 
         <div id="invoiceDelayWrapper" class="hidden">
@@ -1557,9 +1559,8 @@
           <div class="schedule-box">
             <div class="grid-4eq dastak-pill-header" style="text-align:center;">
               <div id="tblCol1Header">Transfer Fee</div>
-              <div>Smart Card</div>
-              <div>Number Plate</div>
-              <div>Lifetime Token</div>
+              <div>Reg. Card Fee</div>
+              <div>Life Time Token</div>
             </div>
             <div class="grid-4eq table-row" style="font-weight:800; border-bottom:none;">
               <div id="tblBaseFeeVal" style="color:#0e4b28;">Rs. 0</div>
@@ -1569,13 +1570,14 @@
             </div>
           </div>
 
+          <p class="field-help" style="margin:0 0 10px;">Estimate only. Government charges follow the official Excise schedule; the final amount is the PSID issued at submission.</p>
           <div id="modelYearScheduleCard" class="schedule-box" style="margin-bottom:0;">
             <div id="modelYearScheduleBanner" class="dastak-pill-header" style="text-align:center; border-bottom:1px solid #0a381e;">
               Estimated Total Charges (Transfer + Smart Card + Plate + Token + Facilitation)
             </div>
             <div class="my-head multi-year-subhead">
               <div style="text-align:left; padding-left:4px;">Model Year</div>
-              <div>Lifetime Token</div>
+              <div>Life Time Token</div>
               <div>Govt Fee</div>
               <div>Total PSID</div>
             </div>
@@ -1682,11 +1684,11 @@
             <span id="sumBaseVal" style="font-weight:700;">Rs. 0</span>
           </div>
           <div class="summary-item">
-            <span style="color:#475569;">Smart Card Fee (<span lang="ur">سمارٹ کارڈ فیس</span>):</span>
+            <span style="color:#475569;">Automated Registration Card Fee (<span lang="ur">سمارٹ کارڈ فیس</span>):</span>
             <span id="sumSmartCardVal" style="font-weight:700;">Rs. 0</span>
           </div>
           <div class="summary-item">
-            <span style="color:#475569;">Number Plate Fee (<span lang="ur">سرکاری نمبر پلیٹ</span>):</span>
+            <span style="color:#475569;">Additional Reg Mark Fee (<span lang="ur">نمبر پلیٹ</span>):</span>
             <span id="sumPlateVal" style="font-weight:700;">Rs. 0</span>
           </div>
           <div class="summary-item">
@@ -1694,7 +1696,7 @@
             <span id="sumTokenVal" style="font-weight:700; color:#b45309;">Rs. 0</span>
           </div>
           <div id="sumLateFineRow" class="summary-item hidden" style="background:#fef2f2; border:1px solid #fecaca; color:#7f1d1d;">
-            <span style="font-weight:600;">Late Registration Fine (&gt;30 Days):</span>
+            <span style="font-weight:600;">Late Registration Fee (&gt;30 Days):</span>
             <span id="sumLateFineVal" style="font-weight:800;">+ Rs. 500</span>
           </div>
           <div class="summary-item-govt">
@@ -1911,22 +1913,28 @@
       // 1. Base64-encoded 2026 Punjab Excise & Dastak rates payload
       //    (values unchanged from the original build — verify against the official schedule before each update)
       const _B64_EXCISE = [
-        "eyJjYXRzIjp7IjcwXzEwMCI6eyJsYWJlbCI6IlVwIHRvIDEwMGNjICg3MGNjIC8g",
-        "MTAwY2MgLSBDRCA3MCwgUHJpZG9yKSIsInJlZ0ZlZSI6MTUwMCwidHJhbnNmZXJG",
-        "ZWUiOjkyMCwic21hcnRDYXJkIjoxMzAwLCJwbGF0ZUZlZSI6MTAwMCwiZXZFeGVt",
-        "cHQiOmZhbHNlfSwiMTAxXzEyNSI6eyJsYWJlbCI6IjEwMWNjIHRvIDEyNWNjIChD",
-        "RyAxMjUsIFlCUiAxMjUpIiwicmVnRmVlIjoyMDAwLCJ0cmFuc2ZlckZlZSI6OTIw",
-        "LCJzbWFydENhcmQiOjEzMDAsInBsYXRlRmVlIjoxMDAwLCJldkV4ZW1wdCI6ZmFs",
-        "c2V9LCIxMjZfMTUwIjp7ImxhYmVsIjoiMTI2Y2MgdG8gMTUwY2MgKEdTIDE1MCwg",
-        "Q0IgMTUwRikiLCJyZWdGZWUiOjI1MDAsInRyYW5zZmVyRmVlIjo5MjAsInNtYXJ0",
-        "Q2FyZCI6MTMwMCwicGxhdGVGZWUiOjEwMDAsImV2RXhlbXB0IjpmYWxzZX0sImV2",
-        "X2Jpa2UiOnsibGFiZWwiOiJFbGVjdHJpYyBNb3RvcmN5Y2xlIChFViBCaWtlIC0g",
-        "VG9rZW4gRXhlbXB0KSIsInJlZ0ZlZSI6MTAwMCwidHJhbnNmZXJGZWUiOjkyMCwi",
-        "c21hcnRDYXJkIjoxMzAwLCJwbGF0ZUZlZSI6MTAwMCwiZXZFeGVtcHQiOnRydWV9",
-        "fSwidG9rZW5CeVllYXIiOnsiMjAyNiI6MTUwMCwiMjAyNSI6MTUwMCwiMjAyNCI6",
-        "MTM1MCwiMjAyMyI6MTIwMCwiMjAyMiI6MTA1MCwiMjAyMSI6OTAwLCIyMDIwIjo3",
-        "NTAsIjIwMTkiOjYwMCwiMjAxOCI6NDUwLCIyMDE3IjozMDAsIjIwMTYiOjE1MCwi",
-        "cHJlXzIwMTYiOjB9LCJkYXN0YWtGZWUiOjk1MH0="
+        "eyJjYXRzIjp7InVwX3RvXzcwIjp7ImxhYmVsIjoiVXAgdG8gNzBjYyAoQ0QgNzAs",
+        "IERyZWFtIDcwKSIsInJlZ0ZlZSI6MTAwMCwidHJhbnNmZXJGZWUiOjkxMCwic21h",
+        "cnRDYXJkIjoxMzAwLCJwbGF0ZUZlZSI6MTAwMCwiZXZFeGVtcHQiOmZhbHNlfSwi",
+        "NzFfMTAwIjp7ImxhYmVsIjoiNzFjYyB0byAxMDBjYyAoQ0QgMTAwLCBQcmlkb3Ip",
+        "IiwicmVnRmVlIjoxNTAwLCJ0cmFuc2ZlckZlZSI6OTEwLCJzbWFydENhcmQiOjEz",
+        "MDAsInBsYXRlRmVlIjoxMDAwLCJldkV4ZW1wdCI6ZmFsc2V9LCIxMDFfMTI1Ijp7",
+        "ImxhYmVsIjoiMTAxY2MgdG8gMTI1Y2MgKENHIDEyNSwgWUJSIDEyNSkiLCJyZWdG",
+        "ZWUiOjIwMDAsInRyYW5zZmVyRmVlIjo5MTAsInNtYXJ0Q2FyZCI6MTMwMCwicGxh",
+        "dGVGZWUiOjEwMDAsImV2RXhlbXB0IjpmYWxzZX0sIjEyNl8xNTAiOnsibGFiZWwi",
+        "OiIxMjZjYyB0byAxNTBjYyAoR1MgMTUwLCBDQiAxNTBGKSIsInJlZ0ZlZSI6MjUw",
+        "MCwidHJhbnNmZXJGZWUiOjkxMCwic21hcnRDYXJkIjoxMzAwLCJwbGF0ZUZlZSI6",
+        "MTAwMCwiZXZFeGVtcHQiOmZhbHNlfSwiYWJvdmVfMTUwIjp7ImxhYmVsIjoiQWJv",
+        "dmUgMTUwY2MgKDIlIG9mIGludm9pY2UgdmFsdWUpIiwicmVnRmVlIjowLCJpbnZv",
+        "aWNlUmF0ZSI6MC4wMiwidHJhbnNmZXJGZWUiOjkxMCwic21hcnRDYXJkIjoxMzAw",
+        "LCJwbGF0ZUZlZSI6MTAwMCwiZXZFeGVtcHQiOmZhbHNlfSwiZXZfYmlrZSI6eyJs",
+        "YWJlbCI6IkVsZWN0cmljIE1vdG9yY3ljbGUgKEVWIEJpa2UgLSBUb2tlbiBFeGVt",
+        "cHQpIiwicmVnRmVlIjoxMDAwLCJ0cmFuc2ZlckZlZSI6OTEwLCJzbWFydENhcmQi",
+        "OjEzMDAsInBsYXRlRmVlIjoxMDAwLCJldkV4ZW1wdCI6dHJ1ZX19LCJ0b2tlbkJ5",
+        "WWVhciI6eyIyMDI2IjoxNTAwLCIyMDI1IjoxNTAwLCIyMDI0IjoxMzUwLCIyMDIz",
+        "IjoxMjAwLCIyMDIyIjoxMDUwLCIyMDIxIjo5MDAsIjIwMjAiOjc1MCwiMjAxOSI6",
+        "NjAwLCIyMDE4Ijo0NTAsIjIwMTciOjMwMCwiMjAxNiI6MTUwLCJwcmVfMjAxNiI6",
+        "MH0sImRhc3Rha0ZlZSI6OTUwfQ=="
       ].join("");
       const _SIG_TOKENS = [
         "OTA4MDc=",
@@ -1939,10 +1947,10 @@
          CENTRALISED RULE CONSTANTS — same values the original used inline.
          NOT independently verified: confirm with Punjab Excise before use.
       ====================================================================== */
-      const TRANSFER_FEE_PRE_2016  = 910;   // transfer fee for "2015 or older" (2016+ uses data transferFee = 920)
+      const TRANSFER_FEE_PRE_2016  = 910;   // official motorcycle transfer fee: Rs. 910 for every model year
       const REG_TOKEN_TAX          = 1500;  // lifetime token on brand-new registration (all petrol categories)
       const LATE_REG_FINE          = 500;   // registration after 30 days of invoice
-      const INVOICE_REG_RATE       = 0.01;  // optional 1% of invoice registration fee
+      const INVOICE_REG_RATE       = 0.02;  // motorcycles above 150cc: registration fee is 2% of invoice value
       const MAX_INVOICE_PKR        = 5000000; // sanity cap on the invoice field
 
       const exciseData = Object.freeze((function() {
@@ -2096,12 +2104,13 @@
       function onServiceTypeChange() {
         const mode = $("serviceType").value;
         const customInvWrapper = $("customInvoiceWrapper");
+        const catNow = exciseData && exciseData.cats ? exciseData.cats[$("engineCategory").value] : null;
         const delayWrapper = $("invoiceDelayWrapper");
         const taxWrapper = $("taxStatusWrapper");
         const modelSelect = $("modelYear");
 
         if (mode === "registration") {
-          customInvWrapper.classList.remove("hidden");
+          customInvWrapper.classList.toggle("hidden", !(catNow && catNow.invoiceRate));
           delayWrapper.classList.remove("hidden");
           taxWrapper.classList.remove("hidden");
           if (!modelSelect.value) modelSelect.value = "2026";
@@ -2468,7 +2477,7 @@
         let baseExciseFee = 0;
         let tokenTax = 0;
         let lateFine = 0;
-        const usingInvoice = (mode === "registration" && customInvoiceVal > 0);
+        const usingInvoice = (mode === "registration" && Boolean(cat.invoiceRate) && customInvoiceVal > 0);
 
         // Lifetime Token Tax (model year for transfer; flat rate for new registration; EV exempt)
         if (cat.evExempt) {
@@ -2482,7 +2491,7 @@
         if (mode === "transfer") {
           baseExciseFee = transferBaseFor(cat, modelYr);
         } else {
-          baseExciseFee = usingInvoice ? Math.round(customInvoiceVal * INVOICE_REG_RATE) : cat.regFee;
+          baseExciseFee = cat.invoiceRate ? (usingInvoice ? Math.round(customInvoiceVal * INVOICE_REG_RATE) : 0) : cat.regFee;
           lateFine = (delayOpt === "late_30") ? LATE_REG_FINE : 0;
         }
 
@@ -2510,14 +2519,14 @@
         const modelLabel = modelObj ? modelObj.label : modelYr;
 
         setText("sumBaseLabel", (mode === "registration")
-          ? (usingInvoice ? "1% Invoice Registration Fee:" : "Base Registration Fee (رجسٹریشن فیس):")
+          ? (usingInvoice ? "2% Invoice Registration Fee:" : "Registration Fee (رجسٹریشن فیس):")
           : "Transfer Fee (ٹرانسفر فیس):");
         setText("sumBaseVal", fmtRs(baseExciseFee));
         setText("sumSmartCardVal", fmtRs(smartCardFee));
         setText("sumPlateVal", fmtRs(plateFee));
         setText("sumTokenLabel", (mode === "registration")
-          ? (cat.evExempt ? "Lifetime Token Tax (EV Exempt):" : "Lifetime Token Tax (New Registration):")
-          : `Lifetime Token Tax (${modelLabel}):`);
+          ? (cat.evExempt ? "Life Time Token (EV Exempt):" : "Life Time Token (New Registration):")
+          : `Life Time Token (${modelLabel}):`);
         setText("sumTokenVal", fmtRs(tokenTax));
         setText("sumGovtTotal", fmtRs(govtTotal));
         setText("sumFacilitatorVal", "+ " + fmtRs(dastakFee));
@@ -2554,14 +2563,14 @@
 
         // PDF slip data (same structure as the Driving License calculator)
         const pdfRows = [
-          { label: (mode === "registration") ? (usingInvoice ? "Registration Fee (1% of Invoice)" : "Base Registration Fee") : "Transfer of Ownership Fee", value: fmtRs(baseExciseFee) },
-          { label: "Smart Card Fee", value: fmtRs(smartCardFee) },
-          { label: "Number Plate Fee", value: fmtRs(plateFee) },
+          { label: (mode === "registration") ? (usingInvoice ? "Registration Fee (2% of Invoice)" : "Registration Fee") : "Transfer of Ownership Fee", value: fmtRs(baseExciseFee) },
+          { label: "Automated Registration Card Fee", value: fmtRs(smartCardFee) },
+          { label: "Additional Reg Mark Fee", value: fmtRs(plateFee) },
           { label: (mode === "registration")
-              ? (cat.evExempt ? "Lifetime Token Tax (EV Exempt)" : "Lifetime Token Tax (New Registration)")
-              : (cat.evExempt ? "Lifetime Token Tax (EV Exempt)" : "Lifetime Token Tax (" + modelLabel + ")"), value: fmtRs(tokenTax) }
+              ? (cat.evExempt ? "Life Time Token (EV Exempt)" : "Life Time Token (New Registration)")
+              : (cat.evExempt ? "Life Time Token (EV Exempt)" : "Life Time Token (" + modelLabel + ")"), value: fmtRs(tokenTax) }
         ];
-        if (lateFine > 0) pdfRows.push({ label: "Late Registration Fine (Beyond 30 Days of Invoice)", value: "+ " + fmtRs(lateFine) });
+        if (lateFine > 0) pdfRows.push({ label: "Late Registration Fee (Beyond 30 Days)", value: "+ " + fmtRs(lateFine) });
 
         let pdfPolicyLines;
         if (mode === "transfer") {
@@ -2602,8 +2611,8 @@
           `• Service: ${modeDisplay}\n` +
           `• Category: ${cat.label}\n` +
           `• Model Year: ${modelLabel}\n` +
-          `• ${usingInvoice ? "Reg. Fee (1% of invoice)" : "Base Fee"}: ${fmtRs(baseExciseFee)} | Smart Card: ${fmtRs(smartCardFee)} | Number Plate: ${fmtRs(plateFee)} | Token Tax: ${fmtRs(tokenTax)}\n` +
-          (lateFine > 0 ? `• Late Registration Fine: ${fmtRs(lateFine)}\n` : "") +
+          `• ${usingInvoice ? "Reg. Fee (2% of invoice)" : "Base Fee"}: ${fmtRs(baseExciseFee)} | Automated Registration Card Fee: ${fmtRs(smartCardFee)} | Additional Reg Mark Fee: ${fmtRs(plateFee)} | Token Tax: ${fmtRs(tokenTax)}\n` +
+          (lateFine > 0 ? `• Late Registration Fee: ${fmtRs(lateFine)}\n` : "") +
           `• Est. Official Govt Fee: ${fmtRs(govtTotal)}\n` +
           `• Facilitator Charges: ${fmtRs(dastakFee)}\n` +
           `• Total Estimated Cost: ${fmtRs(grandTotal)}\n` +
@@ -2616,7 +2625,7 @@
           `• Service: ${modeDisplay}\n` +
           `• Engine Category: ${cat.label}\n` +
           `• Model Year: ${modelLabel}\n` +
-          (lateFine > 0 ? `• Late Registration Fine: ${fmtRs(lateFine)}\n` : "") +
+          (lateFine > 0 ? `• Late Registration Fee: ${fmtRs(lateFine)}\n` : "") +
           `• Est. Govt Excise PSID: ${fmtRs(govtTotal)}\n` +
           `• Est. Total with Doorstep Service: ${fmtRs(grandTotal)}\n` +
           `Please guide me for doorstep processing.`

@@ -1455,17 +1455,11 @@
         </div>
 
         <div id="engineWrapper">
-          <label for="engineCategory" class="field-label">
+          <label for="engineCc" class="field-label">
             <span class="field-num">2.</span> Engine Capacity (CC) <span class="req-star">*</span>
           </label>
-          <select id="engineCategory" onchange="onServiceTypeChange()" class="form-select" aria-label="Engine Capacity (CC) of the car or jeep">
-            <option value="" selected>-- Select Engine Capacity --</option>
-            <option value="upto_1000">Up to 1000cc (Alto, Mehran, Cultus, WagonR)</option>
-            <option value="1001_1300">1001cc to 1300cc (Swift, Yaris, City 1.2/1.3)</option>
-            <option value="1301_1500">1301cc to 1500cc (Civic 1.5, Corolla X, BR-V)</option>
-            <option value="1501_2000">1501cc to 2000cc (Altis 1.6/1.8, Sportage, Tucson)</option>
-            <option value="above_2000">Above 2000cc (Fortuner, Prado, Revo, Land Cruiser)</option>
-          </select>
+          <input type="number" inputmode="numeric" id="engineCc" class="form-input" min="600" max="6000" step="1" placeholder="e.g. 1300" oninput="onServiceTypeChange()" aria-label="Engine capacity in cc of the car or jeep" aria-describedby="engineBandHelp">
+          <p id="engineBandHelp" class="field-help">Type the engine size from the registration book, between 600 and 6000 cc. Examples: Cultus 1000, Swift 1200, Yaris 1300, Civic 1500, Corolla 1600, Sportage 2000, Fortuner 2700.</p>
         </div>
 
         <div id="filerWrapper">
@@ -1568,8 +1562,8 @@
             <div class="grid-4eq dastak-pill-header" style="text-align:center;">
               <div id="tblCol1Header">Token Tax</div>
               <div id="tblCol2Header">Transfer Fee + 231B Tax</div>
-              <div id="tblCol3Header">Smart Card</div>
-              <div id="tblCol4Header">Number Plates</div>
+              <div id="tblCol3Header">Reg. Card Fee</div>
+              <div id="tblCol4Header">Reg Mark Fee</div>
             </div>
             <div class="grid-4eq table-row" style="font-weight:800; border-bottom:none;">
               <div id="tblCol1Val" style="color:#b45309;">Rs. 0</div>
@@ -1579,6 +1573,7 @@
             </div>
           </div>
 
+          <p class="field-help" style="margin:0 0 10px;">Estimate only. Government charges follow the official Excise and FBR schedule; the final amount is the PSID issued at submission.</p>
           <div class="schedule-box" style="margin-bottom:0;">
             <div id="matrixBanner" class="dastak-pill-header" style="text-align:center; border-bottom:1px solid #0a381e;">
               All Car Categories Comparison (Filer vs Non-Filer + Facilitation)
@@ -1682,11 +1677,11 @@
             <span id="sumWhtVal" style="font-weight:800;">Rs. 0</span>
           </div>
           <div id="sumSmartCardRow" class="summary-item hidden">
-            <span style="color:#475569;">Smart Card Fee (<span lang="ur">سمارٹ کارڈ فیس</span>):</span>
+            <span style="color:#475569;">Automated Registration Card Fee (<span lang="ur">سمارٹ کارڈ فیس</span>):</span>
             <span id="sumSmartCardVal" style="font-weight:700;">Rs. 0</span>
           </div>
           <div id="sumPlateRow" class="summary-item hidden">
-            <span style="color:#475569;">Number Plates Fee (<span lang="ur">سرکاری نمبر پلیٹس</span>):</span>
+            <span style="color:#475569;">Additional Reg Mark Fee (<span lang="ur">نمبر پلیٹس</span>):</span>
             <span id="sumPlateVal" style="font-weight:700;">Rs. 0</span>
           </div>
           <div class="summary-item">
@@ -1908,40 +1903,19 @@
       // Base64-encoded car excise & FBR rate payload — values unchanged from the original build.
       // NOT independently verified: confirm each rate with Punjab Excise (ePay Punjab / MTMIS) before use.
       const _B64_CAR = [
-        "eyJjYXRzIjp7InVwdG9fMTAwMCI6eyJsYWJlbCI6IlVwIHRvIDEwMDBjYyAoQWx0",
-        "bywgTWVocmFuLCBDdWx0dXMsIFdhZ29uUikiLCJzaG9ydCI6IlVwIHRvIDEwMDBj",
-        "YyIsImlzTGlmZXRpbWUiOnRydWUsIm12dFBlcmNlbnQiOjAsIm12dE1pbkZpbGVy",
-        "IjoyMDAwMCwibXZ0TWluTm9uRmlsZXIiOjIwMDAwLCJzZWMyMzRGaWxlciI6MCwi",
-        "c2VjMjM0Tm9uRmlsZXIiOjAsInByb2ZUYXgiOjAsInRyYW5zZmVyQmFzZSI6NDU0",
-        "MCwid2h0RmlsZXIiOjAsIndodE5vbkZpbGVyIjoxNTAwMCwic21hcnRDYXJkIjox",
-        "MzAwLCJwbGF0ZUZlZSI6MTUwMH0sIjEwMDFfMTMwMCI6eyJsYWJlbCI6IjEwMDFj",
-        "YyB0byAxMzAwY2MgKFN3aWZ0LCBZYXJpcywgQ2l0eSAxLjIvMS4zKSIsInNob3J0",
-        "IjoiMTAwMWNjIC0gMTMwMGNjIiwiaXNMaWZldGltZSI6ZmFsc2UsIm12dFBlcmNl",
-        "bnQiOjAuMDAzLCJtdnRNaW5GaWxlciI6MTgwMCwibXZ0TWluTm9uRmlsZXIiOjE4",
-        "MDAsInNlYzIzNEZpbGVyIjoxNzUwLCJzZWMyMzROb25GaWxlciI6MzUwMCwicHJv",
-        "ZlRheCI6MjAwLCJ0cmFuc2ZlckJhc2UiOjkwNzUsIndodEZpbGVyIjo3NTAwLCJ3",
-        "aHROb25GaWxlciI6MjI1MDAsInNtYXJ0Q2FyZCI6MTMwMCwicGxhdGVGZWUiOjE1",
-        "MDB9LCIxMzAxXzE1MDAiOnsibGFiZWwiOiIxMzAxY2MgdG8gMTUwMGNjIChDaXZp",
-        "YyAxLjUsIENvcm9sbGEgWCwgQlItVikiLCJzaG9ydCI6IjEzMDFjYyAtIDE1MDBj",
-        "YyIsImlzTGlmZXRpbWUiOmZhbHNlLCJtdnRQZXJjZW50IjowLjAwMywibXZ0TWlu",
-        "RmlsZXIiOjYwMDAsIm12dE1pbk5vbkZpbGVyIjo2MDAwLCJzZWMyMzRGaWxlciI6",
-        "MzAwMCwic2VjMjM0Tm9uRmlsZXIiOjYwMDAsInByb2ZUYXgiOjIwMCwidHJhbnNm",
-        "ZXJCYXNlIjo5MDc1LCJ3aHRGaWxlciI6NzUwMCwid2h0Tm9uRmlsZXIiOjIyNTAw",
-        "LCJzbWFydENhcmQiOjEzMDAsInBsYXRlRmVlIjoxNTAwfSwiMTUwMV8yMDAwIjp7",
-        "ImxhYmVsIjoiMTUwMWNjIHRvIDIwMDBjYyAoQWx0aXMgMS42LzEuOCwgU3BvcnRh",
-        "Z2UsIFR1Y3NvbikiLCJzaG9ydCI6IjE1MDFjYyAtIDIwMDBjYyIsImlzTGlmZXRp",
-        "bWUiOmZhbHNlLCJtdnRQZXJjZW50IjowLjAwMywibXZ0TWluRmlsZXIiOjkwMDAs",
-        "Im12dE1pbk5vbkZpbGVyIjo5MDAwLCJzZWMyMzRGaWxlciI6NDUwMCwic2VjMjM0",
-        "Tm9uRmlsZXIiOjkwMDAsInByb2ZUYXgiOjIwMCwidHJhbnNmZXJCYXNlIjoxODE1",
-        "MCwid2h0RmlsZXIiOjE1MDAwLCJ3aHROb25GaWxlciI6NDUwMDAsInNtYXJ0Q2Fy",
-        "ZCI6MTMwMCwicGxhdGVGZWUiOjE1MDB9LCJhYm92ZV8yMDAwIjp7ImxhYmVsIjoi",
-        "QWJvdmUgMjAwMGNjIChGb3J0dW5lciwgUHJhZG8sIFJldm8sIExhbmQgQ3J1aXNl",
-        "cikiLCJzaG9ydCI6IkFib3ZlIDIwMDBjYyIsImlzTGlmZXRpbWUiOmZhbHNlLCJt",
-        "dnRQZXJjZW50IjowLjAwNCwibXZ0TWluRmlsZXIiOjEyMDAwLCJtdnRNaW5Ob25G",
-        "aWxlciI6MTIwMDAsInNlYzIzNEZpbGVyIjoxMDAwMCwic2VjMjM0Tm9uRmlsZXIi",
-        "OjIwMDAwLCJwcm9mVGF4IjoyMDAsInRyYW5zZmVyQmFzZSI6MTgxNTAsIndodEZp",
-        "bGVyIjoyNTAwMCwid2h0Tm9uRmlsZXIiOjc1MDAwLCJzbWFydENhcmQiOjEzMDAs",
-        "InBsYXRlRmVlIjoxNTAwfX0sImRhc3Rha0ZlZSI6OTUwfQ=="
+        "eyJiYW5kcyI6eyJzZWMyMzQiOltbMTE5OSwxNTAwLDMwMDBdLFsxMjk5LDE3NTAs",
+        "MzUwMF0sWzE0OTksMjUwMCw1MDAwXSxbMTU5OSwzNzUwLDc1MDBdLFsxOTk5LDQ1",
+        "MDAsOTAwMF0sWzk5OTk5LDEwMDAwLDIwMDAwXV0sIndodCI6W1s4NTAsMCwwXSxb",
+        "MTAwMCw1MDAwLDE1MDAwXSxbMTMwMCw3NTAwLDIyNTAwXSxbMTYwMCwxMjUwMCwz",
+        "NzUwMF0sWzE4MDAsMTg3NTAsNTYyNTBdLFsyMDAwLDI1MDAwLDc1MDAwXSxbMjUw",
+        "MCwzNzUwMCwxMTI1MDBdLFszMDAwLDUwMDAwLDE1MDAwMF0sWzk5OTk5LDYyNTAw",
+        "LDE4NzUwMF1dLCJ0cmFuc2ZlciI6W1sxMDAwLDQ1NDBdLFsxODAwLDkwNzVdLFs5",
+        "OTk5OSwxODE1MF1dLCJ0b2tlbiI6W1sxMzAwLDE4MDBdLFsxNTAwLDYwMDBdLFsy",
+        "MDAwLDkwMDBdLFsyNTAwLDEyMDAwXSxbOTk5OTksMTUwMDBdXSwicGN0VXBUbzIw",
+        "MDAiOjAuMDAzLCJwY3RBYm92ZTIwMDAiOjAuMDA0LCJwcm9mVGF4IjoyMDAsImxp",
+        "ZmV0aW1lTWF4Q2MiOjEwMDAsImxpZmV0aW1lVG9rZW4iOjIwMDAwLCJzbWFydENh",
+        "cmQiOjEzMDAsIm1pbkNjIjo2MDAsIm1heENjIjo2MDAwfSwiZGFzdGFrRmVlIjo5",
+        "NTB9"
       ].join("");
       const _SIG_TOKENS = [
         "OTA4MDc=",
@@ -1964,7 +1938,37 @@
         }
       })());
 
-      const CAT_ORDER = ["upto_1000", "1001_1300", "1301_1500", "1501_2000", "above_2000"];
+      const CC_PRESET = { upto_1000: 1000, "1001_1300": 1300, "1301_1500": 1500, "1501_2000": 1800, above_2000: 2500 };
+      const MATRIX_CCS = [1000, 1300, 1500, 1800, 2000, 2500, 3000];
+
+      // Official bands (FBR rate card + Punjab Excise): each row is [highest cc in band, filer, non-filer] (or [highest cc, amount])
+      function bandFor(rows, cc) {
+        for (let i = 0; i < rows.length; i++) { if (cc <= rows[i][0]) return rows[i]; }
+        return rows[rows.length - 1];
+      }
+
+      function catForCc(cc) {
+        const d = carExciseData && carExciseData.bands;
+        if (!d || !isFinite(cc) || cc < d.minCc || cc > d.maxCc) return null;
+        const life = cc <= d.lifetimeMaxCc;
+        const s = bandFor(d.sec234, cc), w = bandFor(d.wht, cc), t = bandFor(d.transfer, cc), k = bandFor(d.token, cc);
+        const floor = life ? d.lifetimeToken : k[1];
+        return {
+          short: cc + "cc", label: cc + "cc", isLifetime: life,
+          mvtPercent: life ? 0 : (cc <= 2000 ? d.pctUpTo2000 : d.pctAbove2000),
+          mvtMinFiler: floor, mvtMinNonFiler: floor,
+          sec234Filer: life ? 0 : s[1], sec234NonFiler: life ? 0 : s[2],
+          profTax: life ? 0 : d.profTax,
+          transferBase: t[1], whtFiler: w[1], whtNonFiler: w[2],
+          smartCard: d.smartCard, plateFee: 1500
+        };
+      }
+
+      function matrixCcList(selectedCc) {
+        const list = MATRIX_CCS.slice();
+        if (isFinite(selectedCc) && list.indexOf(selectedCc) === -1 && catForCc(selectedCc)) list.push(selectedCc);
+        return list.sort((a, b) => a - b);
+      }
 
       let toastTimer = null;
       let latestShareSummaryText = "";
@@ -2100,7 +2104,8 @@
 
       function onServiceTypeChange() {
         const mode = $("serviceType").value;
-        const catKey = $("engineCategory").value;
+        const ccNow = parseInt($("engineCc").value, 10);
+        const cat = catForCc(ccNow);
         const invoiceWrap = $("invoiceValueWrapper");
         const tokenYearsWrap = $("tokenYearsWrapper");
         const ageWrap = $("vehicleAgeWrapper");
@@ -2112,13 +2117,13 @@
         transferPaidWrap.classList.add("hidden");
 
         if (mode === "token") {
-          if (catKey && catKey !== "upto_1000") {
+          if (cat && !cat.isLifetime) {
             invoiceWrap.classList.remove("hidden");
             tokenYearsWrap.classList.remove("hidden");
           }
         } else if (mode === "transfer") {
           ageWrap.classList.remove("hidden");
-          if (catKey && catKey !== "upto_1000") {
+          if (cat && !cat.isLifetime) {
             transferPaidWrap.classList.remove("hidden");
             invoiceWrap.classList.remove("hidden");
           }
@@ -2130,7 +2135,7 @@
 
       function resetToBlankState() {
         $("serviceType").value = "";
-        $("engineCategory").value = "";
+        $("engineCc").value = "";
         $("filerStatus").value = "";
         $("carInvoiceValue").value = "";
         $("tokenYears").value = "1";
@@ -2141,7 +2146,7 @@
 
       function loadTestPreset(mode, catKey, filerOpt, yrsOpt, paidOpt, invVal, ageVal) {
         $("serviceType").value = mode;
-        $("engineCategory").value = catKey;
+        $("engineCc").value = CC_PRESET[catKey] || catKey;
         $("filerStatus").value = filerOpt;
         $("tokenYears").value = yrsOpt || "1";
         $("transferTokenPaid").value = paidOpt || "yes";
@@ -2151,7 +2156,7 @@
       }
 
       function selectEngineCategory(key) {
-        $("engineCategory").value = key;
+        $("engineCc").value = key;
         onServiceTypeChange();
       }
 
@@ -2468,7 +2473,7 @@
         if (!verifyBrandIntegrity()) return;
 
         const mode = $("serviceType").value;
-        const catKey = $("engineCategory").value;
+        const ccVal = parseInt($("engineCc").value, 10);
         const filerOpt = $("filerStatus").value;
         const invInput = $("carInvoiceValue");
         let invVal = parseFloat(invInput.value || "0");
@@ -2483,9 +2488,9 @@
 
         const blankCard = $("blankPromptCard");
         const resultsBox = $("resultsContainer");
-        const cat = carExciseData && carExciseData.cats ? carExciseData.cats[catKey] : null;
+        const cat = catForCc(ccVal);
 
-        if (!mode || !catKey || !filerOpt || !cat) {
+        if (!mode || !filerOpt || !cat) {
           blankCard.classList.remove("hidden");
           resultsBox.classList.add("hidden");
           latestShareSummaryText = "";
@@ -2579,8 +2584,8 @@
 
         // Category comparison matrix (same formulas as original)
         let matrixHtml = "";
-        CAT_ORDER.forEach(k => {
-          const item = carExciseData.cats[k];
+        matrixCcList(ccVal).forEach(k => {
+          const item = catForCc(k);
           let fGovt = 0;
           let nfGovt = 0;
           const unitF = computeAnnualTokenForCat(item, true, invVal);
@@ -2595,7 +2600,7 @@
             nfGovt = item.transferBase + computeTransferWhtForCat(item, false, ageYears) + item.smartCard + item.plateFee + tokNF;
           }
           const selTotal = (isFiler ? fGovt : nfGovt) + dastakFee;
-          const isSelected = (k === catKey);
+          const isSelected = (k === ccVal);
           matrixHtml +=
             `<button type="button" onclick="selectEngineCategory('${k}')" aria-pressed="${isSelected}" aria-label="${item.short}: selected total ${fmtRs(selTotal)}" class="my-row${isSelected ? " active" : ""}">` +
               `<span class="yr">${item.short}</span>` +
@@ -2621,8 +2626,8 @@
         if (isTransfer) {
           pdfRows.push({ label: "Excise Transfer of Ownership Fee", value: fmtRs(appliedTransferFee) });
           pdfRows.push({ label: ageYears >= WHT_EXEMPT_AFTER_YEARS ? "FBR Sec 231B Transfer Tax (5+ Yrs Exempt)" : `FBR Sec 231B Transfer Tax (${ageYears * 10}% Age Rebate)`, value: fmtRs(appliedWhtTax) });
-          pdfRows.push({ label: "Smart Card Fee", value: fmtRs(appliedSmartCard) });
-          pdfRows.push({ label: "Number Plates Fee", value: fmtRs(appliedPlates) });
+          pdfRows.push({ label: "Automated Registration Card Fee", value: fmtRs(appliedSmartCard) });
+          pdfRows.push({ label: "Additional Reg Mark Fee", value: fmtRs(appliedPlates) });
         }
         pdfRows.push({ label: tokenLabel, value: fmtRs(appliedTokenTax) });
 
@@ -2662,7 +2667,7 @@
           `• Engine Category: ${cat.label}\n` +
           `• ${detailParts.join(" | ")}\n` +
           (isTransfer
-            ? `• Excise Transfer Fee: ${fmtRs(appliedTransferFee)} | FBR Sec 231B Tax: ${fmtRs(appliedWhtTax)} | Smart Card: ${fmtRs(appliedSmartCard)} | Plates: ${fmtRs(appliedPlates)}\n`
+            ? `• Excise Transfer Fee: ${fmtRs(appliedTransferFee)} | FBR Sec 231B Tax: ${fmtRs(appliedWhtTax)} | Automated Registration Card Fee: ${fmtRs(appliedSmartCard)} | Additional Reg Mark Fee: ${fmtRs(appliedPlates)}\n`
             : "") +
           `• ${tokenLabel}: ${fmtRs(appliedTokenTax)}\n` +
           `• Est. Official Govt Excise PSID: ${fmtRs(govtTotal)}\n` +
