@@ -69,8 +69,8 @@ def esc(s):
 # ---------------------------------------------------------------- shared blocks
 BOOK_STEPS_SERVICES = {"ڈرائیونگ لائسنس کی تجدید"}
 BOOK_CSS = '<link rel="stylesheet" href="/assets/book-steps.css?v=1">\n'
-BOOK_FIG = ('<figure class="book-steps"><picture><source media="(max-width:640px)" srcset="/assets/how-to-book-doorstep-delivery-punjab-dastak-90807-640w.webp">'
-            '<img src="/assets/how-to-book-doorstep-delivery-punjab-dastak-90807.webp" width="1200" height="670" loading="lazy" decoding="async" '
+BOOK_FIG = ('<figure class="book-steps"><picture><source media="(max-width:640px)" srcset="/assets/how-to-book-doorstep-delivery-punjab-dastak-90807-640w.webp?v=2">'
+            '<img src="/assets/how-to-book-doorstep-delivery-punjab-dastak-90807.webp?v=2" width="1200" height="670" loading="lazy" decoding="async" '
             'alt="دستک سروس 3 مراحل میں بک کریں: Doorstep Delivery منتخب کریں، Self یا On Behalf چنیں، Facilitator Code 90807 لکھیں"></picture></figure>')
 
 
@@ -94,7 +94,7 @@ def booking_block_steps(service, answer):
 <li>یا مجھے واٹس ایپ پر میسج کریں۔</li>
 <li>یا کال کریں: {PHONE}</li></ol>
 <div class="row"><a class="btn y" data-ga-event="service_whatsapp_click" href="{wa_link(service)}">اس سروس کے بارے میں واٹس ایپ کریں</a><a class="btn g" data-ga-event="service_call_click" href="tel:+923455583530">کال کریں {PHONE}</a><a class="btn o" href="{APP_ANDROID}" rel="noopener">دستک ایپ (گوگل پلے)</a><a class="btn o" href="{APP_IOS}" rel="noopener">دستک ایپ (ایپ اسٹور)</a></div>
-<p class="note">{PAYMENT}</p><p class="note ur-verify" id="verify"><b>فیسیلیٹیٹر کی تصدیق:</b> {VERIFY}</p></div>'''
+<p class="note ur-verify" id="verify"><b>فیسیلیٹیٹر کی تصدیق:</b> {VERIFY}</p></div>'''
 
 
 def fee_table(rows):
@@ -331,7 +331,7 @@ PAGES.append(dict(
         [("سرکاری فیس", "لائسنس کی کیٹیگری اور مدت (1 سے 5 سال) کے مطابق مختلف"), ("دستک فیسیلیٹیٹر چارجز", "Rs 950"),
          ("پلیٹ فارم چارجز", "Rs 19 (تربیتی مینول کے مطابق)"), ("ادائیگی", "PSID کے ذریعے"), ("حتمی رقم", "آپ کے PSID پر لکھی ہوتی ہے")],
         related=(R["renew_guide"], R["track"], R["learner"], R["calc"]),
-        ans=dict(docs="پنجاب میں ڈرائیونگ لائسنس رینیو کرنے کے لیے آپ کا شناختی کارڈ، پرانا ڈرائیونگ لائسنس اور سفید بیک گراؤنڈ کے ساتھ تازہ لائیو تصویر چاہیے۔ میڈیکل سرٹیفیکیٹ صرف 50 سال سے زیادہ عمر پر، اور FIR صرف اس صورت میں چاہیے جب اصل لائسنس گم ہو گیا ہو۔ میں واٹس ایپ پر انہیں چیک کرتا ہوں۔", steps="پنجاب میں ڈرائیونگ لائسنس رینیو کرنے کے لیے سرکاری دستک سٹیزن ایپ کھولیں، یہ سروس منتخب کریں اور Doorstep Delivery چنیں۔ پھر Self یا On Behalf منتخب کریں، ہمارا فیسیلیٹیٹر کوڈ لکھیں، دستاویزات تیار رکھیں اور سرکاری سسٹم کی بنائی ہوئی فیس ادا کریں۔ میں واٹس ایپ پر اسٹیٹس بتاتا رہتا ہوں۔", fee="ہمارا مفت ڈرائیونگ لائسنس فیس کیلکولیٹر استعمال کر کے رینیول کی فیس کا فوری تخمینہ لیں اور PDF ڈاؤن لوڈ کریں۔ یہ صرف تخمینہ ہے۔ سرکاری فیس پنجاب کا سسٹم بناتا ہے اور ادائیگی سے پہلے آپ کے PSID چالان پر نظر آتی ہے، اس لیے ایپ میں تصدیق کر لیں۔", book="ڈرائیونگ لائسنس رینیول کی سرکاری دستک سٹیزن ایپ میں Doorstep Delivery منتخب کر کے، Self یا On Behalf چن کر اور ہمارا Facilitator Code لکھ کر بک کریں۔ آپ مجھے واٹس ایپ پر میسج یا کال بھی کر سکتے ہیں۔ Self Service میں Facilitator Code کا خانہ نہیں ہوتا، اس لیے ہمیشہ Doorstep Delivery چنیں۔"),
+        ans=dict(docs="پنجاب میں ڈرائیونگ لائسنس رینیو کرنے کے لیے آپ کا شناختی کارڈ، پرانا ڈرائیونگ لائسنس اور سفید بیک گراؤنڈ کے ساتھ تازہ لائیو تصویر چاہیے۔ میڈیکل سرٹیفیکیٹ صرف 50 سال سے زیادہ عمر پر، اور FIR صرف اس صورت میں چاہیے جب اصل لائسنس گم ہو گیا ہو۔ میں واٹس ایپ پر انہیں چیک کرتا ہوں۔", steps="پنجاب میں ڈرائیونگ لائسنس رینیو کرنے کے لیے دستاویزات تیار رکھیں، فیس کا اندازہ لگائیں، نیچے دیے بکنگ باکس کے مطابق بک کریں اور سرکاری سسٹم کی بنائی ہوئی فیس ادا کریں۔ میں واٹس ایپ پر اسٹیٹس بتاتا رہتا ہوں۔", fee="ہمارا مفت ڈرائیونگ لائسنس فیس کیلکولیٹر استعمال کر کے رینیول کی فیس کا فوری تخمینہ لیں اور PDF ڈاؤن لوڈ کریں۔ یہ صرف تخمینہ ہے۔ سرکاری فیس پنجاب کا سسٹم بناتا ہے اور ادائیگی سے پہلے آپ کے PSID چالان پر نظر آتی ہے، اس لیے ایپ میں تصدیق کر لیں۔", book="ڈرائیونگ لائسنس رینیول کی بکنگ سرکاری دستک سٹیزن ایپ میں نیچے دیے 3 مراحل سے کریں، یا مجھے واٹس ایپ پر میسج یا کال کریں۔ Self Service میں Facilitator Code کا خانہ نہیں ہوتا، اس لیے ہمیشہ Doorstep Delivery چنیں۔"),
         fee_h2="ڈرائیونگ لائسنس کی تجدید کی فیس کا اندازہ لگائیں",
         more='<p>مزید پڑھیں: <a href="/ur/guides/punjab-e-license-download/">پنجاب ای لائسنس ڈاؤن لوڈ گائیڈ</a>۔</p>'),
     faqs=[
