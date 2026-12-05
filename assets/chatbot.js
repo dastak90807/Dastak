@@ -135,7 +135,7 @@ function init(){
  btn.addEventListener('click',function(){open(p.hidden);});x.addEventListener('click',function(){open(false);});
  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!p.hidden)open(false);});
  // Homepage only: on phones the chat button waits until the visitor scrolls past the hero (CSS in chatbot.css)
- if(document.querySelector('main.home')){document.body.classList.add('cb-home');var cbS=function(){document.body.classList.toggle('cb-scrolled',window.scrollY>400);};cbS();window.addEventListener('scroll',cbS,{passive:true});}
+ if(document.querySelector('main.home,main.service-detail')){document.body.classList.add('cb-home');var cbS=function(){document.body.classList.toggle('cb-scrolled',window.scrollY>400);};cbS();window.addEventListener('scroll',cbS,{passive:true});}
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();

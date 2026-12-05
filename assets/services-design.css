@@ -73,3 +73,12 @@
 @media (min-width:1100px) and (min-height:900px){
   .service-detail>.wrap:has(>.card.book)>.card.book{position:sticky;top:96px}
 }
+
+/* Phones: shorter first screen on service pages (WhatsApp button higher up, nothing covering it). */
+@media (max-width:800px){
+  body:has(main.service-detail) .hd .site-search.hd-search{display:none}
+  .service-detail .service-intro h1{font-size:26px;line-height:1.2;margin:6px 0 12px}
+  .service-detail .service-intro .meta{font-size:12px;line-height:1.55;margin:0 0 14px}
+  .service-detail .service-intro{margin-bottom:20px;padding-bottom:18px}
+  .service-detail p.disc,.service-detail small{font-size:12px}
+}
