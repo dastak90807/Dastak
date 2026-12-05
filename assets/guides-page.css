@@ -65,3 +65,6 @@
 /* Hover logo on the featured guide card, same as the guide cards (Nov 2026) */
 .guides-v2 .gp-feat::after{content:"";position:absolute;right:24px;top:18px;width:72px;height:24px;background:url(/assets/dastak-90807-logo-hover.webp) center/contain no-repeat;opacity:0;transition:opacity .25s ease;pointer-events:none;z-index:1}
 @media (hover:hover){.guides-v2 .gp-feat:hover::after{opacity:.95}}
+
+/* The filter and search on the guides page hide cards with the hidden attribute; make sure card display rules do not override it. */
+.guides-v2 [hidden]{display:none!important}
