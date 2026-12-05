@@ -695,7 +695,7 @@ def _pc_top(b):
 PAGES.append(dict(
     path="/guides/punjab-police-character-certificate-online/", kind="guide", main_class="service-detail page-shell", en_title="Punjab Police Character Certificate",
     faq_h2="پنجاب پولیس کریکٹر سرٹیفیکیٹ: اکثر پوچھے جانے والے سوالات", date="2026-11-30", css=["/assets/guide-extras.css?v=4"],
-    meta="اپ ڈیٹ: 30 نومبر 2026 · تحریر: محمد عثمان، رجسٹرڈ فیسیلیٹیٹر",
+    meta="اپ ڈیٹ: 30 نومبر 2026 · قواعد کی جانچ: 5 دسمبر 2026 · تحریر: محمد عثمان، رجسٹرڈ فیسیلیٹیٹر",
     title="پولیس کریکٹر سرٹیفیکیٹ آن لائن اپلائی پنجاب: مکمل طریقہ",
     desc="پنجاب پولیس کریکٹر سرٹیفیکیٹ آن لائن اپلائی کرنے کا طریقہ: دستاویزات، ویزا کی شرط، بیرون ملک سے اتھارٹی لیٹر، PSID ادائیگی، ٹریکنگ اور آن لائن تصدیق۔",
     h1="پنجاب پولیس کریکٹر سرٹیفیکیٹ آن لائن: اپلائی کرنے کا طریقہ", eyebrow='<p class="eyebrow">پنجاب پولیس گائیڈ</p>',
