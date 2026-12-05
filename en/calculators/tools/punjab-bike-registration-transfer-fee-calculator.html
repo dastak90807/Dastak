@@ -1559,8 +1559,8 @@
           <div class="schedule-box">
             <div class="grid-4eq dastak-pill-header" style="text-align:center;">
               <div id="tblCol1Header">Transfer Fee</div>
-              <div>Smart Card</div>
-              <div>Lifetime Token</div>
+              <div>Reg. Card Fee</div>
+              <div>Life Time Token</div>
             </div>
             <div class="grid-4eq table-row" style="font-weight:800; border-bottom:none;">
               <div id="tblBaseFeeVal" style="color:#0e4b28;">Rs. 0</div>
@@ -1577,7 +1577,7 @@
             </div>
             <div class="my-head multi-year-subhead">
               <div style="text-align:left; padding-left:4px;">Model Year</div>
-              <div>Lifetime Token</div>
+              <div>Life Time Token</div>
               <div>Govt Fee</div>
               <div>Total PSID</div>
             </div>
@@ -1684,11 +1684,11 @@
             <span id="sumBaseVal" style="font-weight:700;">Rs. 0</span>
           </div>
           <div class="summary-item">
-            <span style="color:#475569;">Smart Card Fee (<span lang="ur">سمارٹ کارڈ فیس</span>):</span>
+            <span style="color:#475569;">Automated Registration Card Fee (<span lang="ur">سمارٹ کارڈ فیس</span>):</span>
             <span id="sumSmartCardVal" style="font-weight:700;">Rs. 0</span>
           </div>
           <div class="summary-item">
-            <span style="color:#475569;">Number Plate Fee (<span lang="ur">سرکاری نمبر پلیٹ</span>):</span>
+            <span style="color:#475569;">Additional Reg Mark Fee (<span lang="ur">نمبر پلیٹ</span>):</span>
             <span id="sumPlateVal" style="font-weight:700;">Rs. 0</span>
           </div>
           <div class="summary-item">
@@ -1696,7 +1696,7 @@
             <span id="sumTokenVal" style="font-weight:700; color:#b45309;">Rs. 0</span>
           </div>
           <div id="sumLateFineRow" class="summary-item hidden" style="background:#fef2f2; border:1px solid #fecaca; color:#7f1d1d;">
-            <span style="font-weight:600;">Late Registration Fine (&gt;30 Days):</span>
+            <span style="font-weight:600;">Late Registration Fee (&gt;30 Days):</span>
             <span id="sumLateFineVal" style="font-weight:800;">+ Rs. 500</span>
           </div>
           <div class="summary-item-govt">
@@ -2519,14 +2519,14 @@
         const modelLabel = modelObj ? modelObj.label : modelYr;
 
         setText("sumBaseLabel", (mode === "registration")
-          ? (usingInvoice ? "2% Invoice Registration Fee:" : "Base Registration Fee (رجسٹریشن فیس):")
+          ? (usingInvoice ? "2% Invoice Registration Fee:" : "Registration Fee (رجسٹریشن فیس):")
           : "Transfer Fee (ٹرانسفر فیس):");
         setText("sumBaseVal", fmtRs(baseExciseFee));
         setText("sumSmartCardVal", fmtRs(smartCardFee));
         setText("sumPlateVal", fmtRs(plateFee));
         setText("sumTokenLabel", (mode === "registration")
-          ? (cat.evExempt ? "Lifetime Token Tax (EV Exempt):" : "Lifetime Token Tax (New Registration):")
-          : `Lifetime Token Tax (${modelLabel}):`);
+          ? (cat.evExempt ? "Life Time Token (EV Exempt):" : "Life Time Token (New Registration):")
+          : `Life Time Token (${modelLabel}):`);
         setText("sumTokenVal", fmtRs(tokenTax));
         setText("sumGovtTotal", fmtRs(govtTotal));
         setText("sumFacilitatorVal", "+ " + fmtRs(dastakFee));
@@ -2563,14 +2563,14 @@
 
         // PDF slip data (same structure as the Driving License calculator)
         const pdfRows = [
-          { label: (mode === "registration") ? (usingInvoice ? "Registration Fee (2% of Invoice)" : "Base Registration Fee") : "Transfer of Ownership Fee", value: fmtRs(baseExciseFee) },
-          { label: "Smart Card Fee", value: fmtRs(smartCardFee) },
-          { label: "Number Plate Fee", value: fmtRs(plateFee) },
+          { label: (mode === "registration") ? (usingInvoice ? "Registration Fee (2% of Invoice)" : "Registration Fee") : "Transfer of Ownership Fee", value: fmtRs(baseExciseFee) },
+          { label: "Automated Registration Card Fee", value: fmtRs(smartCardFee) },
+          { label: "Additional Reg Mark Fee", value: fmtRs(plateFee) },
           { label: (mode === "registration")
-              ? (cat.evExempt ? "Lifetime Token Tax (EV Exempt)" : "Lifetime Token Tax (New Registration)")
-              : (cat.evExempt ? "Lifetime Token Tax (EV Exempt)" : "Lifetime Token Tax (" + modelLabel + ")"), value: fmtRs(tokenTax) }
+              ? (cat.evExempt ? "Life Time Token (EV Exempt)" : "Life Time Token (New Registration)")
+              : (cat.evExempt ? "Life Time Token (EV Exempt)" : "Life Time Token (" + modelLabel + ")"), value: fmtRs(tokenTax) }
         ];
-        if (lateFine > 0) pdfRows.push({ label: "Late Registration Fine (Beyond 30 Days of Invoice)", value: "+ " + fmtRs(lateFine) });
+        if (lateFine > 0) pdfRows.push({ label: "Late Registration Fee (Beyond 30 Days)", value: "+ " + fmtRs(lateFine) });
 
         let pdfPolicyLines;
         if (mode === "transfer") {
@@ -2611,8 +2611,8 @@
           `• Service: ${modeDisplay}\n` +
           `• Category: ${cat.label}\n` +
           `• Model Year: ${modelLabel}\n` +
-          `• ${usingInvoice ? "Reg. Fee (2% of invoice)" : "Base Fee"}: ${fmtRs(baseExciseFee)} | Smart Card: ${fmtRs(smartCardFee)} | Number Plate: ${fmtRs(plateFee)} | Token Tax: ${fmtRs(tokenTax)}\n` +
-          (lateFine > 0 ? `• Late Registration Fine: ${fmtRs(lateFine)}\n` : "") +
+          `• ${usingInvoice ? "Reg. Fee (2% of invoice)" : "Base Fee"}: ${fmtRs(baseExciseFee)} | Automated Registration Card Fee: ${fmtRs(smartCardFee)} | Additional Reg Mark Fee: ${fmtRs(plateFee)} | Token Tax: ${fmtRs(tokenTax)}\n` +
+          (lateFine > 0 ? `• Late Registration Fee: ${fmtRs(lateFine)}\n` : "") +
           `• Est. Official Govt Fee: ${fmtRs(govtTotal)}\n` +
           `• Facilitator Charges: ${fmtRs(dastakFee)}\n` +
           `• Total Estimated Cost: ${fmtRs(grandTotal)}\n` +
@@ -2625,7 +2625,7 @@
           `• Service: ${modeDisplay}\n` +
           `• Engine Category: ${cat.label}\n` +
           `• Model Year: ${modelLabel}\n` +
-          (lateFine > 0 ? `• Late Registration Fine: ${fmtRs(lateFine)}\n` : "") +
+          (lateFine > 0 ? `• Late Registration Fee: ${fmtRs(lateFine)}\n` : "") +
           `• Est. Govt Excise PSID: ${fmtRs(govtTotal)}\n` +
           `• Est. Total with Doorstep Service: ${fmtRs(grandTotal)}\n` +
           `Please guide me for doorstep processing.`
