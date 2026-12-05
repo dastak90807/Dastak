@@ -1514,15 +1514,17 @@
           </div>
 
           <div class="schedule-box">
-            <div class="grid-4eq dastak-pill-header" style="text-align:center; grid-template-columns:repeat(3,1fr);">
+            <div class="grid-4eq dastak-pill-header" style="text-align:center;">
               <div id="tblCol1Header">ٹوکن ٹیکس</div>
               <div id="tblCol2Header">ٹرانسفر فیس + 231B ٹیکس</div>
               <div id="tblCol3Header">سمارٹ کارڈ</div>
+              <div id="tblCol4Header">نمبر پلیٹس</div>
             </div>
-            <div class="grid-4eq table-row" style="font-weight:800; border-bottom:none; grid-template-columns:repeat(3,1fr);">
+            <div class="grid-4eq table-row" style="font-weight:800; border-bottom:none;">
               <div id="tblCol1Val" style="color:#b45309;">Rs. 0</div>
               <div id="tblCol2Val" style="color:#0e4b28;">Rs. 0</div>
               <div id="tblCol3Val">Rs. 0</div>
+              <div id="tblCol4Val">Rs. 0</div>
             </div>
           </div>
 
@@ -1620,6 +1622,10 @@
           <div id="sumSmartCardRow" class="summary-item hidden">
             <span style="color:#475569;"><span lang="ur">سمارٹ کارڈ فیس</span>:</span>
             <span id="sumSmartCardVal" style="font-weight:700;">Rs. 0</span>
+          </div>
+          <div id="sumPlateRow" class="summary-item hidden">
+            <span style="color:#475569;"><span lang="ur">سرکاری نمبر پلیٹس</span>:</span>
+            <span id="sumPlateVal" style="font-weight:700;">Rs. 0</span>
           </div>
           <div class="summary-item">
             <span id="sumTokenLabel" style="color:#475569;">ٹوکن ٹیکس:</span>
@@ -1892,7 +1898,7 @@
           sec234Filer: life ? 0 : s[1], sec234NonFiler: life ? 0 : s[2],
           profTax: life ? 0 : d.profTax,
           transferBase: t[1], whtFiler: w[1], whtNonFiler: w[2],
-          smartCard: d.smartCard, plateFee: 0
+          smartCard: d.smartCard, plateFee: 1500
         };
       }
 
@@ -2444,6 +2450,7 @@
         let appliedTransferFee = 0;
         let appliedWhtTax = 0;
         let appliedSmartCard = 0;
+        let appliedPlates = 0;
 
         if (mode === "token") {
           appliedTokenTax = cat.isLifetime ? unitTokenTax : (unitTokenTax * yrsCount);
@@ -2451,12 +2458,13 @@
           appliedTransferFee = cat.transferBase;
           appliedWhtTax = computeTransferWhtForCat(cat, isFiler, ageYears);
           appliedSmartCard = cat.smartCard;
+          appliedPlates = cat.plateFee;
           appliedTokenTax = cat.isLifetime
             ? lifetimeTransferToken(cat, ageYears)
             : ((tokenPaidOpt === "no") ? unitTokenTax : 0);
         }
 
-        const govtTotal = appliedTokenTax + appliedTransferFee + appliedWhtTax + appliedSmartCard;
+        const govtTotal = appliedTokenTax + appliedTransferFee + appliedWhtTax + appliedSmartCard + appliedPlates;
         const grandTotal = govtTotal + dastakFee;
 
         // 4-column breakdown (column 2 now labelled honestly: it includes the FBR transfer tax)
@@ -2465,6 +2473,7 @@
         setText("tblCol1Val", fmtRs(appliedTokenTax));
         setText("tblCol2Val", fmtRs(appliedTransferFee + appliedWhtTax));
         setText("tblCol3Val", fmtRs(appliedSmartCard));
+        setText("tblCol4Val", fmtRs(appliedPlates));
 
         // Notices & checklists
         $("lifetime1000Notice").classList.toggle("hidden", !cat.isLifetime);
@@ -2482,7 +2491,7 @@
 
         // Summary rows
         const isTransfer = (mode === "transfer");
-        ["sumTransferRow", "sumWhtRow", "sumSmartCardRow"].forEach((id) => $(id).classList.toggle("hidden", !isTransfer));
+        ["sumTransferRow", "sumWhtRow", "sumSmartCardRow", "sumPlateRow"].forEach((id) => $(id).classList.toggle("hidden", !isTransfer));
 
         let tokenLabel;
         if (isTransfer) {
@@ -2492,6 +2501,7 @@
             : `FBR Sec 231B Tax (${ageYears * 10}% Age Rebate):`);
           setText("sumWhtVal", fmtRs(appliedWhtTax));
           setText("sumSmartCardVal", fmtRs(appliedSmartCard));
+          setText("sumPlateVal", fmtRs(appliedPlates));
           tokenLabel = cat.isLifetime
             ? `Lifetime Token (${Math.min(ageYears * 10, 100)}% Rebate)`
             : ((tokenPaidOpt === "no") ? "Unpaid Token Tax Included" : "Token Tax (Already Paid)");
@@ -2524,8 +2534,8 @@
           } else {
             const tokF = item.isLifetime ? lifetimeTransferToken(item, ageYears) : ((tokenPaidOpt === "no") ? unitF : 0);
             const tokNF = item.isLifetime ? lifetimeTransferToken(item, ageYears) : ((tokenPaidOpt === "no") ? unitNF : 0);
-            fGovt = item.transferBase + computeTransferWhtForCat(item, true, ageYears) + item.smartCard + tokF;
-            nfGovt = item.transferBase + computeTransferWhtForCat(item, false, ageYears) + item.smartCard + tokNF;
+            fGovt = item.transferBase + computeTransferWhtForCat(item, true, ageYears) + item.smartCard + item.plateFee + tokF;
+            nfGovt = item.transferBase + computeTransferWhtForCat(item, false, ageYears) + item.smartCard + item.plateFee + tokNF;
           }
           const selTotal = (isFiler ? fGovt : nfGovt) + dastakFee;
           const isSelected = (k === ccVal);
@@ -2555,6 +2565,7 @@
           pdfRows.push({ label: "Excise Transfer of Ownership Fee", value: fmtRs(appliedTransferFee) });
           pdfRows.push({ label: ageYears >= WHT_EXEMPT_AFTER_YEARS ? "FBR Sec 231B Transfer Tax (5+ Yrs Exempt)" : `FBR Sec 231B Transfer Tax (${ageYears * 10}% Age Rebate)`, value: fmtRs(appliedWhtTax) });
           pdfRows.push({ label: "Smart Card Fee", value: fmtRs(appliedSmartCard) });
+          pdfRows.push({ label: "Number Plates Fee", value: fmtRs(appliedPlates) });
         }
         pdfRows.push({ label: tokenLabel, value: fmtRs(appliedTokenTax) });
 
@@ -2594,7 +2605,7 @@
           `• Engine Category: ${cat.label}\n` +
           `• ${detailParts.join(" | ")}\n` +
           (isTransfer
-            ? `• Excise Transfer Fee: ${fmtRs(appliedTransferFee)} | FBR Sec 231B Tax: ${fmtRs(appliedWhtTax)} | Smart Card: ${fmtRs(appliedSmartCard)}\n`
+            ? `• Excise Transfer Fee: ${fmtRs(appliedTransferFee)} | FBR Sec 231B Tax: ${fmtRs(appliedWhtTax)} | Smart Card: ${fmtRs(appliedSmartCard)} | Plates: ${fmtRs(appliedPlates)}\n`
             : "") +
           `• ${tokenLabel}: ${fmtRs(appliedTokenTax)}\n` +
           `• Est. Official Govt Excise PSID: ${fmtRs(govtTotal)}\n` +
