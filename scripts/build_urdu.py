@@ -1230,6 +1230,12 @@ PAGES.append(dict(
          "لرنر پرمٹ پی ڈی ایف میں جاری ہوتا ہے، اسے موبائل میں محفوظ کر کے کسی بھی دکان سے پرنٹ کروا لیں۔ ریکارڈ چیک کرنے کے لیے سرکاری DLIMS ویب سائٹ کا ویریفائی آپشن استعمال کریں، اور کسی غیر سرکاری ویب سائٹ کو پیسے نہ دیں۔"),
     ]))
 
+# IDP valid-countries guide: Urdu page lives in its own module (checker rows come from the English page)
+import sys as _sys
+_sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from ur_idp_valid_countries import build as _idp_build  # noqa: E402
+PAGES.append(_idp_build(globals()))
+
 _EL = "/ur/guides/punjab-e-license-download/"
 _EL_IMG = "/assets/punjab-e-license-download-dlims-dastak-90807"
 _EL_HERO_ALT = "موبائل فون پر DLIMS سے پنجاب ای لائسنس ڈاؤن لوڈ کرنے کی گائیڈ کا بینر، دستک آن لائن ڈاکومنٹ فیسیلیٹیشن (رجسٹرڈ فیسیلیٹیٹر کوڈ 90807)، پنجاب، پاکستان"
