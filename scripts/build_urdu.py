@@ -1850,13 +1850,9 @@ PAGES.append(dict(
     h1="پنجاب ٹوکن ٹیکس 2026: آخری تاریخ، جرمانہ اور ادائیگی", og="/assets/punjab-token-tax-guide-dastak-90807-og.jpg?v=1",
     crumbs=[('رہنمائی', '/ur/guides/'), ('پنجاب ٹوکن ٹیکس 2026: آخری تاریخ، جرمانہ اور ادائیگی', '/ur/guides/punjab-token-tax-payment-and-penalty/')], faqs=[]))
 PHASE4_PAGES.append("/guides/punjab-token-tax-payment-and-penalty/")
-PAGES.append(dict(
-    path="/guides/domicile-stamp-paper-gujar-khan-rawalpindi/", kind="guide", en_title="Domicile & e-Stamp Paper Guide",
-    title="ڈومیسائل اور ای اسٹامپ پیپر: گوجرخان، راولپنڈی گائیڈ | دستک 90807",
-    desc="گوجرخان اور راولپنڈی میں ڈومیسائل کی درخواست اور ای اسٹامپ پیپر کی مکمل گائیڈ: دستاویزات، طریقہ اور تصدیق۔ دستک فیسیلیٹیٹر کوڈ 90807۔",
-    h1="گوجرخان اور راولپنڈی میں ڈومیسائل اور ای اسٹامپ پیپر", og="/assets/dastak-online-document-facilitation-punjab-og.jpg?v=1",
-    crumbs=[('رہنمائی', '/ur/guides/'), ('گوجرخان اور راولپنڈی میں ڈومیسائل اور ای اسٹامپ پیپر', '/ur/guides/domicile-stamp-paper-gujar-khan-rawalpindi/')], faqs=[]))
-PHASE4_PAGES.append("/guides/domicile-stamp-paper-gujar-khan-rawalpindi/")
+import sys as _sys2; _sys2.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from ur_domicile_gujar_khan import build as _dom_build
+PAGES.append(_dom_build(globals()))
 PAGES.append(dict(
     path="/citizen-tools/", kind="page", en_title="Citizen Tools",
     title="پنجاب سرکاری پورٹلز: لائسنس، گاڑی، ای چالان | دستک 90807",
