@@ -82,3 +82,17 @@
   .service-detail .service-intro{margin-bottom:20px;padding-bottom:18px}
   .service-detail p.disc,.service-detail small{font-size:12px}
 }
+
+/* Phones: show the "How to book" box right after the documents list (visual order only; HTML order is unchanged).
+   Only on service pages that have a booking box. Desktop and tablet (801px and up) are not affected. */
+@media (max-width:800px){
+  .service-detail>.wrap:has(>.card.book){display:flex;flex-direction:column}
+  .service-detail>.wrap:has(>.card.book)>*{order:9}
+  .service-detail>.wrap:has(>.card.book)>.service-intro{order:1}
+  .service-detail>.wrap:has(>.card.book)>.sd-glance{order:2}
+  .service-detail>.wrap:has(>.card.book)>.sd-actions{order:3}
+  .service-detail>.wrap:has(>.card.book)>.sd-trust{order:4}
+  .service-detail>.wrap:has(>.card.book)>.card.quick{order:5}
+  .service-detail>.wrap:has(>.card.book)>.documents-module{order:6}
+  .service-detail>.wrap:has(>.card.book)>.card.book{order:7}
+}
