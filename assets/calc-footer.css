@@ -22,7 +22,6 @@
 .social-icon svg{width: 21px; height: 21px;}
 .soc .social-icon:hover, .soc .social-icon:focus-visible{background: var(--mint);
   color: var(--dg);}
-.clean-footer .footer-fineprint{flex-direction:column;align-items:center;gap:8px;text-align:center}.clean-footer .footer-fineprint p:first-child{max-width:none}
 .ft.clean-footer{padding:44px 24px 24px;background:var(--dg);color:#d6e7e1;border-top:3px solid var(--y);margin:0}
 .clean-footer .footer-grid{max-width:1152px;margin:0 auto;display:grid;grid-template-columns:1.4fr .8fr 1fr 1.25fr;gap:36px}
 .clean-footer h2{font-size:14px;font-weight:600;color:#fff;margin:0 0 16px;line-height:1.5;letter-spacing:.02em}
