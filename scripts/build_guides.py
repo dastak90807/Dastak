@@ -130,7 +130,7 @@ def main():
         if SITE + u not in sm: bad.append('sitemap.xml missing ' + u)
         if SITE + u not in ll: bad.append('llms.txt missing ' + u)
         if u not in si: bad.append('search-index.json missing ' + u)
-        if g.get('thumb') and not os.path.exists(os.path.join(ROOT, 'assets', g['thumb'])): bad.append('missing thumb ' + g['thumb'])
+        if g.get('thumb') and not os.path.exists(os.path.join(ROOT, 'assets', g['thumb'].split('?')[0])): bad.append('missing thumb ' + g['thumb'])
         page = os.path.join(ROOT, 'en/guides/%s/index.html' % g['slug'])
         if os.path.exists(page):
             head = rd('en/guides/%s/index.html' % g['slug']).split('</head>')[0]

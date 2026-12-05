@@ -809,9 +809,9 @@ _VT_CTA_TOP = (f'<div class="card quick guide-cta"><b>ایکسائز دفتر ج
                f'<div class="row"><a class="btn g" data-ga-event="guide_whatsapp_click" href="{_VT_WA}">واٹس ایپ {PHONE}</a><a class="btn o" data-ga-event="guide_calculator_click" href="{_VT_CAR}">فیس کیلکولیٹر</a></div></div>')
 _VT_CTA_MID = (f'<div class="card quick guide-cta"><b>گاڑی یا بائیک خریدی ہے؟ دفتر کے چکر کے بغیر اپنے نام کروائیں</b><p>مریم کی دستک کے رجسٹرڈ فیسیلیٹیٹر <b>محمد عثمان (کوڈ {CODE})</b> جمع کروانے سے پہلے آپ کی فائل، ٹوکن ٹیکس اور چالان چیک کرتے ہیں، تاکہ ٹرانسفر درمیان میں نہ رکے۔</p>'
                f'<div class="row"><a class="btn g" data-ga-event="guide_whatsapp_click" href="{_VT_WA}">واٹس ایپ پر دستاویزات بھیجیں</a><a class="btn o" data-ga-event="guide_calculator_click" href="{_VT_CAR}">ٹرانسفر فیس کا اندازہ</a></div></div>')
-_VT_IMG_DOCS = ('<figure class="guide-figure"><img src="/assets/vehicle-transfer-documents-punjab-dastak-90807.webp" width="1600" height="893" loading="lazy" decoding="async" '
+_VT_IMG_DOCS = ('<figure class="guide-figure"><img src="/assets/vehicle-transfer-documents-punjab-dastak-90807.webp?v=2" width="1600" height="893" loading="lazy" decoding="async" '
                 'alt="پنجاب میں گاڑی کی ٹرانسفر کے لیے دستاویزات کا خاکہ: گاڑی کا نمبر، خریدار کا اصل شناختی کارڈ اور اصل فائل اور رجسٹریشن بُک یا کارڈ، اور پاک آئی ڈی ایپ پر خریدار اور بیچنے والے کی بائیومیٹرک"></figure>')
-_VT_IMG_STEPS = ('<figure class="guide-figure"><img src="/assets/how-to-transfer-vehicle-ownership-punjab-steps-dastak-90807.webp" width="1600" height="893" loading="lazy" decoding="async" '
+_VT_IMG_STEPS = ('<figure class="guide-figure"><img src="/assets/how-to-transfer-vehicle-ownership-punjab-steps-dastak-90807.webp?v=2" width="1600" height="893" loading="lazy" decoding="async" '
                  'alt="پنجاب میں گاڑی کی ملکیت کی منتقلی کے 5 مراحل: واٹس ایپ پر دستاویزات، ٹوکن ٹیکس اور چالان کی جانچ، PSID کی آن لائن ادائیگی، پاک آئی ڈی بائیومیٹرک اور کوریئر سے نیا کارڈ"></figure>')
 
 
@@ -828,7 +828,7 @@ PAGES.append(dict(
     title="پنجاب میں گاڑی اور بائیک ٹرانسفر آن لائن: مکمل طریقہ",
     desc="پنجاب میں گاڑی، موٹر سائیکل اور ای بائیک کی آن لائن ٹرانسفر: دستاویزات، بائیومیٹرک، اسٹیٹس چیک اور فیس کیلکولیٹر۔",
     h1="پنجاب میں گاڑی اور موٹر سائیکل کی ملکیت کی منتقلی آن لائن", eyebrow='<p class="eyebrow">گاڑی اور ایکسائز گائیڈ</p>',
-    og="/assets/vehicle-ownership-transfer-online-punjab-dastak-90807-og.jpg?v=1", og_alt=_VT_HERO_ALT,
+    og="/assets/vehicle-ownership-transfer-online-punjab-dastak-90807-og.jpg?v=2", og_alt=_VT_HERO_ALT,
     crumbs=[("گائیڈز", "/ur/guides/"), ("گاڑی کی ملکیت کی منتقلی", _VT)],
     body=_vt_top(guide_body(
         "پنجاب میں گاڑی، موٹر سائیکل یا ای بائیک اپنے نام کروانے کے لیے گاڑی کا نمبر، خریدار کا اصل شناختی کارڈ اور اصل فائل اور رجسٹریشن بُک یا کارڈ چاہیے۔ "
@@ -899,7 +899,7 @@ PAGES.append(dict(
              "<tr><td>کارڈ کی ترسیل</td><td>کوریئر</td><td>کوریئر</td><td>کوریئر</td></tr></tbody></table></div>"
              "<p>بالکل نئی گاڑی خریدی ہے؟ اس کے لیے <a href=\"/ur/services/motor-vehicle-registration/\">نئی گاڑی کی رجسٹریشن</a> الگ سروس ہے، جو ہم گوجرخان اور راولپنڈی میں دیتے ہیں۔</p>"),
         ],
-        hero=("/assets/vehicle-ownership-transfer-online-punjab-dastak-90807.webp", _VT_HERO_ALT),
+        hero=("/assets/vehicle-ownership-transfer-online-punjab-dastak-90807.webp?v=2", _VT_HERO_ALT),
         related=(R["transfer"], ("/ur/calculators/tools/punjab-car-token-tax-transfer-fee-calculator", "کار ٹرانسفر فیس کیلکولیٹر", "کار اور جیپ کی ٹرانسفر اور ٹوکن ٹیکس کا اندازہ"), ("/ur/calculators/tools/punjab-bike-registration-transfer-fee-calculator", "بائیک ٹرانسفر فیس کیلکولیٹر", "بائیک اور ای بائیک فیس کا اندازہ"), R["token"], R["contact"]),
         sources=(("https://dastak.punjab.gov.pk/", "سرکاری دستک پورٹل (مریم کی دستک)"), ("https://excise.punjab.gov.pk/", "محکمہ ایکسائز، ٹیکسیشن اینڈ نارکوٹکس کنٹرول پنجاب (سرکاری)"), ("https://www.dawn.com/news/1973765", "مزید مطالعہ (خبر): ڈان، گاڑیوں کی پاک آئی ڈی بائیومیٹرک تصدیق (فروری 2026)")), doorstep=False)),
     faqs=[
