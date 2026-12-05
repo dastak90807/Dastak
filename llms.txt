@@ -106,6 +106,7 @@ Urdu pages mirror the English URLs under /ur/ (same slugs). Fees on Urdu pages f
 - [طلاق سرٹیفیکیٹ](https://www.dastak90807.com/ur/services/divorce-certificate/)
 - [مریم کی دستک: رہنمائی اور عام معلومات](https://www.dastak90807.com/ur/services/general-inquiry-and-guide/)
 - [پنجاب دستک کی دیگر خدمات](https://www.dastak90807.com/ur/services/other-punjab-dastak-services/)
+- [پاکستان انٹرنیشنل ڈرائیونگ لائسنس: کن ممالک میں درست ہے؟](https://www.dastak90807.com/ur/guides/pakistan-international-driving-license-valid-countries/): پنجاب IDP کی تجدید اور ڈپلیکیٹ، 132 ممالک کے دعوے کی جانچ، سعودی عرب، امارات، برطانیہ، جاپان اور ملائیشیا کے وزیٹر قواعد اور ملکوں کا چیکر
 - [مریم کی دستک فیسیلیٹیٹر کوڈ](https://www.dastak90807.com/ur/guides/what-is-maryam-ki-dastak-facilitator-code/): فیسیلیٹیٹر کوڈ کیا ہے، دستک ایپ میں کہاں لکھیں اور ہیلپ لائن 1202 سے تصدیق
 - [لرنر لائسنس پنجاب آن لائن](https://www.dastak90807.com/ur/guides/learner-license-punjab-online/): لرنر پرمٹ آن لائن بنوانے کا طریقہ، 180 دن کی مدت اور ڈرائیونگ ٹیسٹ
 - [پنجاب ای لائسنس ڈاؤن لوڈ](https://www.dastak90807.com/ur/guides/punjab-e-license-download/): DLIMS سے ای ڈرائیونگ لائسنس ڈاؤن لوڈ کرنے کا طریقہ

@@ -18,7 +18,12 @@
    "thumb_w": 640,
    "thumb_h": 357,
    "thumb_alt": "Guide banner on the Pakistan international driving license valid countries list, with a traveller holding a passport and car keys, by Dastak Online Document Facilitation, Punjab, Pakistan",
-   "en_only": true
+   "ur": {
+    "eyebrow": "نئی · ڈرائیونگ لائسنس گائیڈ",
+    "title": "پاکستان انٹرنیشنل ڈرائیونگ لائسنس: کن ممالک میں درست ہے؟",
+    "summary": "پنجاب IDP کی تجدید، 132 ممالک کے دعوے کی جانچ، اور سعودی عرب، برطانیہ، جاپان اور ملائیشیا کے وزیٹر قواعد، ملکوں کے چیکر کے ساتھ۔",
+    "thumb_alt": "پاکستان انٹرنیشنل ڈرائیونگ لائسنس درست ممالک کی گائیڈ کا بینر، پاسپورٹ اور گاڑی کی چابیاں پکڑے مسافر کے ساتھ، دستک آن لائن ڈاکومنٹ فیسیلیٹیشن، پنجاب، پاکستان"
+   }
   },
   {
    "slug": "what-is-maryam-ki-dastak-facilitator-code",
