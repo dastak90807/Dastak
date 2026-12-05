@@ -1,6 +1,6 @@
 /* Contact page v2 (Nov 2026) */
 .page-contact.contact-v2{background:#f7faf9;padding:0}
-.contact-v2 .ct-wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.contact-v2 .ct-wrap{max-width:1200px;margin:0 auto;padding:0 20px}
 .contact-v2 .ct-eb{font-size:12px;font-weight:800;letter-spacing:.12em;color:var(--g);text-transform:uppercase;margin:0}
 .contact-v2 h1{font-size:clamp(28px,3.6vw,42px);line-height:1.15;letter-spacing:-.6px;margin:10px 0 14px;color:var(--dg);max-width:24ch}
 .contact-v2 h2{font-size:clamp(23px,2.5vw,29px);line-height:1.2;margin:6px 0 12px;color:var(--dg)}
