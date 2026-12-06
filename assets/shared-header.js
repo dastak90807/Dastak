@@ -106,7 +106,7 @@
       '<div class="site-search hd-search" role="search" aria-label="' + t.searchAria + '">' +
         '<label class="hd-search-label" for="site-search-query">' + t.searchLabel + '</label>' +
         '<div class="site-search-field">' +
-          '<label class="hd-search-icon" for="site-search-query" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg></label>' +
+          '<span class="hd-search-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg></span>' +
           '<input id="site-search-query" type="search" placeholder="' + t.placeholder + '" autocomplete="off" aria-controls="site-search-results">' +
           '<button type="button" class="site-search-submit">' + t.searchBtn + '</button>' +
         '</div>' +
