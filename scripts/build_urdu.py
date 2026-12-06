@@ -137,6 +137,17 @@ def local_business(org):
     return node
 
 
+def en_node(rel, typ):
+    """Copy of a JSON-LD node from an English page (single source for Urdu parity)."""
+    import re as _re
+    html = open(os.path.join(ROOT, *rel.split("/")), encoding="utf-8").read()
+    for raw in _re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, _re.S):
+        for n in json.loads(raw).get("@graph", []):
+            if n.get("@type") == typ:
+                return json.loads(json.dumps(n))
+    raise KeyError(rel + " " + typ)
+
+
 def page(p):
     path = p["path"]                       # e.g. /services/token-tax/
     ur_url = SITE + "/ur" + path
@@ -161,6 +172,20 @@ def page(p):
     ]
     if path in ("/", "/contact/"):
         graph[0] = local_business(graph[0])
+    if path == "/":
+        person = en_node("en/index.html", "Person")
+        person["alternateName"] = "محمد عثمان"
+        graph.insert(1, person)
+        graph.insert(2, en_node("en/index.html", "WebSite"))
+    if path == "/about/":
+        person = en_node("en/about/index.html", "Person")
+        person["alternateName"] = "محمد عثمان"
+        person["url"] = ur_url
+        person["description"] = "مریم کی دستک کے رجسٹرڈ فیسیلیٹیٹر (کوڈ 90807)، گوجرخان میں مقیم، راولپنڈی اور پورے پنجاب میں ڈرائیونگ لائسنس، پولیس، گاڑی اور سول دستاویزات میں شہریوں کی مدد کرتے ہیں۔"
+        graph.insert(1, person)
+    if path == "/contact/":
+        graph.insert(1, {"@type": "ContactPage", "@id": ur_url + "#page", "name": "محمد عثمان، رجسٹرڈ فیسیلیٹیٹر 90807 سے رابطہ کریں",
+                         "url": ur_url, "inLanguage": "ur", "about": {"@id": SITE + "/#org"}})
     if p.get("kind") == "service":
         graph.append({"@type": "Service", "@id": ur_url + "#service", "name": strip_tags(p["h1"]),
                       "serviceType": "Document facilitation", "description": desc, "inLanguage": "ur",
