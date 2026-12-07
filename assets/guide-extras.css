@@ -14,3 +14,5 @@ html body .card.guide-track-box{border-inline-start:4px solid #1f8f4e;background
 .guide-track-box h3{margin-top:0}
 .guide-track-box ul{margin:.4rem 0 0}
 .guide-note{font-size:.95em;opacity:.85}
+
+.guide-figure-narrow img{max-width:460px;margin-inline:auto}
