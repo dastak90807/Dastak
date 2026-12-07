@@ -45,6 +45,14 @@
   ! Content-Security-Policy
   Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://*.clarity.ms https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.clarity.ms https://c.bing.com; connect-src 'self' https://*.clarity.ms https://c.bing.com https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests
 
+# Give the two downloadable PDFs a self-referencing canonical so Google picks
+# these exact URLs (fixes "Duplicate without user-selected canonical").
+/forms/punjab-domicile-form-p-dastak-90807.pdf
+  Link: <https://www.dastak90807.com/forms/punjab-domicile-form-p-dastak-90807.pdf>; rel="canonical"
+
+/forms/punjab-excise-duplicate-smart-card-form-dastak-90807.pdf
+  Link: <https://www.dastak90807.com/forms/punjab-excise-duplicate-smart-card-form-dastak-90807.pdf>; rel="canonical"
+
 # Keep the pages.dev copies (project address and preview links) out of search results.
 # These rules never match www.dastak90807.com.
 https://:project.pages.dev/*
