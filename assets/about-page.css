@@ -70,3 +70,4 @@
 .about-v2 .ab-checks li::before{content:"\2713";position:absolute;inset-inline-start:0;top:0;color:var(--g);font-weight:800}
 .about-v2 .ab-area .ab-note{text-align:start;padding:0;margin:0 0 14px}
 .about-v2 .ab-area .row{display:flex;flex-wrap:wrap;gap:10px}
+.about-v2 .ab-vfig{margin:24px 0 8px}.about-v2 .ab-vfig img{display:block;width:100%;max-width:520px;height:auto;border-radius:14px}.about-v2 .ab-vfig figcaption{color:#cfe5df;font-size:.9rem;margin-top:8px}
