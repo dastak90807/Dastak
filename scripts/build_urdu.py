@@ -712,6 +712,7 @@ _RJ_FIGS = {
     4: _rj_fig("driving-license-renewal-step-1-first-form-punjab-dastak-90807.webp", 1200, 800, "ڈرائیونگ لائسنس تجدید کے پہلے فارم کا نمونہ: شناختی کارڈ، لائسنس نمبر، اجرا کی تاریخ اور مدت، غلط نمبر یا تاریخ پر مرحلہ 2 نہیں کھلتا، دستک 90807"),
     5: _rj_fig("driving-license-renewal-step-2-upload-documents-punjab-dastak-90807.webp", 1200, 800, "مرحلہ 2 میں اپ لوڈ ہونے والی 7 فائلوں کی فہرست: تصویر، شناختی کارڈ آگے پیچھے، لائسنس آگے پیچھے، گمشدگی رپورٹ اور فارم بی، ہر فائل 500 KB سے کم، دستک 90807"),
 }
+_RJ_FIGS[6] = _rj_fig("driving-license-medical-form-b-checklist-punjab-dastak-90807.webp", 1200, 800, "ڈرائیونگ لائسنس کے میڈیکل فارم بی کی چیک لسٹ: تصویر اور کاغذ پر دو مہریں، ڈاکٹر کے نام کی مہر، ڈاکٹر کا شناختی کارڈ اور RMP نمبر، امیدوار کا نام اور میڈیکل کی تاریخ، دستک 90807")
 def _rj_figs(secs):
     return [(h, b + _RJ_FIGS.get(i, "")) for i, (h, b) in enumerate(secs)]
 
