@@ -27,6 +27,7 @@ VERIFIED = [
     "https://www.pinterest.com/dastak90807",
     "https://x.com/dastak90807",
     "https://whatsapp.com/channel/0029VbEdgGRAu3aLblsW5g0Y",
+    "https://share.google/nmpsQYND7NTAnZzqI",  # Google Business Profile short link (confirmed by Usman, 9 Dec 2026)
 ]
 LD = re.compile(r'<script type="application/ld\+json">(.*?)</script>', re.S)
 TZ = re.compile(r"(Z|[+-]\d{2}:\d{2})$")
