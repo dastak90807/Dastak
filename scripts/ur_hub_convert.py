@@ -51,6 +51,31 @@ def norm(t):
     return " ".join(t.split())
 
 
+_UR_MONTHS = ["جنوری", "فروری", "مارچ", "اپریل", "مئی", "جون", "جولائی", "اگست", "ستمبر", "اکتوبر", "نومبر", "دسمبر"]
+_EN_MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+
+
+def auto_guides_strings(tr):
+    """Fill the Urdu text of the guides hub from assets/guides.json (its `ur` block).
+
+    Adding a guide then needs no hand-typed lines in scripts/ur_hubs/guides.json.
+    Lines typed by hand there always win (setdefault).
+    """
+    data = json.load(open(os.path.join(ROOT, "assets", "guides.json"), encoding="utf-8"))["guides"]
+    for g in data:
+        ur = g.get("ur") or {}
+        for en_key, ur_key in (("title", "title"), ("summary", "summary"), ("thumb_alt", "thumb_alt")):
+            if g.get(en_key) and ur.get(ur_key):
+                tr.setdefault(g[en_key], ur[ur_key])
+        y, m, d = (int(x) for x in g["date"].split("-"))
+        en_date = f"{d} {_EN_MONTHS[m - 1]} {y}"
+        ur_date = f"{d} {_UR_MONTHS[m - 1]} {y}"
+        tr.setdefault(f"Published {en_date}", f"شائع شدہ {ur_date}")
+        tr.setdefault(f"Featured &middot; Published {en_date}", f"نمایاں &middot; شائع شدہ {ur_date}")
+    tr.setdefault(f"{len(data)} guides. Each links to its service page or calculator.",
+                  f"{len(data)} گائیڈز۔ ہر گائیڈ اپنی سروس یا فیس کیلکولیٹر سے جڑی ہے۔")
+
+
 def convert(slug):
     src = open(os.path.join(ROOT, "en", slug, "index.html"), encoding="utf-8").read()
     m = re.search(r'<main id="main" class="([^"]*)">(.*)</main>', src, re.S)
@@ -65,6 +90,8 @@ def convert(slug):
             tr_file = os.path.join(ROOT, "scripts", "ur_hubs", name + ".json")
             if os.path.exists(tr_file):
                 tr.update(json.load(open(tr_file, encoding="utf-8")))
+    if slug == "guides":
+        auto_guides_strings(tr)
     missing = []
 
     def look(t):
