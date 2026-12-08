@@ -19,6 +19,12 @@ import re
 
 SITE = "https://www.dastak90807.com"
 UPDATED = "2026-11-25"
+
+
+def _iso(d):
+    """Schema.org dates carry a time zone (Pakistan, +05:00) so Google does not flag them."""
+    return d + "T00:00:00+05:00" if len(d) == 10 else d
+
 UPDATED_UR = "25 نومبر 2026"
 WA = "https://wa.me/923455583530"
 PHONE = '<span class="ltr">+92-345-5583530</span>'
@@ -29,7 +35,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 CLARITY_SNIPPET = '<!-- Clarity tracking code for https://dastak90807.com/ -->\n<script>\n    (function(c,l,a,r,i,t,y){\n        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};\n        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i+"?ref=bwt";\n        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);\n    })(window, document, "clarity", "script", "zk4xin7ucw");\n</script>\n'
 
-SAME_AS = ["https://facebook.com/Dastak90807", "https://instagram.com/dastak90807",
+SAME_AS = ["https://facebook.com/dastak90807", "https://instagram.com/dastak90807",
            "https://www.tiktok.com/@dastak90807", "https://x.com/dastak90807",
            "https://www.linkedin.com/in/dastak90807", "https://www.youtube.com/@Dastak90807",
            "https://www.snapchat.com/add/dastak90807", "https://www.pinterest.com/dastak90807",
@@ -166,7 +172,7 @@ def page(p):
          "areaServed": [{"@type": "AdministrativeArea", "name": n} for n in ("Gujar Khan", "Rawalpindi", "Punjab")],
          "sameAs": SAME_AS},
         {"@type": "WebPage", "@id": ur_url + "#webpage", "url": ur_url, "name": title, "description": desc,
-         "inLanguage": "ur", "isPartOf": {"@id": SITE + "/#website"}, "dateModified": p.get("date", UPDATED)},
+         "inLanguage": "ur", "isPartOf": {"@id": SITE + "/#website"}, "dateModified": _iso(p.get("date", UPDATED))},
         {"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": i + 1, "name": n, "item": SITE + u} for i, (n, u) in enumerate(crumbs)]},
     ]
@@ -193,7 +199,7 @@ def page(p):
                       "areaServed": [{"@type": "AdministrativeArea", "name": n} for n in p.get("areas", ("Gujar Khan", "Rawalpindi", "Punjab"))]})
     if p.get("kind") == "guide":
         graph.append({"@type": "Article", "@id": ur_url + "#article", "headline": strip_tags(p["h1"]),
-                      "description": desc, "inLanguage": "ur", "dateModified": p.get("date", UPDATED), "datePublished": p.get("published", p.get("date", UPDATED)),
+                      "description": desc, "inLanguage": "ur", "dateModified": _iso(p.get("date", UPDATED)), "datePublished": _iso(p.get("published", p.get("date", UPDATED))),
                       "author": {"@type": "Person", "@id": SITE + "/#person", "name": "Muhammad Usman",
                                  "alternateName": "محمد عثمان", "jobTitle": "Registered Dastak Facilitator (Code 90807)"},
                       "publisher": {"@id": SITE + "/#org"}, "image": og_img, "mainEntityOfPage": ur_url})
@@ -1695,7 +1701,7 @@ REVIEWS = (
     '<p class="sub">یہ تبصرے زیادہ تر ہمارے گوگل بزنس پروفائل اور چند فیس بک سفارشات سے لیے گئے ہیں اور صارفین کے اپنے الفاظ میں ہیں، اس لیے ان کا ترجمہ نہیں کیا گیا۔ '
     'کچھ تبصرے اقتباس ہیں۔ 4 دسمبر 2026 تک <span class="ltr">89</span> ریویوز سے گوگل ریٹنگ <span class="ltr">5.0</span>۔ ہر شخص کا تجربہ اور کام کا وقت مختلف ہو سکتا ہے۔ <a href="/ur/reviews/">تمام تبصرے پڑھیں</a></p>'
     '<div class="row"><a data-ga-event="home_review_cta_click" class="btn y" href="https://g.page/r/CcbPfWByTNL1ECE/review" target="_blank" rel="noopener">گوگل پر ریویو دیں</a>'
-    '<a data-ga-event="home_review_cta_click" class="btn o" href="https://www.facebook.com/Dastak90807/reviews" target="_blank" rel="noopener">فیس بک پر ریویو دیں</a></div></div></section>'
+    '<a data-ga-event="home_review_cta_click" class="btn o" href="https://www.facebook.com/dastak90807/reviews" target="_blank" rel="noopener">فیس بک پر ریویو دیں</a></div></div></section>'
 )
 
 AREAS = ["گوجرخان", "کلر سیداں", "کہوٹہ", "راولپنڈی", "مندرہ", "بیول", "دولتالہ", "سکھو", "جاتلی", "قاضیاں", "پورے پنجاب میں آن لائن"]
