@@ -78,7 +78,7 @@ ORG = {
         }
     ],
     "sameAs": [
-        "https://facebook.com/Dastak90807",
+        "https://facebook.com/dastak90807",
         "https://instagram.com/dastak90807",
         "https://www.tiktok.com/@dastak90807",
         "https://x.com/dastak90807",
