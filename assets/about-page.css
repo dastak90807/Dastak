@@ -25,7 +25,7 @@
 .about-v2 .ab-sign{margin-top:16px;font-weight:800;color:var(--dg);font-size:17px}
 .about-v2 .ab-sign small{display:block;font-weight:600;color:var(--mut);font-size:14px}
 .about-v2 .ab-verify{background:var(--dg);color:#fff;border-radius:24px;padding:40px;margin:36px 0}
-.about-v2 .ab-verify h2{color:#fff}.about-v2 .ab-verify p{color:#cfe5df}.about-v2 .ab-verify .ab-eb{color:#7fe0c6}
+.about-v2 .ab-verify h2{color:#fff}.about-v2 .ab-verify p{color:#cfe5df}.about-v2 .ab-verify p a{color:#fff;text-decoration:underline}.about-v2 .ab-verify .ab-eb{color:#7fe0c6}
 .about-v2 .ab-vsteps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:20px 0;list-style:none;padding:0}
 .about-v2 .ab-vsteps li{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:20px;color:#cfe5df;font-size:14.5px;line-height:1.55}
 .about-v2 .ab-vsteps b{display:block;color:#fff;font-size:16px;margin:0 0 6px}
