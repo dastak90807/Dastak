@@ -74,7 +74,7 @@ def esc(s):
 
 # ---------------------------------------------------------------- shared blocks
 BOOK_STEPS_SERVICES = {"ڈرائیونگ لائسنس کی تجدید"}
-BOOK_CSS = '<link rel="stylesheet" href="/assets/book-steps.css?v=2">\n'
+BOOK_CSS = '<link rel="stylesheet" href="/assets/book-steps.css?v=3">\n'
 BOOK_FIG = ('<figure class="book-steps"><picture><source media="(max-width:640px)" srcset="/assets/how-to-book-doorstep-delivery-punjab-dastak-90807-640w.webp?v=2">'
             '<img src="/assets/how-to-book-doorstep-delivery-punjab-dastak-90807.webp?v=2" width="1200" height="670" loading="lazy" decoding="async" '
             'alt="دستک سروس 3 مراحل میں بک کریں: Doorstep Delivery منتخب کریں، Self یا On Behalf چنیں، Facilitator Code 90807 لکھیں"></picture></figure>')
@@ -1845,7 +1845,7 @@ PAGES.append(dict(
     path="/services/duplicate-driving-license/", kind="service", en_title="Duplicate Driving License",
     title="ڈپلیکیٹ ڈرائیونگ لائسنس پنجاب: آن لائن درخواست | دستک 90807",
     desc="ڈرائیونگ لائسنس گم یا خراب ہو گیا؟ ڈپلیکیٹ کی درخواست رجسٹرڈ فیسیلیٹیٹر کے ذریعے دیں۔ پورے پنجاب میں آن لائن، گوجرخان میں گھر پر مدد۔ کوڈ 90807۔",
-    h1="ڈپلیکیٹ ڈرائیونگ لائسنس", og="/assets/og/driving-license.jpg",
+    h1="ڈپلیکیٹ ڈرائیونگ لائسنس", og="/assets/duplicate-driving-license-punjab-online-apply-dastak-90807-og.jpg?v=1", og_alt="پنجاب میں گم ڈرائیونگ لائسنس: ڈپلیکیٹ، مدت ختم ہو تو تجدید، اور آن لائن گمشدگی رپورٹ، دستک 90807 (رجسٹرڈ فیسیلیٹیٹر کوڈ 90807)",
     crumbs=[("خدمات", "/ur/services/"), ("ڈپلیکیٹ ڈرائیونگ لائسنس", "/ur/services/duplicate-driving-license/")], faqs=[]))
 PHASE2_SERVICES.append("/services/duplicate-driving-license/")
 PAGES.append(dict(

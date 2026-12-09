@@ -3,3 +3,4 @@
 .service-detail .card.book .book-steps~.row .btn.o{background:#fff;color:var(--g);border:2px solid var(--g)}
 .service-detail .card.book .book-steps~.row .btn.o:hover{background:var(--mint)}
 .service-module .flow-fig{margin:14px 0 16px}.service-module .flow-fig img{display:block;width:100%;height:auto;border-radius:12px}
+.service-detail .hero-fig{margin:0 0 24px}.service-detail .hero-fig img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid #dae6df}
