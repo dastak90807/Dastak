@@ -74,7 +74,7 @@ def esc(s):
 
 # ---------------------------------------------------------------- shared blocks
 BOOK_STEPS_SERVICES = {"ڈرائیونگ لائسنس کی تجدید"}
-BOOK_CSS = '<link rel="stylesheet" href="/assets/book-steps.css?v=1">\n'
+BOOK_CSS = '<link rel="stylesheet" href="/assets/book-steps.css?v=2">\n'
 BOOK_FIG = ('<figure class="book-steps"><picture><source media="(max-width:640px)" srcset="/assets/how-to-book-doorstep-delivery-punjab-dastak-90807-640w.webp?v=2">'
             '<img src="/assets/how-to-book-doorstep-delivery-punjab-dastak-90807.webp?v=2" width="1200" height="670" loading="lazy" decoding="async" '
             'alt="دستک سروس 3 مراحل میں بک کریں: Doorstep Delivery منتخب کریں، Self یا On Behalf چنیں، Facilitator Code 90807 لکھیں"></picture></figure>')
