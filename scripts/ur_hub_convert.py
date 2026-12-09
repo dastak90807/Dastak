@@ -51,6 +51,14 @@ def norm(t):
     return " ".join(t.split())
 
 
+# Every guide that already has an Urdu page counts as an Urdu link target, so a new
+# guide does not need a hand-typed line in URDU_PATHS above.
+_UR_GUIDES_DIR = os.path.join(ROOT, "ur", "guides")
+if os.path.isdir(_UR_GUIDES_DIR):
+    for _d in sorted(os.listdir(_UR_GUIDES_DIR)):
+        if os.path.isfile(os.path.join(_UR_GUIDES_DIR, _d, "index.html")):
+            URDU_PATHS.add("/guides/%s/" % _d)
+
 _UR_MONTHS = ["جنوری", "فروری", "مارچ", "اپریل", "مئی", "جون", "جولائی", "اگست", "ستمبر", "اکتوبر", "نومبر", "دسمبر"]
 _EN_MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 
