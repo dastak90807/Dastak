@@ -4,4 +4,3 @@
 .service-detail .card.book .book-steps~.row .btn.o:hover{background:var(--mint)}
 .service-module .flow-fig{margin:14px 0 16px}.service-module .flow-fig img{display:block;width:100%;height:auto;border-radius:12px}
 .service-detail .hero-fig{margin:0 0 18px}.service-detail .hero-fig img{display:block;width:100%;height:auto;border-radius:14px}
-@media(min-width:900px){.service-detail>.wrap:has(>.hero-fig):has(>.card.book)>.hero-fig{grid-column:1/-1}.service-detail>.wrap:has(>.hero-fig):has(>.card.book)>.card.book{grid-row:6/span 40}}
