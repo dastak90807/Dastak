@@ -109,3 +109,19 @@
 }
 @media (prefers-reduced-motion:reduce){.calc-hub-v2 .ch-card{transition:none}.calc-hub-v2 .ch-card:hover{transform:none}}
 @media (max-width:900px){.calc-hub-v2 .ch-grid,.calc-hub-v2 .ch-how{grid-template-columns:1fr}}
+
+/* Portals page (citizen-tools): counts on chips, section icons, domain line, full-width odd card, scrollable chips on phones */
+.portals-v2 .tp-chips button{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.portals-v2 .tp-chips .pt-n{font-size:12px;font-weight:700;min-width:22px;padding:1px 7px;border-radius:99px;background:#e3f3ea;color:#0a3f35;line-height:1.5;text-align:center}
+.portals-v2 .tp-chips button.active .pt-n{background:rgba(255,255,255,.22);color:#fff}
+.portals-v2 .tp-h{display:flex;align-items:center;gap:12px}
+.portals-v2 .tp-h .pt-ic{flex:none;width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:var(--mint,#e3f3ea);color:var(--g,#0e7a5f)}
+.portals-v2 .tp-h .pt-ic svg{width:23px;height:23px}
+.portals-v2 .tp-portal .tp-dom{display:block;margin-top:6px;font-size:13px;line-height:1.3;color:#3f5a51;direction:ltr;unicode-bidi:isolate;text-align:left;word-break:break-all}
+[dir=rtl] .portals-v2 .tp-portal .tp-dom{text-align:right}
+.portals-v2 .pt-group .tp-cards>.tp-portal:last-child:nth-child(odd){grid-column:1/-1}
+@media (max-width:700px){
+ .portals-v2 .tp-chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;margin-inline:-20px;padding-inline:20px;padding-bottom:4px}
+ .portals-v2 .tp-chips::-webkit-scrollbar{display:none}
+ .portals-v2 .tp-chips button{flex:none}
+}
