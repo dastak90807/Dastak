@@ -78,14 +78,14 @@ ORG = {
         }
     ],
     "sameAs": [
-        "https://facebook.com/dastak90807",
-        "https://instagram.com/dastak90807",
+        "https://www.facebook.com/dastak90807",
+        "https://www.instagram.com/dastak90807",
         "https://www.tiktok.com/@dastak90807",
         "https://x.com/dastak90807",
         "https://www.linkedin.com/in/dastak90807",
         "https://www.youtube.com/@Dastak90807",
-        "https://www.snapchat.com/add/dastak90807",
-        "https://www.pinterest.com/dastak90807",
+        "https://www.snapchat.com/@dastak90807",
+        "https://www.pinterest.com/dastak90807/",
         "https://share.google/nmpsQYND7NTAnZzqI",
         "https://whatsapp.com/channel/0029VbEdgGRAu3aLblsW5g0Y"
     ]

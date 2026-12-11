@@ -9,7 +9,7 @@ OG_ALT = "گوجرخان میں گھر کے باہر دستاویزات کا ف�
 HERO = "/assets/domicile-certificate-gujar-khan-dastak-90807.webp"
 HERO_ALT = OG_ALT + "، دستک آن لائن ڈاکومنٹ فیسیلیٹیشن (رجسٹرڈ فیسیلیٹیٹر کوڈ 90807)"
 DOC_ALT = "گوجرخان میں ڈومیسائل سرٹیفیکیٹ کی دستاویزات کا خاکہ: پی ون فارم، تصویر، درخواست گزار کا شناختی کارڈ یا ب فارم، والد، والدہ یا شوہر کا شناختی کارڈ، ای اسٹامپ حلف نامہ، تعلیمی سرٹیفیکیٹ اور یوٹیلیٹی بل، اور مختلف ضلع کی صورت میں این او سی کا نوٹ"
-DOC_FIG = ("<figure class=\"guide-figure\"><img src=\"/assets/domicile-certificate-documents-gujar-khan-dastak-90807.webp\" width=\"1600\" height=\"1073\" loading=\"lazy\" decoding=\"async\" alt=\"" + DOC_ALT + "\"></figure>")
+DOC_FIG = ("<figure class=\"guide-figure\"><img src=\"/assets/domicile-certificate-documents-gujar-khan-dastak-90807.webp\" width=\"1200\" height=\"805\" loading=\"lazy\" decoding=\"async\" alt=\"" + DOC_ALT + "\"></figure>")
 
 
 def build(ns):
