@@ -23,7 +23,7 @@ Any AI tool (Claude, ChatGPT/Codex, others) must follow these rules. Reply in si
 - Local doorstep area: Gujar Khan, Rawalpindi and nearby areas. Online priority services: all Punjab and overseas Pakistanis.
 
 ## Compliance (never break)
-- Never mention Islamabad (ICT), AJK or Sindh.
+- Other provinces and areas (for example Islamabad (ICT), AJK, Sindh) may be mentioned for information only. Never offer or advertise services outside the current service areas.
 - No biometric, smart card or duplicate file service.
 - No fixed delivery days. Use "the department usually takes 3-5 working days, sometimes within 24 hours".
 - No static government fee tables. Link to our Fee Calculators.
