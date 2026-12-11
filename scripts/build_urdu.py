@@ -30,15 +30,15 @@ WA = "https://wa.me/923455583530"
 PHONE = '<span class="ltr">+92-345-5583530</span>'
 CODE = '<span class="ltr">90807</span>'
 APP_ANDROID = "https://play.google.com/store/apps/details?id=pk.pitb.gov.dastakHomeDelivery"
-APP_IOS = "https://apps.apple.com/us/app/dastak-home-delivery/id6479348922"
+APP_IOS = "https://apps.apple.com/us/app/dastak-doorstep-services/id6479348922"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 CLARITY_SNIPPET = '<!-- Clarity tracking code for https://dastak90807.com/ -->\n<script>\n    (function(c,l,a,r,i,t,y){\n        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};\n        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i+"?ref=bwt";\n        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);\n    })(window, document, "clarity", "script", "zk4xin7ucw");\n</script>\n'
 
-SAME_AS = ["https://facebook.com/dastak90807", "https://instagram.com/dastak90807",
+SAME_AS = ["https://www.facebook.com/dastak90807", "https://www.instagram.com/dastak90807",
            "https://www.tiktok.com/@dastak90807", "https://x.com/dastak90807",
            "https://www.linkedin.com/in/dastak90807", "https://www.youtube.com/@Dastak90807",
-           "https://www.snapchat.com/add/dastak90807", "https://www.pinterest.com/dastak90807",
+           "https://www.snapchat.com/@dastak90807", "https://www.pinterest.com/dastak90807/",
            "https://share.google/nmpsQYND7NTAnZzqI",
            "https://whatsapp.com/channel/0029VbEdgGRAu3aLblsW5g0Y"]
 
@@ -289,10 +289,23 @@ DOORSTEP = ('<aside class="card quick"><h2>گھر پر وزٹ کے بارے می
             f'<a class="btn g" data-ga-event="guide_whatsapp_click" href="{WA}">محمد عثمان کو واٹس ایپ کریں</a></aside>')
 
 
+# Hero images resized to 1200 px wide (Screaming Frog image audit, Dec 2026).
+# Any hero not listed here is still 1600x893.
+_HERO_DIMS = {
+    "domicile-certificate-gujar-khan-dastak-90807.webp": (1200, 670),
+    "maryam-ki-dastak-facilitator-code-punjab-dastak-90807.webp": (1200, 670),
+    "punjab-driving-license-renewal-from-abroad-overseas-pakistanis-dastak-90807.webp": (1200, 670),
+    "punjab-driving-license-renewal-guide-dastak-90807.webp": (1200, 670),
+    "punjab-tenant-registration-documents-dastak-90807.webp": (1200, 670),
+    "vehicle-ownership-transfer-online-punjab-dastak-90807.webp": (1200, 670),
+}
+
+
 def guide_body(quick, sections, hero=None, related=(), sources=(), doorstep=True):
     toc = "".join(f'<li><a href="#s{i+1}">{h}</a></li>' for i, (h, _) in enumerate(sections)) + "<!--GFAQ-TOC-->"
     secs = "".join(f'<section class="service-module" id="s{i+1}"><h2>{h}</h2>{b}</section>' for i, (h, b) in enumerate(sections))
-    hero_html = (f'<figure class="guide-hero"><img src="{hero[0]}" width="1600" height="893" alt="{esc(hero[1])}" fetchpriority="high"></figure>' if hero else "")
+    hero_w, hero_h = _HERO_DIMS.get(hero[0].split("?")[0].rsplit("/", 1)[-1], (1600, 893)) if hero else (1600, 893)
+    hero_html = (f'<figure class="guide-hero"><img src="{hero[0]}" width="{hero_w}" height="{hero_h}" alt="{esc(hero[1])}" fetchpriority="high"></figure>' if hero else "")
     rel = ("<section class=\"service-module related-module\"><h2>یہ بھی پڑھیں</h2>" + cards(related) + "</section>") if related else ""
     rel += ("<section class=\"service-module guide-sources\"><h2>ذرائع اور مزید معلومات</h2><ul>" + "".join(f'<li><a href="{u}" target="_blank" rel="noopener">{t}</a></li>' for u, t in sources) + "</ul><p class=\"sub\">ضروری دستاویزات، فیس اور طریقہ بدل سکتے ہیں۔ درخواست سے پہلے متعلقہ سرکاری سروس ضرور چیک کریں۔ تصدیق اور منظوری کا فیصلہ متعلقہ سرکاری محکمہ کرتا ہے۔</p></section>") if sources else ""
     return f'''{hero_html}<div class="card quick answer-summary"><b>مختصر جواب</b><p>{quick}</p></div>
@@ -552,7 +565,7 @@ _RN_CTA_TOP = (f'<div class="card quick guide-cta"><b>لائسنس کی تجدی
                f'<div class="row"><a class="btn g" data-ga-event="guide_whatsapp_click" href="{_RN_WA}">واٹس ایپ {PHONE}</a><a class="btn o" data-ga-event="guide_calculator_click" href="{_RN_CALC}">ڈرائیونگ لائسنس فیس کیلکولیٹر</a></div></div>')
 _RN_CTA_MID = (f'<div class="card quick guide-cta"><b>درخواست واپس نہ آئے: جمع کروانے سے پہلے رجسٹرڈ فیسیلیٹیٹر سے فائل چیک کروائیں</b><p>مریم کی دستک کے رجسٹرڈ فیسیلیٹیٹر <b>محمد عثمان (کوڈ {CODE})</b> جمع کروانے سے پہلے آپ کا شناختی کارڈ، تصویر، پرانا لائسنس اور میڈیکل سرٹیفیکیٹ چیک کرتے ہیں، تاکہ چھوٹی سی غلطی پر تجدید کی درخواست واپس نہ آئے۔</p>'
                f'<div class="row"><a class="btn g" data-ga-event="guide_whatsapp_click" href="{_RN_WA}">واٹس ایپ پر دستاویزات بھیجیں</a><a class="btn o" data-ga-event="guide_calculator_click" href="{_RN_CALC}">تجدید کی فیس کا اندازہ لگائیں</a></div></div>')
-_RN_IMG_DOCS = ('<figure class="guide-figure"><img src="/assets/driving-license-renewal-documents-punjab-dastak-90807.webp" width="1600" height="893" loading="lazy" decoding="async" '
+_RN_IMG_DOCS = ('<figure class="guide-figure"><img src="/assets/driving-license-renewal-documents-punjab-dastak-90807.webp" width="1200" height="670" loading="lazy" decoding="async" '
                 'alt="پنجاب ڈرائیونگ لائسنس کی تجدید کی دستاویزات میز پر: شناختی کارڈ، پرانا لائسنس، سفید بیک گراؤنڈ والی تصویر اور میڈیکل سرٹیفیکیٹ"></figure>')
 _RN_IMG_STEPS = ('<figure class="guide-figure"><img src="/assets/punjab-driving-license-renewal-steps-dastak-90807.webp" width="1600" height="893" loading="lazy" decoding="async" '
                  'alt="دستک ایپ میں پنجاب ڈرائیونگ لائسنس آن لائن رینیو کرنے کے مراحل: تجدید چنیں، ڈور اسٹیپ ڈیلیوری منتخب کریں، فیسیلیٹیٹر کوڈ لکھیں، دستاویزات اپ لوڈ کر کے PSID ادا کریں"></figure>')
@@ -833,9 +846,9 @@ _PC_CTA_TOP = (f'<div class="card quick guide-cta"><b>تھانے یا خدمت �
                f'<div class="row"><a class="btn g" data-ga-event="guide_whatsapp_click" href="{_PC_WA}">واٹس ایپ {PHONE}</a><a class="btn o" data-ga-event="guide_calculator_click" href="{_PC_SVC}">سروس کی تفصیل</a></div></div>')
 _PC_CTA_MID = (f'<div class="card quick guide-cta"><b>ویزا کی آخری تاریخ قریب ہے؟ جمع کروانے سے پہلے رجسٹرڈ فیسیلیٹیٹر سے فائل چیک کروائیں</b><p>مریم کی دستک کے رجسٹرڈ فیسیلیٹیٹر <b>محمد عثمان (کوڈ {CODE})</b> جمع کروانے سے پہلے آپ کا شناختی کارڈ، پاسپورٹ، ویزا کا صفحہ اور تصویر چیک کرتے ہیں، تاکہ کسی کمی کی وجہ سے کریکٹر سرٹیفیکیٹ نہ رکے۔</p>'
                f'<div class="row"><a class="btn g" data-ga-event="guide_whatsapp_click" href="{_PC_WA}">واٹس ایپ پر دستاویزات بھیجیں</a><a class="btn o" data-ga-event="guide_calculator_click" href="{_PC_SVC}">سروس کی تفصیل دیکھیں</a></div></div>')
-_PC_IMG_APPLY = ('<figure class="guide-figure"><img src="/assets/police-character-certificate-online-punjab-dastak-90807.webp" width="1600" height="893" loading="lazy" decoding="async" '
+_PC_IMG_APPLY = ('<figure class="guide-figure"><img src="/assets/police-character-certificate-online-punjab-dastak-90807.webp" width="1200" height="670" loading="lazy" decoding="async" '
                  'alt="گھر میں دستک ایپ والا فون پکڑے شخص جو پنجاب پولیس کریکٹر سرٹیفیکیٹ کے لیے آن لائن اپلائی کر رہا ہے، میز پر پاسپورٹ اور شناختی کارڈ"></figure>')
-_PC_IMG_ABROAD = ('<figure class="guide-figure"><img src="/assets/police-character-certificate-from-abroad-authority-letter-dastak-90807.webp" width="1600" height="893" loading="lazy" decoding="async" '
+_PC_IMG_ABROAD = ('<figure class="guide-figure"><img src="/assets/police-character-certificate-from-abroad-authority-letter-dastak-90807.webp" width="1200" height="670" loading="lazy" decoding="async" '
                   'alt="پنجاب میں رشتہ دار دستخط شدہ اتھارٹی لیٹر اور پاسپورٹ پکڑے بیرون ملک موجود فیملی ممبر سے ویڈیو کال پر، پولیس کریکٹر سرٹیفیکیٹ کے لیے"></figure>')
 
 
@@ -962,9 +975,9 @@ _VT_CTA_TOP = (f'<div class="card quick guide-cta"><b>ایکسائز دفتر ج
                f'<div class="row"><a class="btn g" data-ga-event="guide_whatsapp_click" href="{_VT_WA}">واٹس ایپ {PHONE}</a><a class="btn o" data-ga-event="guide_calculator_click" href="{_VT_CAR}">فیس کیلکولیٹر</a></div></div>')
 _VT_CTA_MID = (f'<div class="card quick guide-cta"><b>گاڑی یا بائیک خریدی ہے؟ دفتر کے چکر کے بغیر اپنے نام کروائیں</b><p>مریم کی دستک کے رجسٹرڈ فیسیلیٹیٹر <b>محمد عثمان (کوڈ {CODE})</b> جمع کروانے سے پہلے آپ کی فائل، ٹوکن ٹیکس اور چالان چیک کرتے ہیں، تاکہ ٹرانسفر درمیان میں نہ رکے۔</p>'
                f'<div class="row"><a class="btn g" data-ga-event="guide_whatsapp_click" href="{_VT_WA}">واٹس ایپ پر دستاویزات بھیجیں</a><a class="btn o" data-ga-event="guide_calculator_click" href="{_VT_CAR}">ٹرانسفر فیس کا اندازہ</a></div></div>')
-_VT_IMG_DOCS = ('<figure class="guide-figure"><img src="/assets/vehicle-transfer-documents-punjab-dastak-90807.webp?v=2" width="1600" height="893" loading="lazy" decoding="async" '
+_VT_IMG_DOCS = ('<figure class="guide-figure"><img src="/assets/vehicle-transfer-documents-punjab-dastak-90807.webp?v=2" width="1200" height="670" loading="lazy" decoding="async" '
                 'alt="پنجاب میں گاڑی کی ٹرانسفر کے لیے دستاویزات کا خاکہ: گاڑی کا نمبر، خریدار کا اصل شناختی کارڈ اور اصل فائل اور رجسٹریشن بُک یا کارڈ، اور پاک آئی ڈی ایپ پر خریدار اور بیچنے والے کی بائیومیٹرک"></figure>')
-_VT_IMG_STEPS = ('<figure class="guide-figure"><img src="/assets/how-to-transfer-vehicle-ownership-punjab-steps-dastak-90807.webp?v=2" width="1600" height="893" loading="lazy" decoding="async" '
+_VT_IMG_STEPS = ('<figure class="guide-figure"><img src="/assets/how-to-transfer-vehicle-ownership-punjab-steps-dastak-90807.webp?v=2" width="1200" height="670" loading="lazy" decoding="async" '
                  'alt="پنجاب میں گاڑی کی ملکیت کی منتقلی کے 5 مراحل: واٹس ایپ پر دستاویزات، ٹوکن ٹیکس اور چالان کی جانچ، PSID کی آن لائن ادائیگی، پاک آئی ڈی بائیومیٹرک اور کوریئر سے نیا کارڈ"></figure>')
 
 
@@ -1131,13 +1144,13 @@ PAGES.append(dict(
              f"<p><b>ایک شرط پکی ہے:</b> اگر لائسنس کی مدت ختم ہوئے <span class=\"ltr\">5</span> سال سے زیادہ ہو چکے ہیں تو یہ بیرون ملک سے رینیو نہیں ہو سکتا۔ اس کے لیے پنجاب میں لائسنسنگ سینٹر خود جانا ضروری ہے۔ گمشدہ لائسنس یا کچھ کیٹیگریز میں اضافی مراحل ہو سکتے ہیں، اس لیے پہلے واٹس ایپ پر دستاویزات چیک کروا لیں۔</p>" + _AB_CTA_TOP),
             ("بیرون ملک سے لائسنس تجدید کے لیے درکار دستاویزات",
              "<p>بیرون ملک سے پنجاب ڈرائیونگ لائسنس رینیو کروانے کے لیے <b>درست شناختی کارڈ</b>، <b>پرانا ڈرائیونگ لائسنس</b>، سفید بیک گراؤنڈ والی تازہ <b>تصویر</b> اور <b>50 سال سے زیادہ عمر یا کمرشل لائسنس ہو تو میڈیکل سرٹیفیکیٹ</b> چاہیے۔ یہ شرائط سرکاری دستک تربیتی مینول کے مطابق ہیں اور اوورسیز اور مقامی درخواست گزاروں پر یکساں لاگو ہوتی ہیں۔</p>"
-             f"<figure class=\"guide-figure\"><img src=\"/assets/punjab-driving-license-renewal-abroad-documents-dastak-90807.webp\" width=\"1600\" height=\"893\" loading=\"lazy\" decoding=\"async\" alt=\"{esc('بیرون ملک سے پنجاب ڈرائیونگ لائسنس کی تجدید کے کاغذات کی فہرست: درست شناختی کارڈ اور پرانا لائسنس، سفید بیک گراؤنڈ والی تصویر، اور 50 سال سے زائد عمر یا کمرشل لائسنس پر میڈیکل سرٹیفیکیٹ')}\"></figure>"
+             f"<figure class=\"guide-figure\"><img src=\"/assets/punjab-driving-license-renewal-abroad-documents-dastak-90807.webp\" width=\"1200\" height=\"670\" loading=\"lazy\" decoding=\"async\" alt=\"{esc('بیرون ملک سے پنجاب ڈرائیونگ لائسنس کی تجدید کے کاغذات کی فہرست: درست شناختی کارڈ اور پرانا لائسنس، سفید بیک گراؤنڈ والی تصویر، اور 50 سال سے زائد عمر یا کمرشل لائسنس پر میڈیکل سرٹیفیکیٹ')}\"></figure>"
              "<ul class=\"docs\"><li><b>شناختی کارڈ:</b> مدت ختم نہ ہوئی ہو۔ ضرورت ہو تو پہلے شناختی کارڈ رینیو کروائیں۔</li><li><b>پرانا ڈرائیونگ لائسنس:</b> اصل کارڈ یا اس کی صاف کاپی، چاہے مدت ختم ہو چکی ہو۔</li><li><b>تصویر:</b> کندھوں تک، سادہ سفید بیک گراؤنڈ، عینک اور ٹوپی کے بغیر۔</li><li><b>میڈیکل سرٹیفیکیٹ:</b> صرف اگر عمر 50 سال سے زیادہ ہو یا کمرشل لائسنس (LTV یا HTV) رینیو ہو رہا ہو۔</li>"
              "<li><b>ایف آئی آر یا گمشدگی رپورٹ:</b> صرف اگر اصل لائسنس گم ہو گیا ہو۔ دیکھیں <a href=\"/ur/services/duplicate-driving-license/\">ڈپلیکیٹ ڈرائیونگ لائسنس</a>۔</li><li><b>پنجاب کا پتہ اور رابطہ نمبر:</b> گھر کا کوئی فرد جو کارڈ وصول کر سکے۔</li></ul>"
              "<p>بکنگ سے پہلے یہ دستاویزات واٹس ایپ پر بھیجیں۔ تیاری کے لیے <a href=\"/ur/document-checklist/\">دستاویزات کی چیک لسٹ</a> بھی دیکھیں۔</p>"),
             ("بیرون ملک سے پنجاب ڈرائیونگ لائسنس آن لائن رینیو کرنے کا طریقہ",
              f"<p>بیرون ملک سے لائسنس کی تجدید پانچ مراحل میں ہوتی ہے: واٹس ایپ پر دستاویزات کی جانچ، 1 سے 5 سال کی مدت کا انتخاب، رجسٹرڈ فیسیلیٹیٹر کے ذریعے سرکاری دستک سروس سے درخواست، PSID کی ادائیگی، اور پنجاب میں گھر کے پتے پر کارڈ کی ٹریکنگ۔ جون 2026 سے پرانے DLIMS فارم کی جگہ دستک ایپ استعمال ہوتی ہے۔</p>"
-             f"<figure class=\"guide-figure\"><img src=\"/assets/punjab-driving-license-renewal-from-abroad-5-steps-dastak-90807.webp\" width=\"1600\" height=\"893\" loading=\"lazy\" decoding=\"async\" alt=\"{esc(_AB_STEPS_ALT)}\"></figure>"
+             f"<figure class=\"guide-figure\"><img src=\"/assets/punjab-driving-license-renewal-from-abroad-5-steps-dastak-90807.webp\" width=\"1200\" height=\"670\" loading=\"lazy\" decoding=\"async\" alt=\"{esc(_AB_STEPS_ALT)}\"></figure>"
              f"<h3>مرحلہ 1: دستاویزات جانچ کے لیے بھیجیں</h3><p>شناختی کارڈ، پرانا لائسنس اور تصویر ہمیں <a href=\"{WA}\">واٹس ایپ</a> پر بھیجیں۔ ادائیگی سے پہلے آپ کی کیٹیگری، مدت ختم ہونے کی تاریخ اور اہلیت چیک کی جاتی ہے۔</p>"
              f"<h3>مرحلہ 2: تجدید کی مدت منتخب کریں</h3><p>پنجاب کا لائسنس <b>1، 2، 3، 4 یا 5 سال</b> کے لیے رینیو ہو سکتا ہے۔ اوورسیز پاکستانی عموماً 5 سال چنتے ہیں تاکہ اگلی چھٹی تک لائسنس درست رہے۔ فیس کا اندازہ <a href=\"{_CALC_UR}\">ڈرائیونگ لائسنس فیس کیلکولیٹر</a> سے لگائیں۔</p>"
              f"<h3>مرحلہ 3: سرکاری دستک سروس سے درخواست</h3><p>سرکاری دستک ایپ میں <bdi dir=\"ltr\">Doorstep Delivery</bdi> منتخب کریں، پھر <bdi dir=\"ltr\">Self</bdi> یا <bdi dir=\"ltr\">On Behalf</bdi> چنیں اور ہمارا فیسیلیٹیٹر کوڈ لکھیں۔ پنجاب میں گھر کا کوئی فرد آپ کی طرف سے بکنگ کر سکتا ہے۔ مینول کے مطابق سفید بیک گراؤنڈ والی لائیو تصویر ضروری ہے، اس لیے بکنگ سے پہلے آپ کے کیس کا طریقہ طے کر لیا جاتا ہے۔</p>"
