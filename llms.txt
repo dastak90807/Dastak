@@ -36,7 +36,7 @@ Doorstep facilitation in Gujar Khan, Rawalpindi, Kallar Syedan, Kahuta, Mandra, 
 
 - [Document checklist](https://www.dastak90807.com/en/document-checklist/): prepare documents and share your list on WhatsApp
 - [Vehicle Ownership Transfer Online in Punjab: Car and Bike](https://www.dastak90807.com/en/guides/vehicle-transfer-token-tax-punjab/)
-- [Fisheries e-license and e-Biz inquiries](https://www.dastak90807.com/en/services/other-punjab-dastak-services/): guidance on Punjab fisheries, food authority licenses, business registrations and departmental NOCs; confirm availability before booking
+- [Wildlife, fisheries and e-Biz services](https://www.dastak90807.com/en/services/other-punjab-dastak-services/): hub for the fishing license, wildlife shooting license and hunting permit pages, plus guidance on food authority licenses, business registrations and departmental NOCs; confirm availability before booking
 
 ## English service pages
 Each page explains one service, who can use it, the documents needed, and how to book through a registered facilitator. Fees come from the official Dastak system, not from these pages.
@@ -51,6 +51,7 @@ Each page explains one service, who can use it, the documents needed, and how to
 - [Apply for Duplicate Driving License, Punjab](https://www.dastak90807.com/en/services/duplicate-driving-license/): Lost or damaged your driving license? Apply for a duplicate with a registered facilitator. Online across Punjab, doorstep help in Gujar Khan. Code 90807.
 - [Duplicate International Driving Permit Punjab](https://www.dastak90807.com/en/services/duplicate-international-driving-license/): Lost your International Driving Permit (IDP)? Apply for a duplicate in Punjab through a registered facilitator, online from Punjab or abroad. Code 90807.
 - [e-Stamp Paper Punjab: Apply Online](https://www.dastak90807.com/en/services/e-stamping/): Get e-stamp paper in Punjab with a registered facilitator. Only your CNIC is needed, PSID payment, collected from Bank of Punjab and delivered. Code 90807.
+- [Fishing License Punjab Online: Apply with Help](https://www.dastak90807.com/en/services/fisheries-e-license/): Punjab fishing license (Provincial Angling License, e-license): send CNIC front and back plus a picture on WhatsApp, we submit the case and send the PDF; our clients do not log in to any portal. Code 90807.
 - [Maryam Ki Dastak Guidance & Inquiry Help](https://www.dastak90807.com/en/services/general-inquiry-and-guide/): Learn how Maryam Ki Dastak works and how to use the Dastak app. Get guidance from a registered facilitator in Gujar Khan and Punjab. Code 90807.
 - [General Police Verification Punjab Online](https://www.dastak90807.com/en/services/general-police-verification/): Police verification for a job or admission in Pakistan? Apply with a registered facilitator, online across Punjab. Doorstep help in Gujar Khan. Code 90807.
 - [Learner Permit Punjab: Apply Online Help](https://www.dastak90807.com/en/services/learner-driving-license/): Apply for a Punjab learner permit through a registered facilitator. Booking help online across Punjab, with doorstep help in Gujar Khan. Code 90807.
@@ -67,6 +68,8 @@ Each page explains one service, who can use it, the documents needed, and how to
 - [Token Tax Punjab: Online Payment Help](https://www.dastak90807.com/en/services/token-tax/): Pay your Punjab token tax online with a registered facilitator. Only the vehicle number is needed, PSID payment, completed on the spot. Code 90807.
 - [Traffic Challan Punjab: PSID & Payment Help](https://www.dastak90807.com/en/services/traffic-challan/): Check, track and pay your Punjab traffic challan with a registered facilitator. CNIC or vehicle details, PSID generated for you. Code 90807.
 - [Vehicle & Bike Ownership Transfer Punjab](https://www.dastak90807.com/en/services/transfer-of-motor-vehicle/): Transfer a car or bike into your name in Punjab with a registered facilitator. Documents, steps, fee estimate. You do your own NADRA biometric. Code 90807.
+- [Hunting License Punjab: Wildlife Shooting License](https://www.dastak90807.com/en/services/wildlife-shooting-license/): Punjab wildlife shooting (hunting) license: CNIC or passport, a white-background picture and a valid gun license are required; we submit the case and send the PDF. Code 90807.
+- [Punjab Hunting Permit Online: Partridge, Quail](https://www.dastak90807.com/en/services/wildlife-hunting-permit/): Punjab hunting permits (partridge, waterfowl, common quail, black-breasted quail, hare, peafowl and pheasant): documents, steps, apply yourself or through us. Code 90807.
 
 ## More English pages
 - [Gujar Khan Document Services: Doorstep Help](https://www.dastak90807.com/en/gujar-khan/): Doorstep help in Gujar Khan with domicile, driving license, police, vehicle and civil documents. Registered Facilitator Muhammad Usman, Code 90807.
@@ -103,6 +106,9 @@ Urdu pages mirror the English URLs under /ur/ (same slugs). Fees on Urdu pages f
 - [ڈومیسائل میں ترمیم](https://www.dastak90807.com/ur/services/modification-domicile/)
 - [ڈومیسائل کی منتقلی کا NOC](https://www.dastak90807.com/ur/services/noc-for-domicile-transfer/)
 - [ای اسٹامپ پیپر](https://www.dastak90807.com/ur/services/e-stamping/)
+- [فشنگ لائسنس (فشریز ای لائسنس)](https://www.dastak90807.com/ur/services/fisheries-e-license/)
+- [وائلڈ لائف شوٹنگ لائسنس (شکار کا لائسنس)](https://www.dastak90807.com/ur/services/wildlife-shooting-license/)
+- [شکار کا پرمٹ (تیتر، آبی پرندے، بٹیر)](https://www.dastak90807.com/ur/services/wildlife-hunting-permit/)
 - [پیدائش سرٹیفیکیٹ](https://www.dastak90807.com/ur/services/birth-certificate/)
 - [وفات سرٹیفیکیٹ](https://www.dastak90807.com/ur/services/death-certificate/)
 - [نکاح (میرج) سرٹیفیکیٹ](https://www.dastak90807.com/ur/services/marriage-certificate/)
