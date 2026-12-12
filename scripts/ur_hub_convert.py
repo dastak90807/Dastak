@@ -30,6 +30,7 @@ URDU_PATHS = {
     "/services/noc-for-domicile-transfer/", "/services/e-stamping/", "/services/birth-certificate/",
     "/services/death-certificate/", "/services/marriage-certificate/", "/services/divorce-certificate/",
     "/services/general-inquiry-and-guide/", "/services/other-punjab-dastak-services/",
+    "/services/fisheries-e-license/", "/services/wildlife-shooting-license/", "/services/wildlife-hunting-permit/",
     # Phase 4: guides and content pages
     "/guides/punjab-token-tax-payment-and-penalty/", "/guides/domicile-stamp-paper-gujar-khan-rawalpindi/",
     "/guides/punjab-driving-license-renewal-from-abroad/", "/guides/punjab-e-license-download/", "/guides/learner-license-punjab-online/", "/guides/what-is-maryam-ki-dastak-facilitator-code/", "/guides/pakistan-international-driving-license-valid-countries/",
