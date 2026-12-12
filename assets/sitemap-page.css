@@ -1,0 +1,8 @@
+/* HTML sitemap page (/en/sitemap/, /ur/sitemap/) */
+.page-sitemap .sitemap-panel{display:block}
+.page-sitemap .sitemap-panel h2{margin:28px 0 10px;font-size:1.15rem;line-height:1.4}
+.page-sitemap .sitemap-panel h2:first-child{margin-top:0}
+.page-sitemap .sitemap-list{list-style:none;margin:0;padding:0;columns:2;column-gap:32px}
+.page-sitemap .sitemap-list li{break-inside:avoid;margin:0 0 6px;padding:0}
+.page-sitemap .sitemap-list a{display:inline-block;padding:6px 0;line-height:1.5;overflow-wrap:anywhere}
+@media(max-width:700px){.page-sitemap .sitemap-list{columns:1}.page-sitemap .sitemap-list a{padding:9px 0}}

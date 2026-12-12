@@ -72,6 +72,7 @@ Each page explains one service, who can use it, the documents needed, and how to
 - [Gujar Khan Document Services: Doorstep Help](https://www.dastak90807.com/en/gujar-khan/): Doorstep help in Gujar Khan with domicile, driving license, police, vehicle and civil documents. Registered Facilitator Muhammad Usman, Code 90807.
 - [Dastak Punjab Facilitator 90807 | Documents From Home](https://www.dastak90807.com/en/): Registered Maryam Ki Dastak (Dastak Punjab) facilitator, code 90807. Renew a driving license, get a police certificate or transfer a vehicle from home.
 - [Privacy Policy](https://www.dastak90807.com/en/privacy/): How Dastak 90807 uses your documents and contact details, how long we keep them, and which analytics tools and cookies this website uses.
+- [Sitemap](https://www.dastak90807.com/en/sitemap/): every page of this website in one list: services, fee calculators, guides, areas and policies
 - [Rawalpindi Document Services: Apply Online](https://www.dastak90807.com/en/rawalpindi/): Apply online for driving license, police, vehicle and domicile documents in Rawalpindi with Registered Facilitator Muhammad Usman, Code 90807, Gujar Khan.
 - [Customer Reviews of Dastak 90807 | Google, Facebook](https://www.dastak90807.com/en/reviews/): Read real Google and Facebook reviews for Dastak 90807 in Gujar Khan, or leave your own review after your job is done. We never write or buy reviews.
 - [Terms & Conditions](https://www.dastak90807.com/en/terms/): Terms for using Dastak 90807: how booking works, PSID fee payments, refunds and cancellations, processing times and your responsibilities.
@@ -131,6 +132,7 @@ Urdu pages mirror the English URLs under /ur/ (same slugs). Fees on Urdu pages f
 - [عام سوالات](https://www.dastak90807.com/ur/faqs/)
 - [ڈسکلیمر](https://www.dastak90807.com/ur/disclaimer/)
 - [پرائیویسی پالیسی](https://www.dastak90807.com/ur/privacy/)
+- [سائٹ میپ](https://www.dastak90807.com/ur/sitemap/)
 - [شرائط](https://www.dastak90807.com/ur/terms/)
 - [پنجاب ڈرائیونگ لائسنس فیس کیلکولیٹر](https://www.dastak90807.com/ur/calculators/tools/punjab-driving-license-fee-calculator)
 - [پنجاب کار ٹوکن ٹیکس اور ٹرانسفر فیس کیلکولیٹر](https://www.dastak90807.com/ur/calculators/tools/punjab-car-token-tax-transfer-fee-calculator)
