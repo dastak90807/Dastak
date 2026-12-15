@@ -1781,7 +1781,6 @@ CARDS_SVC = "".join([
                ("/ur/services/wildlife-hunting-permit/", "شکار کے پرمٹ")], "/ur/services/#wildlife", "تمام خدمات", "جنگلات، وائلڈ لائف اور فشریز"),
     home_card(SV[5]["icon"], "رہنمائی", "ای بز کاروباری خدمات",
               [("/ur/services/ebiz-punjab-services/", "eBiz پنجاب سروسز"),
-               ("/ur/services/other-punjab-dastak-services/", "کاروبار کی رجسٹریشن رہنمائی"),
                ("/ur/services/general-inquiry-and-guide/", "گھر پر کاروباری سہولت")], "/ur/services/#ebiz", "تمام خدمات", "ای بز کاروباری خدمات"),
 ])
 CARDS_TOOLS = "".join([
@@ -2114,9 +2113,9 @@ PAGES.append(dict(
 PHASE2_SERVICES.append("/services/general-inquiry-and-guide/")
 PAGES.append(dict(
     path="/services/other-punjab-dastak-services/", kind="service", en_title="Other Punjab Dastak Services",
-    title="وائلڈ لائف، فشریز اور e-Biz خدمات پنجاب | دستک 90807",
-    desc="فشنگ لائسنس، وائلڈ لائف شوٹنگ لائسنس اور شکار کے پرمٹ پنجاب میں رجسٹرڈ فیسیلیٹیٹر کے ذریعے، نیز فوڈ اتھارٹی اور e-Biz کی رہنمائی۔ کوڈ 90807۔",
-    h1="وائلڈ لائف، فشریز اور e-Biz خدمات، پنجاب: مجھ سے پوچھیں", og="/assets/og/general.jpg",
+    title="دیگر دستک خدمات پنجاب: پہلے مجھ سے پوچھیں | دستک 90807",
+    desc="کیا آپ کی پنجاب کی سروس فہرست میں نہیں؟ واٹس ایپ پر سروس کا صحیح نام اور ضلع بھیجیں، میں بتا دوں گا کہ مدد کر سکتا ہوں یا نہیں۔ کوڈ 90807۔",
+    h1="پنجاب کی دیگر دستک خدمات: بکنگ سے پہلے پوچھیں", og="/assets/og/general.jpg",
     crumbs=[("خدمات", "/ur/services/"), ("پنجاب دستک کی دیگر خدمات", "/ur/services/other-punjab-dastak-services/")], faqs=[]))
 PHASE2_SERVICES.append("/services/other-punjab-dastak-services/")
 PAGES.append(dict(
