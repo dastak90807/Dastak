@@ -1774,7 +1774,7 @@ CARDS_SVC = "".join([
                ("/ur/services/tenant-registration/", "کرایہ دار کی رجسٹریشن")], "/ur/services/#police", "تمام خدمات", "پولیس خدمات"),
     home_card(SV[3]["icon"], "گوجرخان", "سول دستاویزات",
               [("/ur/services/domicile-certificate/", "ڈومیسائل سرٹیفیکیٹ"), ("/ur/services/e-stamping/", "ای اسٹامپ"),
-               ("/ur/services/birth-certificate/", "پیدائش سرٹیفیکیٹ")], "/ur/gujar-khan/", "گوجرخان خدمات", "سول دستاویزات"),
+               ("/ur/services/birth-certificate/", "پیدائش سرٹیفیکیٹ")], "/ur/services/#civil", "تمام خدمات", "سول دستاویزات"),
     home_card(SV[4]["icon"], "رہنمائی", "جنگلات، وائلڈ لائف اور فشریز",
               [("/ur/services/fisheries-e-license/", "فشنگ لائسنس (ای لائسنس)"),
                ("/ur/services/wildlife-shooting-license/", "وائلڈ لائف شوٹنگ لائسنس"),
