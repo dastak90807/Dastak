@@ -2240,7 +2240,7 @@ PHASE5_PAGES.append("/terms/")
 # ---- International Driving Permit renewal + duplicate guide (Urdu) ----
 _IDP_SLUG = "international-driving-permit-renewal-duplicate-punjab"
 _IDP_HERO_ALT = "ہوائی اڈے پر پاسپورٹ اور انٹرنیشنل ڈرائیونگ پرمٹ تھامے پاکستانی شخص، پنجاب میں آئی ڈی پی کی تجدید اور ڈپلیکیٹ گائیڈ، دستک آن لائن ڈاکومنٹ فیسیلیٹیشن (رجسٹرڈ فیسیلیٹیٹر کوڈ 90807)"
-_IDP_INFO = '<figure style="max-width:540px;margin:1rem auto"><img src="/assets/international-driving-permit-which-service-dastak-90807.webp" width="1080" height="1350" loading="lazy" decoding="async" style="width:100%;height:auto" alt="چارٹ: پنجاب میں انٹرنیشنل ڈرائیونگ پرمٹ کی کون سی سروس چاہیے: تجدید، ڈپلیکیٹ، یا نئے اور پانچ سال سے پرانے پرمٹ کے لیے دفتر کا وزٹ"></figure>'
+_IDP_INFO = '<figure class="guide-info"><img src="/assets/international-driving-permit-which-service-dastak-90807.webp" width="1080" height="1350" loading="lazy" decoding="async" alt="چارٹ: پنجاب میں انٹرنیشنل ڈرائیونگ پرمٹ کی کون سی سروس چاہیے: تجدید، ڈپلیکیٹ، یا نئے اور پانچ سال سے پرانے پرمٹ کے لیے دفتر کا وزٹ"></figure>'
 _IDP_SEC = [
     ("تجدید یا ڈپلیکیٹ: آپ کو انٹرنیشنل ڈرائیونگ پرمٹ کی کون سی سروس چاہیے؟",
      '<p>انٹرنیشنل ڈرائیونگ پرمٹ ختم ہونے والا ہو یا ختم ہو چکا ہو اور آپ کا پنجاب ڈرائیونگ لائسنس درست ہو تو پرمٹ کی تجدید کروائیں۔ پرمٹ گم یا خراب ہو جائے تو ڈپلیکیٹ لیں۔ پہلی بار بننے والا پرمٹ نئی درخواست ہے، جس کے لیے دفتر جانا پڑتا ہے اور وہ آن لائن نہیں بن سکتا۔</p>'
@@ -2328,7 +2328,7 @@ PAGES.append(dict(
     og="/assets/international-driving-permit-renewal-duplicate-punjab-dastak-90807-og.jpg?v=1",
     og_alt=_IDP_HERO_ALT,
     date="2026-12-15", published="2026-12-15",
-    crumbs=[("گائیڈز", "/ur/guides/"), ("انٹرنیشنل ڈرائیونگ پرمٹ", f"/ur/guides/{_IDP_SLUG}/")], css=["/assets/guide-extras.css?v=4"],
+    crumbs=[("گائیڈز", "/ur/guides/"), ("انٹرنیشنل ڈرائیونگ پرمٹ", f"/ur/guides/{_IDP_SLUG}/")], css=["/assets/guide-extras.css?v=4", "/assets/guide-info.css?v=1"],
     body=guide_body(
         "آپ پنجاب ڈرائیونگ لائسنس درست ہونے پر دفتر گئے بغیر انٹرنیشنل ڈرائیونگ پرمٹ (آئی ڈی پی) کی تجدید یا ڈپلیکیٹ کروا سکتے ہیں۔ نیا آئی ڈی پی آن لائن جاری نہیں ہوتا، اس لیے پہلی بار درخواست دینے والے کو پولیس خدمت مرکز یا ٹریفک آفس جانا ہوتا ہے۔ دستک 90807 تجدید اور ڈپلیکیٹ کا کام کرتا ہے۔",
         _IDP_SEC,
@@ -2349,7 +2349,7 @@ _DL_TRACK = (
     f"<li><b>ای لائسنس:</b> ہماری <a href=\"{R['elicense_guide'][0]}\">پنجاب ای لائسنس ڈاؤن لوڈ گائیڈ</a> سے ڈیجیٹل لائسنس فون میں محفوظ کریں۔</li>"
     "<li><b>لائسنس نمبر بھول گئے؟</b> اسی ای لائسنس گائیڈ میں شناختی کارڈ اور تاریخ پیدائش سے نمبر معلوم کرنے کا طریقہ ہے۔</li>"
     "<li><b>محکمے کا وقت:</b> منظوری محکمے پر منحصر ہے۔ ہم بغیر تاخیر درخواست جمع کراتے ہیں۔</li></ul></aside>")
-_DL_INFO = '<figure style="max-width:540px;margin:1rem auto"><img src="/assets/lost-driving-license-duplicate-or-renewal-punjab-dastak-90807.webp" width="1080" height="1350" loading="lazy" decoding="async" style="width:100%;height:auto" alt="چارٹ: پنجاب میں گم، چوری یا خراب ڈرائیونگ لائسنس کے لیے کون سی سروس چاہیے: گمشدگی رپورٹ کے ساتھ یا بغیر ڈپلیکیٹ، گمشدگی رپورٹ کے ساتھ تجدید، یا لائسنسنگ سینٹر کا وزٹ"></figure>'
+_DL_INFO = '<figure class="guide-info"><img src="/assets/lost-driving-license-duplicate-or-renewal-punjab-dastak-90807.webp" width="1080" height="1350" loading="lazy" decoding="async" alt="چارٹ: پنجاب میں گم، چوری یا خراب ڈرائیونگ لائسنس کے لیے کون سی سروس چاہیے: گمشدگی رپورٹ کے ساتھ یا بغیر ڈپلیکیٹ، گمشدگی رپورٹ کے ساتھ تجدید، یا لائسنسنگ سینٹر کا وزٹ"></figure>'
 _DL_SEC = [
     ("ڈپلیکیٹ یا تجدید: آپ کو لائسنس کی کون سی سروس چاہیے؟",
      '<p>پنجاب میں لائسنس گم، چوری یا ناقابلِ مطالعہ ہو جائے اور اس کی میعاد میں ایک سال سے زیادہ باقی ہو تو ڈپلیکیٹ ڈرائیونگ لائسنس کی درخواست دیں۔ آخری سال میں گم ہو یا میعاد ختم ہو چکی ہو تو گمشدگی رپورٹ کے ساتھ تجدید کی درخواست دیں۔</p>'
@@ -2424,7 +2424,7 @@ PAGES.append(dict(
     h1="ڈپلیکیٹ ڈرائیونگ لائسنس پنجاب: گم، چوری یا خراب", eyebrow='<p class="eyebrow">ڈرائیونگ لائسنس گائیڈ</p>',
     **({"og": f"/assets/{_DL_SLUG}-dastak-90807-og.jpg?v=1", "og_alt": _DL_HERO_ALT} if _DL_HAS_HERO else {}),
     date="2026-12-16", published="2026-12-16",
-    crumbs=[("گائیڈز", "/ur/guides/"), ("ڈپلیکیٹ ڈرائیونگ لائسنس", f"/ur/guides/{_DL_SLUG}/")], css=["/assets/guide-extras.css?v=4"],
+    crumbs=[("گائیڈز", "/ur/guides/"), ("ڈپلیکیٹ ڈرائیونگ لائسنس", f"/ur/guides/{_DL_SLUG}/")], css=["/assets/guide-extras.css?v=4", "/assets/guide-info.css?v=1"],
     body=guide_body(
         "آپ پنجاب میں ڈپلیکیٹ ڈرائیونگ لائسنس آن لائن بنوا سکتے ہیں اگر لائسنس گم، چوری یا خراب ہو اور اس کی میعاد میں ایک سال سے زیادہ باقی ہو۔ گمشدگی رپورٹ (چوری میں FIR) چاہیے، سوائے پڑھے جانے والے خراب کارڈ کے۔ دستک 90807 درخواست جمع کراتا ہے۔",
         _DL_SEC,
