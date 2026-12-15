@@ -1780,9 +1780,9 @@ CARDS_SVC = "".join([
                ("/ur/services/wildlife-shooting-license/", "وائلڈ لائف شوٹنگ لائسنس"),
                ("/ur/services/wildlife-hunting-permit/", "شکار کے پرمٹ")], "/ur/services/#wildlife", "تمام خدمات", "جنگلات، وائلڈ لائف اور فشریز"),
     home_card(SV[5]["icon"], "رہنمائی", "ای بز کاروباری خدمات",
-              [("/ur/services/other-punjab-dastak-services/", "فوڈ اتھارٹی لائسنس رہنمائی"),
+              [("/ur/services/ebiz-punjab-services/", "eBiz پنجاب سروسز"),
                ("/ur/services/other-punjab-dastak-services/", "کاروبار کی رجسٹریشن رہنمائی"),
-               ("/ur/services/general-inquiry-and-guide/", "گھر پر کاروباری سہولت")], "/ur/services/#other", "تمام خدمات", "ای بز کاروباری خدمات"),
+               ("/ur/services/general-inquiry-and-guide/", "گھر پر کاروباری سہولت")], "/ur/services/#ebiz", "تمام خدمات", "ای بز کاروباری خدمات"),
 ])
 CARDS_TOOLS = "".join([
     home_card(TL[0]["icon"], "مفت", "ڈرائیونگ لائسنس فیس کیلکولیٹر",
