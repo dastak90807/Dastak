@@ -52,6 +52,7 @@ Each page explains one service, who can use it, the documents needed, and how to
 - [Duplicate International Driving Permit Punjab](https://www.dastak90807.com/en/services/duplicate-international-driving-license/): Lost your International Driving Permit (IDP)? Apply for a duplicate in Punjab through a registered facilitator, online from Punjab or abroad. Code 90807.
 - [e-Stamp Paper Punjab: Apply Online](https://www.dastak90807.com/en/services/e-stamping/): Get e-stamp paper in Punjab with a registered facilitator. Only your CNIC is needed, PSID payment, collected from Bank of Punjab and delivered. Code 90807.
 - [Fishing License Punjab Online: Apply with Help](https://www.dastak90807.com/en/services/fisheries-e-license/): Punjab fishing license (Provincial Angling License, e-license): send CNIC front and back plus a picture on WhatsApp, we submit the case and send the PDF; our clients do not log in to any portal. Code 90807.
+- [eBiz Punjab Services in Gujar Khan: How to Apply via Dastak](https://www.dastak90807.com/en/services/ebiz-punjab-services/): book eBiz facilitation in the Dastak app or on helpline 1202, pay the facilitation charge by PSID, share details on WhatsApp, and a registered facilitator enters and submits your eBiz application. Gujar Khan and nearby areas. Code 90807.
 - [Maryam Ki Dastak Guidance & Inquiry Help](https://www.dastak90807.com/en/services/general-inquiry-and-guide/): Learn how Maryam Ki Dastak works and how to use the Dastak app. Get guidance from a registered facilitator in Gujar Khan and Punjab. Code 90807.
 - [General Police Verification Punjab Online](https://www.dastak90807.com/en/services/general-police-verification/): Police verification for a job or admission in Pakistan? Apply with a registered facilitator, online across Punjab. Doorstep help in Gujar Khan. Code 90807.
 - [Learner Permit Punjab: Apply Online Help](https://www.dastak90807.com/en/services/learner-driving-license/): Apply for a Punjab learner permit through a registered facilitator. Booking help online across Punjab, with doorstep help in Gujar Khan. Code 90807.
@@ -107,6 +108,7 @@ Urdu pages mirror the English URLs under /ur/ (same slugs). Fees on Urdu pages f
 - [ڈومیسائل کی منتقلی کا NOC](https://www.dastak90807.com/ur/services/noc-for-domicile-transfer/)
 - [ای اسٹامپ پیپر](https://www.dastak90807.com/ur/services/e-stamping/)
 - [فشنگ لائسنس (فشریز ای لائسنس)](https://www.dastak90807.com/ur/services/fisheries-e-license/)
+- [eBiz پنجاب سروسز](https://www.dastak90807.com/ur/services/ebiz-punjab-services/)
 - [وائلڈ لائف شوٹنگ لائسنس (شکار کا لائسنس)](https://www.dastak90807.com/ur/services/wildlife-shooting-license/)
 - [شکار کا پرمٹ (تیتر، آبی پرندے، بٹیر)](https://www.dastak90807.com/ur/services/wildlife-hunting-permit/)
 - [پیدائش سرٹیفیکیٹ](https://www.dastak90807.com/ur/services/birth-certificate/)
