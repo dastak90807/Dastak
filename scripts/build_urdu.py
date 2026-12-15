@@ -292,6 +292,7 @@ DOORSTEP = ('<aside class="card quick"><h2>گھر پر وزٹ کے بارے می
 # Hero images resized to 1200 px wide (Screaming Frog image audit, Dec 2026).
 # Any hero not listed here is still 1600x893.
 _HERO_DIMS = {
+    "duplicate-driving-license-punjab-online-dastak-90807.webp": (1200, 675),
     "international-driving-permit-renewal-duplicate-punjab-dastak-90807.webp": (1200, 675),
     "domicile-certificate-gujar-khan-dastak-90807.webp": (1200, 670),
     "maryam-ki-dastak-facilitator-code-punjab-dastak-90807.webp": (1200, 670),
@@ -2341,13 +2342,14 @@ PAGES.append(dict(
 
 # ---- Duplicate driving license guide (Urdu) ----
 _DL_SLUG = "duplicate-driving-license-punjab-online"
-_DL_HAS_HERO = False  # set True when the Gemini banner/OG are added (images PR)
+_DL_HAS_HERO = True
 _DL_TRACK = (
     "<aside class=\"card guide-track-box\" aria-labelledby=\"track-box-title\"><h3 id=\"track-box-title\">اسٹیٹس ٹریک کریں + ای لائسنس (DLIMS)</h3><ul>"
     f"<li><b>درخواست ٹریک کریں:</b> اپنا شناختی کارڈ نمبر لکھ کر <a href=\"https://dlims.punjab.gov.pk/track\" {_LL_X}>DLIMS ٹریکنگ صفحے</a> پر ڈپلیکیٹ کا اسٹیٹس دیکھیں۔ مکمل طریقہ ہماری <a href=\"{R['track'][0]}\">لائسنس ٹریکنگ گائیڈ</a> میں ہے۔</li>"
     f"<li><b>ای لائسنس:</b> ہماری <a href=\"{R['elicense_guide'][0]}\">پنجاب ای لائسنس ڈاؤن لوڈ گائیڈ</a> سے ڈیجیٹل لائسنس فون میں محفوظ کریں۔</li>"
     "<li><b>لائسنس نمبر بھول گئے؟</b> اسی ای لائسنس گائیڈ میں شناختی کارڈ اور تاریخ پیدائش سے نمبر معلوم کرنے کا طریقہ ہے۔</li>"
     "<li><b>محکمے کا وقت:</b> منظوری محکمے پر منحصر ہے۔ ہم بغیر تاخیر درخواست جمع کراتے ہیں۔</li></ul></aside>")
+_DL_INFO = '<figure style="max-width:540px;margin:1rem auto"><img src="/assets/lost-driving-license-duplicate-or-renewal-punjab-dastak-90807.webp" width="1080" height="1350" loading="lazy" decoding="async" style="width:100%;height:auto" alt="چارٹ: پنجاب میں گم، چوری یا خراب ڈرائیونگ لائسنس کے لیے کون سی سروس چاہیے: گمشدگی رپورٹ کے ساتھ یا بغیر ڈپلیکیٹ، گمشدگی رپورٹ کے ساتھ تجدید، یا لائسنسنگ سینٹر کا وزٹ"></figure>'
 _DL_SEC = [
     ("ڈپلیکیٹ یا تجدید: آپ کو لائسنس کی کون سی سروس چاہیے؟",
      '<p>پنجاب میں لائسنس گم، چوری یا ناقابلِ مطالعہ ہو جائے اور اس کی میعاد میں ایک سال سے زیادہ باقی ہو تو ڈپلیکیٹ ڈرائیونگ لائسنس کی درخواست دیں۔ آخری سال میں گم ہو یا میعاد ختم ہو چکی ہو تو گمشدگی رپورٹ کے ساتھ تجدید کی درخواست دیں۔</p>'
@@ -2360,7 +2362,7 @@ _DL_SEC = [
      '<tr><td><strong>میعاد ختم ہوئے 5 سال سے زیادہ</strong></td><td>پنجاب کے لائسنسنگ سینٹر جانا</td><td>نہیں</td></tr>'
      '</tbody></table></div>'
      '<p>ڈپلیکیٹ لائسنس کی <b>میعاد وہی رہتی ہے</b> جو اصل لائسنس کی تھی۔ <b>لائسنس نمبر بھی وہی رہتا ہے</b>، ڈپلیکیٹ اور تجدید دونوں میں، کیونکہ وہ آپ کے شناختی کارڈ نمبر کے مطابق جاری ہوتا ہے۔</p>'
-     '<p>لوگ اسے “driving licence gum ho gaya”، “gumshuda licence” یا “duplicate licence kaise banaye” لکھ کر بھی تلاش کرتے ہیں۔ جواب ایک ہی ہے: اوپر کا جدول دیکھیں۔</p>'),
+     '<p>لوگ اسے “driving licence gum ho gaya”، “gumshuda licence” یا “duplicate licence kaise banaye” لکھ کر بھی تلاش کرتے ہیں۔ جواب ایک ہی ہے: اوپر کا جدول دیکھیں۔</p>' + _DL_INFO),
     ("پنجاب میں ڈپلیکیٹ ڈرائیونگ لائسنس کے لیے ضروری دستاویزات",
      '<p>پنجاب میں ڈپلیکیٹ ڈرائیونگ لائسنس کے لیے آپ کا شناختی کارڈ، سفید پس منظر میں براہِ راست کھینچی ہوئی تصویر، اور لائسنس گم، چوری یا ناقابلِ مطالعہ ہونے پر گمشدگی رپورٹ یا FIR چاہیے۔ میڈیکل سرٹیفیکیٹ صرف 50 سال سے زیادہ عمر کے درخواست گزار کو چاہیے۔</p>'
      '<p>یہ چیزیں صاف تصویروں کی صورت میں تیار رکھیں:</p>'
@@ -2414,7 +2416,7 @@ _DL_FAQS = [
     ("پنجاب میں ڈپلیکیٹ ڈرائیونگ لائسنس کی فیس کتنی ہے؟",
      "ڈپلیکیٹ ڈرائیونگ لائسنس کی سرکاری فیس لائسنس کی کیٹیگری پر منحصر ہے، اس لیے کوئی ایک رقم نہیں۔ ہمارا پنجاب ڈرائیونگ لائسنس فیس کیلکولیٹر کھولیں، اپنی کیٹیگری چنیں اور اندازہ لیں۔ سرکاری فیس دستک سسٹم کے بنائے PSID سے ادا ہوتی ہے۔"),
 ]
-_DL_HERO_ALT = "ایک پاکستانی شخص گھر کی میز پر فون دیکھ رہا ہے، پنجاب میں ڈپلیکیٹ ڈرائیونگ لائسنس گائیڈ، دستک آن لائن ڈاکومنٹ فیسیلیٹیشن (رجسٹرڈ فیسیلیٹیٹر کوڈ 90807)"
+_DL_HERO_ALT = "مسکراتا پاکستانی شخص سادہ لائسنس کارڈ اور فون تھامے ہوئے، پنجاب میں ڈپلیکیٹ ڈرائیونگ لائسنس گائیڈ، دستک آن لائن ڈاکومنٹ فیسیلیٹیشن (رجسٹرڈ فیسیلیٹیٹر کوڈ 90807)"
 PAGES.append(dict(
     path=f"/guides/{_DL_SLUG}/", kind="guide", main_class="service-detail page-shell", en_title="Duplicate Driving License Punjab: Lost, Stolen or Damaged",
     title="ڈپلیکیٹ ڈرائیونگ لائسنس پنجاب: گم، چوری یا خراب",
