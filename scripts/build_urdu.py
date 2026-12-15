@@ -292,6 +292,7 @@ DOORSTEP = ('<aside class="card quick"><h2>گھر پر وزٹ کے بارے می
 # Hero images resized to 1200 px wide (Screaming Frog image audit, Dec 2026).
 # Any hero not listed here is still 1600x893.
 _HERO_DIMS = {
+    "international-driving-permit-renewal-duplicate-punjab-dastak-90807.webp": (1200, 675),
     "domicile-certificate-gujar-khan-dastak-90807.webp": (1200, 670),
     "maryam-ki-dastak-facilitator-code-punjab-dastak-90807.webp": (1200, 670),
     "punjab-driving-license-renewal-from-abroad-overseas-pakistanis-dastak-90807.webp": (1200, 670),
@@ -2236,6 +2237,8 @@ PHASE5_PAGES.append("/terms/")
 
 # ---- International Driving Permit renewal + duplicate guide (Urdu) ----
 _IDP_SLUG = "international-driving-permit-renewal-duplicate-punjab"
+_IDP_HERO_ALT = "ہوائی اڈے پر پاسپورٹ اور انٹرنیشنل ڈرائیونگ پرمٹ تھامے پاکستانی شخص، پنجاب میں آئی ڈی پی کی تجدید اور ڈپلیکیٹ گائیڈ، دستک آن لائن ڈاکومنٹ فیسیلیٹیشن (رجسٹرڈ فیسیلیٹیٹر کوڈ 90807)"
+_IDP_INFO = '<figure style="max-width:540px;margin:1rem auto"><img src="/assets/international-driving-permit-which-service-dastak-90807.webp" width="1080" height="1350" loading="lazy" decoding="async" style="width:100%;height:auto" alt="چارٹ: پنجاب میں انٹرنیشنل ڈرائیونگ پرمٹ کی کون سی سروس چاہیے: تجدید، ڈپلیکیٹ، یا نئے اور پانچ سال سے پرانے پرمٹ کے لیے دفتر کا وزٹ"></figure>'
 _IDP_SEC = [
     ("تجدید یا ڈپلیکیٹ: آپ کو انٹرنیشنل ڈرائیونگ پرمٹ کی کون سی سروس چاہیے؟",
      '<p>انٹرنیشنل ڈرائیونگ پرمٹ ختم ہونے والا ہو یا ختم ہو چکا ہو اور آپ کا پنجاب ڈرائیونگ لائسنس درست ہو تو پرمٹ کی تجدید کروائیں۔ پرمٹ گم یا خراب ہو جائے تو ڈپلیکیٹ لیں۔ پہلی بار بننے والا پرمٹ نئی درخواست ہے، جس کے لیے دفتر جانا پڑتا ہے اور وہ آن لائن نہیں بن سکتا۔</p>'
@@ -2247,7 +2250,7 @@ _IDP_SEC = [
      '<tr><td><strong>ڈرائیونگ لائسنس ختم ہو چکا</strong></td><td>پہلے لائسنس کی تجدید</td><td>جی ہاں، لائسنس کی تجدید</td></tr>'
      '<tr><td><strong>پہلے کبھی پرمٹ نہیں بنوایا</strong></td><td>نیا پرمٹ بالمشافہ</td><td>نہیں</td></tr>'
      '</tbody></table></div>'
-     '<p>پنجاب کا انٹرنیشنل ڈرائیونگ پرمٹ صرف پنجاب ڈرائیونگ لائسنس رکھنے والوں کو ملتا ہے۔ پنجاب سے باہر کا جاری کردہ لائسنس اس کے لیے استعمال نہیں ہو سکتا۔</p>'),
+     '<p>پنجاب کا انٹرنیشنل ڈرائیونگ پرمٹ صرف پنجاب ڈرائیونگ لائسنس رکھنے والوں کو ملتا ہے۔ پنجاب سے باہر کا جاری کردہ لائسنس اس کے لیے استعمال نہیں ہو سکتا۔</p>' + _IDP_INFO),
     ("انٹرنیشنل ڈرائیونگ پرمٹ کی تجدید کے لیے ضروری دستاویزات",
      '<p>پنجاب میں انٹرنیشنل ڈرائیونگ پرمٹ کی تجدید کے لیے آپ کا شناختی کارڈ، درست ڈرائیونگ لائسنس، کم از کم چھ ماہ کی مدت والا پاسپورٹ مع ویزا اور سفید پس منظر میں براہِ راست کھینچی ہوئی تصویر چاہیے۔ میڈیکل سرٹیفیکیٹ صرف 50 سال سے زیادہ عمر پر درکار ہے، اور گمشدگی رپورٹ صرف لائسنس گم ہونے پر۔</p>'
      '<p>اصل کاغذات تیار رکھیں اور ہر ایک کی صاف تصویر لیں۔ ہم سے رابطہ کرنے سے پہلے یہ چیزیں تیار کر لیں:</p>'
@@ -2320,13 +2323,14 @@ PAGES.append(dict(
     title="انٹرنیشنل ڈرائیونگ پرمٹ کی تجدید اور ڈپلیکیٹ گائیڈ",
     desc="پنجاب میں انٹرنیشنل ڈرائیونگ پرمٹ کی تجدید اور ڈپلیکیٹ: دستاویزات، درست لائسنس کی شرط، نیا آئی ڈی پی آن لائن کیوں نہیں بنتا، 5 سال کی حد اور ڈیلیوری۔",
     h1="انٹرنیشنل ڈرائیونگ پرمٹ کی تجدید اور ڈپلیکیٹ گائیڈ", eyebrow='<p class="eyebrow">ڈرائیونگ لائسنس گائیڈ</p>',
-    og="/assets/og/general.jpg",
-    og_alt="دستک آن لائن ڈاکومنٹ فیسیلیٹیشن (رجسٹرڈ فیسیلیٹیٹر کوڈ 90807) کی پنجاب میں انٹرنیشنل ڈرائیونگ پرمٹ کی تجدید اور ڈپلیکیٹ گائیڈ",
+    og="/assets/international-driving-permit-renewal-duplicate-punjab-dastak-90807-og.jpg?v=1",
+    og_alt=_IDP_HERO_ALT,
     date="2026-12-15", published="2026-12-15",
     crumbs=[("گائیڈز", "/ur/guides/"), ("انٹرنیشنل ڈرائیونگ پرمٹ", f"/ur/guides/{_IDP_SLUG}/")], css=["/assets/guide-extras.css?v=4"],
     body=guide_body(
         "آپ پنجاب ڈرائیونگ لائسنس درست ہونے پر دفتر گئے بغیر انٹرنیشنل ڈرائیونگ پرمٹ (آئی ڈی پی) کی تجدید یا ڈپلیکیٹ کروا سکتے ہیں۔ نیا آئی ڈی پی آن لائن جاری نہیں ہوتا، اس لیے پہلی بار درخواست دینے والے کو پولیس خدمت مرکز یا ٹریفک آفس جانا ہوتا ہے۔ دستک 90807 تجدید اور ڈپلیکیٹ کا کام کرتا ہے۔",
         _IDP_SEC,
+        hero=("/assets/international-driving-permit-renewal-duplicate-punjab-dastak-90807.webp", _IDP_HERO_ALT),
         related=(("/ur/services/renewal-international-driving-license/", "انٹرنیشنل ڈرائیونگ پرمٹ کی تجدید", "دستاویزات اور بکنگ کا سروس صفحہ"), ("/ur/services/duplicate-international-driving-license/", "ڈپلیکیٹ انٹرنیشنل ڈرائیونگ پرمٹ", "گم یا خراب آئی ڈی پی کے لیے"), R["valid_guide"], R["abroad_guide"], ("/ur/services/loss-report/", "گمشدگی رپورٹ سروس", "ڈپلیکیٹ کے لیے ضروری کاغذ"), R["calc"]),
         sources=(("https://dlims.punjab.gov.pk/", "پنجاب DLIMS (سرکاری)"), ("https://dastak.punjab.gov.pk/", "سرکاری دستک پورٹل"))),
     faq_h2="انٹرنیشنل ڈرائیونگ پرمٹ کی تجدید اور ڈپلیکیٹ: عام سوالات",
