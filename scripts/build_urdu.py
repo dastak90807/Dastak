@@ -2140,6 +2140,13 @@ PAGES.append(dict(
     h1="پنجاب شکار کا پرمٹ: تیتر، آبی پرندے، بٹیر", og="/assets/punjab-hunting-permits-online-dastak-90807-og.jpg?v=1", og_alt='پنجاب کے کھیتوں کا راستہ، فون اور چیک لسٹ: شکار کے پرمٹ کی گائیڈ، دستک آن لائن ڈاکومنٹ فیسیلیٹیشن (رجسٹرڈ فیسیلیٹیٹر کوڈ 90807)، پنجاب، پاکستان', css=["/assets/guide-extras.css?v=6"],
     crumbs=[("خدمات", "/ur/services/"), ("شکار کا پرمٹ", "/ur/services/wildlife-hunting-permit/")], faqs=[]))
 PHASE2_SERVICES.append("/services/wildlife-hunting-permit/")
+PAGES.append(dict(
+    path="/services/ebiz-punjab-services/", kind="service", en_title="eBiz Punjab Services", areas=("Gujar Khan",),
+    title="eBiz پنجاب سروسز گوجرخان میں | دستک 90807",
+    desc="گوجرخان میں رجسٹرڈ فیسیلیٹیٹر کے ذریعے eBiz پنجاب سروسز کی درخواست دیں۔ دستک پر بکنگ کریں، ہم آپ کی eBiz درخواست درج اور جمع کراتے ہیں۔ کوڈ 90807۔",
+    h1="گوجرخان میں eBiz پنجاب سروسز: دستک کے ذریعے درخواست کیسے دیں", og="/assets/og/general.jpg",
+    crumbs=[("خدمات", "/ur/services/"), ("eBiz پنجاب سروسز", "/ur/services/ebiz-punjab-services/")], faqs=[]))
+PHASE2_SERVICES.append("/services/ebiz-punjab-services/")
 
 # Phase 4: guides and content pages (body comes from the English page).
 PHASE4_PAGES = []
