@@ -11,7 +11,7 @@
         "optional": false
       },
       {
-        "text": "Medical Certificate signed by a Government Doctor (Required only if age is 50+ or applying for Commercial LTV)",
+        "text": "Medical Certificate signed by a Government Doctor (Required if age is 50+ or for a commercial license: LTV, HTV, PSV)",
         "optional": true
       }
     ],
@@ -41,7 +41,7 @@
             "optional": false
           },
           {
-            "text": "Medical Certificate signed by a Government Doctor (If age 50+ or LTV)",
+            "text": "Medical Certificate signed by a Government Doctor (If age 50+ or commercial license: LTV, HTV, PSV)",
             "optional": true
           }
         ]
@@ -58,7 +58,7 @@
             "optional": false
           },
           {
-            "text": "Medical Certificate signed by a Government Doctor (If age 50+ or LTV)",
+            "text": "Medical Certificate signed by a Government Doctor (If age 50+ or commercial license: LTV, HTV, PSV)",
             "optional": true
           },
           {
