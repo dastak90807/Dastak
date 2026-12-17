@@ -2155,10 +2155,10 @@ PHASE2_SERVICES.append("/services/ebiz-punjab-services/")
 PHASE4_PAGES = []
 PAGES.append(dict(
     path="/guides/punjab-token-tax-payment-and-penalty/", kind="guide", en_title="Punjab Token Tax 2026",
-    title="پنجاب ٹوکن ٹیکس 2026: آخری تاریخ اور جرمانہ | دستک 90807",
-    desc="30 نومبر 2026 کی آخری تاریخ اور جرمانوں کے بارے میں خبریں کیا کہتی ہیں۔ PSID سے ٹوکن ٹیکس کیسے ادا کریں اور سرکاری رقم کہاں چیک کریں۔ دستک فیسیلیٹیٹر کوڈ 90807۔",
+    title="پنجاب ٹوکن ٹیکس 2026: 30 نومبر گزر گیا، اب کیا کریں؟",
+    desc="خبروں میں بتائی گئی 30 نومبر 2026 کی تاریخ گزر چکی ہے۔ سرکاری سسٹم میں اپنے واجبات اور جرمانہ چیک کریں، پھر PSID سے ادائیگی کریں۔",
     h1="پنجاب ٹوکن ٹیکس 2026: آخری تاریخ، جرمانہ اور ادائیگی", og="/assets/punjab-token-tax-guide-dastak-90807-og.jpg?v=1",
-    date="2026-12-15", published="2026-11-24",
+    date="2026-12-17", published="2026-11-24",
     crumbs=[('رہنمائی', '/ur/guides/'), ('پنجاب ٹوکن ٹیکس 2026: آخری تاریخ، جرمانہ اور ادائیگی', '/ur/guides/punjab-token-tax-payment-and-penalty/')], faqs=[]))
 PHASE4_PAGES.append("/guides/punjab-token-tax-payment-and-penalty/")
 import sys as _sys2; _sys2.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
