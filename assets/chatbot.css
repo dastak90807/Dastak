@@ -46,3 +46,5 @@ html[dir="rtl"] .cb2 .cb-t{overflow:hidden}html[dir="rtl"] .cb2 .cb-t b{white-sp
 /* Bottom bar on phones: Call uses the green outline style (green = WhatsApp, green outline = Call) */
 .bar .btn.y[href^="tel:"]{background:#fff;color:var(--g);border:2px solid var(--g)}
 .bar .btn.y[href^="tel:"]:hover{background:var(--mint)}
+/* Very small phones: keep the WhatsApp and Call bar on one line, below the chat button */
+@media(max-width:340px){.bar .btn{padding-left:8px;padding-right:8px}}
