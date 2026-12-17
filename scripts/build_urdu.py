@@ -695,14 +695,14 @@ _TR_CTA = (f'<div class="card quick guide-cta"><b>لائسنس میں مسئلہ
            f'<div class="row"><a class="btn g" data-ga-event="guide_whatsapp_click" href="{_TR_WA}">واٹس ایپ پر رابطہ کریں</a><a class="btn o" data-ga-event="guide_calculator_click" href="{_TR_CALC}">فیس کا اندازہ لگائیں</a></div></div>')
 PAGES.append(dict(
     path="/guides/how-to-track-driving-license-in-punjab/", kind="guide", main_class="service-detail page-shell", en_title="How to Track Your Driving License in Punjab",
-    title="پنجاب ڈرائیونگ لائسنس ٹریکنگ آن لائن: DLIMS اور ڈیلیوری",
-    desc="پنجاب میں ڈرائیونگ لائسنس ٹریکنگ آن لائن: شناختی کارڈ نمبر سے DLIMS پر اسٹیٹس چیک کریں، پھر پاکستان پوسٹ UMS پر کارڈ کی ڈیلیوری ٹریک کریں۔ مفت اردو گائیڈ۔",
+    title="پنجاب ڈرائیونگ لائسنس آن لائن چیک کریں: شناختی کارڈ سے",
+    desc="اپنا پنجاب ڈرائیونگ لائسنس دو مراحل میں چیک کریں: پہلے DLIMS پر شناختی کارڈ نمبر سے، پھر پاکستان پوسٹ پر ٹریکنگ آئی ڈی سے۔ مفت گائیڈ۔",
     h1="پنجاب ڈرائیونگ لائسنس ٹریکنگ: ڈیلیوری اسٹیٹس کیسے چیک کریں", eyebrow='<p class="eyebrow">ڈرائیونگ لائسنس گائیڈ</p>',
     og="/assets/track-driving-license-punjab-dastak-90807-og.jpg",
     og_alt="پنجاب ڈرائیونگ لائسنس ٹریکنگ گائیڈ، DLIMS اور پاکستان پوسٹ، دستک آن لائن ڈاکومنٹ فیسیلیٹیشن (رجسٹرڈ فیسیلیٹیٹر کوڈ 90807)",
-    crumbs=[("گائیڈز", "/ur/guides/"), ("لائسنس ٹریکنگ", "/ur/guides/how-to-track-driving-license-in-punjab/")], css=["/assets/guide-extras.css?v=4"], date="2026-12-12",
+    crumbs=[("گائیڈز", "/ur/guides/"), ("لائسنس ٹریکنگ", "/ur/guides/how-to-track-driving-license-in-punjab/")], css=["/assets/guide-extras.css?v=4"], date="2026-12-17",
     body=guide_body(
-        "پنجاب میں ڈرائیونگ لائسنس دو مرحلوں میں ٹریک ہوتا ہے۔ پہلے سرکاری DLIMS ٹریکنگ صفحے پر شناختی کارڈ نمبر سے منظوری، پرنٹنگ اور ڈسپیچ کا اسٹیٹس دیکھیں۔ پھر وہاں ملنے والی ٹریکنگ آئی ڈی سے پاکستان پوسٹ (UMS) کی ویب سائٹ پر ڈیلیوری ٹریک کریں۔",
+        "لائسنس چیک کرنے کے لیے dlims.punjab.gov.pk/track کھولیں اور بغیر ڈیش کے 13 ہندسوں والا شناختی کارڈ نمبر درج کریں۔ اگر اسٹیٹس \"Dispatched\" ہو تو ٹریکنگ آئی ڈی کاپی کر کے پاکستان پوسٹ پر ڈیلیوری چیک کریں۔",
         [
             ("مرحلہ 1: DLIMS پر شناختی کارڈ سے ڈرائیونگ لائسنس اسٹیٹس چیک کریں", '<ol><li>سرکاری <a href="https://dlims.punjab.gov.pk/track" rel="noopener">DLIMS ٹریکنگ صفحہ</a> کھولیں۔</li><li>اپنا 13 ہندسوں کا شناختی کارڈ نمبر بغیر ڈیش کے لکھیں، یا جو تفصیل صفحہ مانگے۔</li><li>سیکیورٹی چیک مکمل کر کے سرچ کریں۔</li><li>اسٹیٹس پڑھیں۔ الفاظ بدل سکتے ہیں، مگر عام طور پر یہ مراحل ہوتے ہیں:<ul><li><b>In process / تصدیق جاری:</b> درخواست ابھی چیک ہو رہی ہے۔</li><li><b>Approved / منظور:</b> لائسنس منظور ہو گیا، پرنٹنگ کا انتظار ہے۔</li><li><b>Printed / پرنٹ:</b> کارڈ پرنٹ ہو گیا، ڈسپیچ ہونا باقی ہے۔</li><li><b>Dispatched / روانہ:</b> کارڈ ڈاک کے حوالے ہو گیا۔ ٹریکنگ آئی ڈی نظر آئے تو کاپی کر لیں۔</li></ul></li></ol><figure class="guide-figure"><img src="/assets/punjab-driving-license-tracking-stages-dlims-dastak-90807.webp" width="1182" height="659" loading="lazy" decoding="async" alt="پنجاب ڈرائیونگ لائسنس ٹریکنگ کے 2 مراحل کا خاکہ: شناختی کارڈ سے DLIMS اسٹیٹس (In Process، Approved، Printed، Dispatched)، پھر پاکستان پوسٹ UMS ٹریکنگ اور گھر پر ڈیلیوری، دستک 90807"></figure>'),
             ("مرحلہ 2: پاکستان پوسٹ UMS پر لائسنس کی ڈیلیوری ٹریک کریں", '<ol><li>DLIMS سے ملنے والی ٹریکنگ یا کنسائنمنٹ آئی ڈی محفوظ کریں۔</li><li><a href="https://ep.gov.pk/services/ums_intro.asp" rel="noopener">پاکستان پوسٹ UMS پورٹل</a> کھولیں۔</li><li>Track &amp; Trace میں اپنا نمبر لکھیں۔</li><li>نتیجے میں ڈاک کی روانگی اور مقامی ڈاک خانے تک پہنچنے کی معلومات نظر آتی ہیں۔</li></ol><p class="ur-note">اپنا رجسٹرڈ موبائل نمبر فعال رکھیں۔ ڈاکیا ڈیلیوری سے پہلے کال کر سکتا ہے۔</p>'),
@@ -1822,16 +1822,16 @@ REVIEWS = (
     '<p class="eyebrow">ہمارے صارفین کی زبانی</p><h2>شہری کیا کہتے ہیں</h2>'
     '<p class="sub">گوجرخان، راولپنڈی اور پورے پنجاب میں جن شہریوں کی ہم نے مدد کی، ان کے منتخب تبصرے۔ <a href="/ur/reviews/">تمام کسٹمر ریویوز پڑھیں</a>۔</p></div>'
     '<a class="review-badge" href="https://share.google/nmpsQYND7NTAnZzqI" target="_blank" rel="noopener" data-ga-event="home_review_cta_click" '
-    'aria-label="89 گوگل ریویوز میں 5 میں سے 5.0 ریٹنگ۔ ہمارا گوگل بزنس پروفائل کھولیں">'
+    'aria-label="105 گوگل ریویوز میں 5 میں سے 5.0 ریٹنگ۔ ہمارا گوگل بزنس پروفائل کھولیں">'
     + HP["review_g"] +
     '<span class="review-score"><b class="ltr">5.0</b><span class="review-stars" aria-hidden="true">★★★★★</span></span>'
-    '<span class="review-meta"><b>گوگل ریٹنگ</b><small><span class="ltr">89</span> ریویوز · سب دیکھیں ←</small></span></a></div>'
+    '<span class="review-meta"><b>گوگل ریٹنگ</b><small><span class="ltr">105</span> ریویوز · سب دیکھیں ←</small></span></a></div>'
     '<div class="review-controls-row"><div class="review-controls">'
     '<button type="button" data-review-direction="1" aria-label="پچھلے تبصرے" aria-controls="home-review-track">→</button>'
     '<button type="button" data-review-direction="-1" aria-label="اگلے تبصرے" aria-controls="home-review-track">←</button></div></div>'
     '<div class="home-review-track" id="home-review-track" tabindex="0" role="region" aria-label="صارفین کے تبصرے">' + _track + '</div>'
     '<p class="sub">یہ تبصرے زیادہ تر ہمارے گوگل بزنس پروفائل اور چند فیس بک سفارشات سے لیے گئے ہیں اور صارفین کے اپنے الفاظ میں ہیں، اس لیے ان کا ترجمہ نہیں کیا گیا۔ '
-    'کچھ تبصرے اقتباس ہیں۔ 4 دسمبر 2026 تک <span class="ltr">89</span> ریویوز سے گوگل ریٹنگ <span class="ltr">5.0</span>۔ ہر شخص کا تجربہ اور کام کا وقت مختلف ہو سکتا ہے۔ <a href="/ur/reviews/">تمام تبصرے پڑھیں</a></p>'
+    'کچھ تبصرے اقتباس ہیں۔ 17 دسمبر 2026 تک <span class="ltr">105</span> ریویوز سے گوگل ریٹنگ <span class="ltr">5.0</span>۔ ہر شخص کا تجربہ اور کام کا وقت مختلف ہو سکتا ہے۔ <a href="/ur/reviews/">تمام تبصرے پڑھیں</a></p>'
     '<div class="row"><a data-ga-event="home_review_cta_click" class="btn y" href="https://g.page/r/CcbPfWByTNL1ECE/review" target="_blank" rel="noopener">گوگل پر ریویو دیں</a>'
     '<a data-ga-event="home_review_cta_click" class="btn o" href="https://www.facebook.com/dastak90807/reviews" target="_blank" rel="noopener">فیس بک پر ریویو دیں</a></div></div></section>'
 )
@@ -2195,7 +2195,7 @@ PHASE4_PAGES.append("/how-it-works/")
 PAGES.append(dict(
     path="/reviews/", kind="page", en_title="Reviews",
     title="دستک 90807 ریویوز | گوجرخان فیسیلیٹیٹر",
-    desc="دستک 90807 کے اصل گوگل ریویوز پڑھیں، گوجرخان میں محمد عثمان کی مریم کی دستک رجسٹرڈ فیسیلیٹیٹر سروس۔ 89 گوگل ریویوز میں ریٹنگ 5.0۔",
+    desc="دستک 90807 کے اصل گوگل ریویوز پڑھیں، گوجرخان میں محمد عثمان کی مریم کی دستک رجسٹرڈ فیسیلیٹیٹر سروس۔ 105 گوگل ریویوز میں ریٹنگ 5.0۔",
     h1="کسٹمر ریویوز", og="/assets/dastak-online-document-facilitation-punjab-og.jpg?v=1",
     crumbs=[('کسٹمر ریویوز', '/ur/reviews/')], faqs=[]))
 PHASE4_PAGES.append("/reviews/")
