@@ -2157,7 +2157,7 @@ PAGES.append(dict(
     path="/guides/punjab-token-tax-payment-and-penalty/", kind="guide", en_title="Punjab Token Tax 2026",
     title="پنجاب ٹوکن ٹیکس 2026: 30 نومبر گزر گیا، اب کیا کریں؟",
     desc="خبروں میں بتائی گئی 30 نومبر 2026 کی تاریخ گزر چکی ہے۔ سرکاری سسٹم میں اپنے واجبات اور جرمانہ چیک کریں، پھر PSID سے ادائیگی کریں۔",
-    h1="پنجاب ٹوکن ٹیکس 2026: آخری تاریخ، جرمانہ اور ادائیگی", og="/assets/punjab-token-tax-guide-dastak-90807-og.jpg?v=1",
+    h1="پنجاب ٹوکن ٹیکس 2026: آخری تاریخ، جرمانہ اور ادائیگی", og="/assets/punjab-token-tax-guide-dastak-90807-og.jpg?v=2",
     date="2026-12-17", published="2026-11-24",
     crumbs=[('رہنمائی', '/ur/guides/'), ('پنجاب ٹوکن ٹیکس 2026: آخری تاریخ، جرمانہ اور ادائیگی', '/ur/guides/punjab-token-tax-payment-and-penalty/')], faqs=[]))
 PHASE4_PAGES.append("/guides/punjab-token-tax-payment-and-penalty/")

@@ -4,7 +4,7 @@ SLUG = "domicile-stamp-paper-gujar-khan-rawalpindi"
 SVC = "/ur/services/domicile-certificate/"
 WA = ("https://wa.me/923455583530?text=Assalam%20o%20Alaikum.%20Mujhe%20Facilitator%20Code%2090807%20ke%20sath"
       "%20Gujar%20Khan%20mein%20domicile%20certificate%20banwana%20hai.")
-OG = "/assets/domicile-certificate-gujar-khan-dastak-90807-og.jpg"
+OG = "/assets/domicile-certificate-gujar-khan-dastak-90807-og.jpg?v=2"
 OG_ALT = "گوجرخان میں گھر کے باہر دستاویزات کا فولڈر پکڑے رجسٹرڈ دستک فیسیلیٹیٹر اور شہری، گوجرخان اور راولپنڈی میں ڈومیسائل سرٹیفیکیٹ کی مدد کا بینر"
 HERO = "/assets/domicile-certificate-gujar-khan-dastak-90807.webp"
 HERO_ALT = OG_ALT + "، دستک آن لائن ڈاکومنٹ فیسیلیٹیشن (رجسٹرڈ فیسیلیٹیٹر کوڈ 90807)"
