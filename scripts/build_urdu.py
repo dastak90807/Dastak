@@ -56,7 +56,7 @@ VERIFY = (f"میرا فیسیلیٹیٹر کوڈ {CODE} سرکاری <a href=\"h
           "یا سرکاری دستک ہیلپ لائن <a href=\"tel:1202\" class=\"ltr\">1202</a> پر کال کر کے تصدیق کریں۔ "
           "نوٹ: 1202 حکومتِ پنجاب کے دستک پروگرام کی سرکاری ہیلپ لائن ہے، یہ ہمارا نمبر نہیں۔ ہم سے رابطے کے لیے صرف " + PHONE + " استعمال کریں۔")
 
-AREAS = "گوجرخان، راولپنڈی، کلر سیداں، کہوٹہ، مندرہ، بیول، دولتالہ، جاتلی، سکھو اور قاضیاں"
+AREAS = "گوجرخان، راولپنڈی، کلر سیداں، کہوٹہ، مندرہ، بیول، جبار، دولتالہ، جاتلی، سکھو اور قاضیاں"
 
 
 def wa_link(service):
@@ -1837,7 +1837,7 @@ REVIEWS = (
     '<a data-ga-event="home_review_cta_click" class="btn o" href="https://www.facebook.com/dastak90807/reviews" target="_blank" rel="noopener">فیس بک پر ریویو دیں</a></div></div></section>'
 )
 
-AREAS = ["گوجرخان", "کلر سیداں", "کہوٹہ", "راولپنڈی", "مندرہ", "بیول", "دولتالہ", "سکھو", "جاتلی", "قاضیاں", "پورے پنجاب میں آن لائن"]
+HOME_AREAS = ["گوجرخان", "کلر سیداں", "کہوٹہ", "راولپنڈی", "مندرہ", "بیول", "دولتالہ", "سکھو", "جاتلی", "قاضیاں", "پورے پنجاب میں آن لائن"]
 FACILITATOR = (
     '<section class="band home-fc" id="contact"><div class="wrap"><div class="fc-grid">'
     '<article class="fc-profile" id="facilitator"><div class="fc-head">'
@@ -1845,7 +1845,7 @@ FACILITATOR = (
     f'<div><span class="chip">فیسیلیٹیٹر کوڈ {CODE}</span><h2>اپنے رجسٹرڈ مریم کی دستک فیسیلیٹیٹر سے ملیں</h2><p class="fc-name">محمد عثمان</p></div></div>'
     f'<p>میں محمد عثمان ہوں، حکومتِ پنجاب کے مریم کی دستک پروگرام کے تحت رجسٹرڈ فیسیلیٹیٹر ہوں۔ '
     'میں پنجاب کے شہریوں کی سرکاری دستاویزات، ای لائسنس اور ای بز سے متعلق درخواستوں میں مدد کرتا ہوں۔</p>'
-    '<p class="fc-label">آپ کے علاقے میں گھر پر وزٹ</p><ul class="area-tags">' + "".join(f"<li>{a}</li>" for a in AREAS) + '</ul>'
+    '<p class="fc-label">آپ کے علاقے میں گھر پر وزٹ</p><ul class="area-tags">' + "".join(f"<li>{a}</li>" for a in HOME_AREAS) + '</ul>'
     f'<div class="ur-verify-box" id="verify"><h3>فیسیلیٹیٹر کی تصدیق کیسے کریں؟</h3><p>{VERIFY}</p></div>'
     '<a class="fc-more" href="/ur/about/">محمد عثمان کا تعارف اور رجسٹریشن کی تصدیق ←</a></article>'
     '<aside class="fc-contact"><p class="fc-eyebrow">آئیں آپ کے کاغذات مکمل کریں</p><h2>اپنے دستک فیسیلیٹیٹر سے رابطہ کریں</h2>'
