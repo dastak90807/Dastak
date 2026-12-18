@@ -219,3 +219,6 @@ html[dir="rtl"] .tools-v2 .tp-card span span,html[dir="rtl"] .tools-v2 .tp-porta
 
 /* Guide tables (guide-hero.css is LTR): align cells to the right on Urdu pages */
 [dir=rtl] .guide-table th,[dir=rtl] .guide-table td{text-align:right}
+
+/* Long Roman-Urdu hints inside FAQ questions and headings may wrap on small phones (numbers and phone numbers elsewhere stay unbroken) */
+html[lang="ur"] summary bdi[dir="ltr"],html[lang="ur"] h2 bdi[dir="ltr"],html[lang="ur"] h3 bdi[dir="ltr"]{white-space:normal;overflow-wrap:anywhere}
