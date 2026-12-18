@@ -11,7 +11,7 @@
 
   const version = new URL(script.src, location.href).searchParams.get('v') || '1';
   const addCss = (href) => {
-    if (Array.from(document.querySelectorAll('link[rel="stylesheet"]')).some(link => new URL(link.href, location.href).href === new URL(href, location.href).href)) return;
+    if (Array.from(document.querySelectorAll('link[rel="stylesheet"]')).some(link => new URL(link.href, location.href).pathname === new URL(href, location.href).pathname)) return;
     const css = document.createElement('link');
     css.rel = 'stylesheet';
     css.href = href;

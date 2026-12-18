@@ -1,6 +1,5 @@
-/* Header styles load with this file so the header is drawn correctly from the first paint (no jump).
-   Keep these versions equal to the ones shared-header.js adds (its ?v= and lang-switch ?v=). */
-@import url("/assets/shared-header.css?v=9");@import url("/assets/lang-switch.css?v=4");
+/* Header and language-switch styles are linked directly in the page head by functions/_middleware.js (and by shared-header.js as a fallback). They are not @imported here, because an @import makes the browser wait for this file before it even asks for them. */
+
 /* Logo keeps a fixed shape, so its space is reserved before the image arrives (no jump when it loads). */
 .hd .brand-logo,.dastak-loader-logo{aspect-ratio:2121/741;height:auto}
 @font-face{font-family:Inter;font-weight:400;font-style:normal;font-display:swap;src:url(fonts/inter-latin-400-normal.woff2) format('woff2')}@font-face{font-family:Inter;font-weight:600;font-style:normal;font-display:swap;src:url(fonts/inter-latin-600-normal.woff2) format('woff2')}@font-face{font-family:Inter;font-weight:800;font-style:normal;font-display:swap;src:url(fonts/inter-latin-800-normal.woff2) format('woff2')}
