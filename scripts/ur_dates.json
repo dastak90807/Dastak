@@ -1,0 +1,17 @@
+{
+ "_note": "Page path -> last-updated date (YYYY-MM-DD). Overrides the date in build_urdu.py. Update it when you change a page's Urdu text; the 'last updated' line and dateModified follow.",
+ "/guides/duplicate-driving-license-punjab-online/": "2026-12-17",
+ "/guides/how-to-track-driving-license-in-punjab/": "2026-12-17",
+ "/guides/international-driving-permit-renewal-duplicate-punjab/": "2026-12-17",
+ "/guides/learner-license-punjab-online/": "2026-12-17",
+ "/guides/pakistan-international-driving-license-valid-countries/": "2026-12-17",
+ "/guides/punjab-driving-license-renewal-from-abroad/": "2026-12-17",
+ "/guides/punjab-driving-license-renewal-online/": "2026-12-17",
+ "/services/": "2026-12-17",
+ "/services/duplicate-driving-license/": "2026-12-17",
+ "/services/duplicate-international-driving-license/": "2026-12-17",
+ "/services/learner-driving-license/": "2026-12-17",
+ "/services/renewal-international-driving-license/": "2026-12-17",
+ "/services/renewal-of-learners-driving-license/": "2026-12-17",
+ "/services/renewal-of-regular-license/": "2026-12-17"
+}
