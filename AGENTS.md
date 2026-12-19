@@ -38,6 +38,7 @@ Any AI tool (Claude, ChatGPT/Codex, others) must follow these rules. Reply in si
 
 ## Code and SEO
 - Bilingual: `/en/` and `/ur/` (RTL, Noto Sans Arabic). Keep `scripts/build_urdu.py`, Clarity, CSP and the IndexNow workflow working.
+- Urdu build safety: never commit a full `build_urdu.py` rebuild of `ur/`; it can overwrite hand-fixed Urdu. Run `python3 scripts/check_urdu_drift.py` before any Urdu change (add `--show` to see lines). Page dates live in `scripts/ur_dates.json`. Pages with known drift are listed in `scripts/ur_drift_known.json` (goal: empty).
 - Every page needs a unique canonical + og:url, valid JSON-LD, alt text and aria-label.
 - New page or guide: update `sitemap.xml`, `llms.txt`, the site search index and the homepage guides list.
 - Files written to the repo must be 100% complete, with no placeholders.

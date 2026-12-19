@@ -26,6 +26,21 @@ def _iso(d):
     return d + "T00:00:00+05:00" if len(d) == 10 else d
 
 UPDATED_UR = "25 نومبر 2026"
+
+_UR_MONTHS = ["جنوری", "فروری", "مارچ", "اپریل", "مئی", "جون", "جولائی", "اگست", "ستمبر", "اکتوبر", "نومبر", "دسمبر"]
+
+
+def ur_date(iso):
+    """'2026-12-17' -> '17 دسمبر 2026' (the form used in the 'last updated' line)."""
+    y, m, d = iso.split("-")
+    return f"{int(d)} {_UR_MONTHS[int(m) - 1]} {y}"
+
+
+# One place for page dates that differ from the defaults in the page definitions below.
+# scripts/ur_dates.json maps page path -> last-updated date (YYYY-MM-DD). When you change
+# a page's Urdu, change its date here; the 'last updated' line and dateModified follow.
+with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "ur_dates.json"), encoding="utf-8") as _f:
+    UR_DATES = {k: v for k, v in json.load(_f).items() if not k.startswith("_")}
 WA = "https://wa.me/923455583530"
 PHONE = '<span class="ltr">+92-345-5583530</span>'
 CODE = '<span class="ltr">90807</span>'
@@ -2453,9 +2468,20 @@ for _p in PAGES:
                   css=_h["css"], js=_h["js"], h1=re.sub(r"<[^>]+>", "", re.search(r"<h1[^>]*>(.*?)</h1>", _h["body"], re.S).group(1)))
 
 
-def main():
+for _p in PAGES:
+    _d = UR_DATES.get(_p["path"])
+    if _d:
+        _p.setdefault("published", _p.get("date", UPDATED))  # keep datePublished unchanged
+        _p["date"] = _d
+        _p.setdefault("meta", f"آخری اپ ڈیٹ: {ur_date(_d)} · تحریر: محمد عثمان، رجسٹرڈ فیسیلیٹیٹر")
+_unknown = sorted(set(UR_DATES) - {_p["path"] for _p in PAGES})
+if _unknown:
+    raise SystemExit(f"scripts/ur_dates.json has paths that are not Urdu pages: {_unknown}")
+
+
+def main(out_root=None):
     for p in PAGES:
-        out_dir = os.path.join(ROOT, "ur", p["path"].strip("/"))
+        out_dir = os.path.join(out_root or ROOT, "ur", p["path"].strip("/"))
         os.makedirs(out_dir, exist_ok=True)
         with open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8") as f:
             f.write(fix_bidi(page(p)))
@@ -2463,4 +2489,6 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+    # --out DIR writes to DIR/ur/... instead of the repo (used by scripts/check_urdu_drift.py)
+    main(sys.argv[sys.argv.index("--out") + 1] if "--out" in sys.argv else None)
