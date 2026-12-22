@@ -2150,21 +2150,21 @@ PHASE2_SERVICES.append("/services/other-punjab-dastak-services/")
 PAGES.append(dict(
     path="/services/fisheries-e-license/", kind="service", en_title="Fishing License (Fisheries E-License)", areas=("Punjab",),
     title="فشنگ لائسنس پنجاب آن لائن: درخواست میں مدد | دستک 90807",
-    desc="پنجاب میں فشنگ لائسنس: شناختی کارڈ اور تصویر واٹس ایپ پر بھیجیں، ہم کیس جمع کرتے ہیں اور ای لائسنس PDF بھیجتے ہیں۔ پورٹل پر لاگ ان کی ضرورت نہیں۔ کوڈ 90807۔",
+    desc="پنجاب میں فشنگ لائسنس: پہلے واٹس ایپ پر پیغام کریں، ہم کیس جمع کرتے ہیں اور ای لائسنس PDF بھیجتے ہیں۔ پورٹل پر لاگ ان کی ضرورت نہیں۔ کوڈ 90807۔",
     h1="پنجاب میں فشنگ لائسنس: آن لائن درخواست (ای لائسنس)", og="/assets/fishing-license-punjab-online-dastak-90807-og.jpg?v=1", og_alt='پنجاب کی نہر کے کنارے چھڑی سے مچھلی پکڑتا شخص اور واٹس ایپ چیٹ والا فون: پنجاب میں فشنگ لائسنس گائیڈ، دستک آن لائن ڈاکومنٹ فیسیلیٹیشن (رجسٹرڈ فیسیلیٹیٹر کوڈ 90807)، پنجاب، پاکستان', css=["/assets/guide-extras.css?v=6"],
     crumbs=[("خدمات", "/ur/services/"), ("فشنگ لائسنس (فشریز ای لائسنس)", "/ur/services/fisheries-e-license/")], faqs=[]))
 PHASE2_SERVICES.append("/services/fisheries-e-license/")
 PAGES.append(dict(
     path="/services/wildlife-shooting-license/", kind="service", en_title="Wildlife Shooting License", areas=("Punjab",),
     title="شکار کا لائسنس پنجاب: وائلڈ لائف شوٹنگ لائسنس | دستک 90807",
-    desc="پنجاب میں شکار (شوٹنگ) لائسنس: شناختی کارڈ، تصویر اور درست اسلحہ لائسنس واٹس ایپ پر بھیجیں۔ ہم کیس جمع کرتے ہیں اور لائسنس PDF بھیجتے ہیں۔ کوڈ 90807۔",
+    desc="پنجاب میں شکار (شوٹنگ) لائسنس: پہلے واٹس ایپ پر پیغام کریں۔ ہم کیس جمع کرتے ہیں اور لائسنس PDF بھیجتے ہیں۔ کوڈ 90807۔",
     h1="پنجاب میں شکار کا لائسنس: آن لائن درخواست (شوٹنگ لائسنس)", og="/assets/hunting-license-punjab-online-dastak-90807-og.jpg?v=1", og_alt='صبح کے وقت پنجاب کی دلدلی زمین کا راستہ، فون اور دستاویزات کا فولڈر: پنجاب میں شکار کے لائسنس کی گائیڈ، دستک آن لائن ڈاکومنٹ فیسیلیٹیشن (رجسٹرڈ فیسیلیٹیٹر کوڈ 90807)، پنجاب، پاکستان', css=["/assets/guide-extras.css?v=6"],
     crumbs=[("خدمات", "/ur/services/"), ("وائلڈ لائف شوٹنگ لائسنس", "/ur/services/wildlife-shooting-license/")], faqs=[]))
 PHASE2_SERVICES.append("/services/wildlife-shooting-license/")
 PAGES.append(dict(
     path="/services/wildlife-hunting-permit/", kind="service", en_title="Hunting Permit", areas=("Punjab",),
     title="شکار کا پرمٹ پنجاب آن لائن: تیتر، بٹیر | دستک 90807",
-    desc="پنجاب میں شکار کے پرمٹ: تیتر، آبی پرندے، بٹیر، خرگوش، مور اور فیزنٹ۔ دستاویزات واٹس ایپ پر بھیجیں، ہم کیس جمع کرتے ہیں۔ کوڈ 90807۔",
+    desc="پنجاب میں شکار کے پرمٹ: تیتر، آبی پرندے، بٹیر، خرگوش، مور اور فیزنٹ۔ پہلے واٹس ایپ پر پیغام کریں، ہم کیس جمع کرتے ہیں۔ کوڈ 90807۔",
     h1="پنجاب شکار کا پرمٹ: تیتر، آبی پرندے، بٹیر", og="/assets/punjab-hunting-permits-online-dastak-90807-og.jpg?v=1", og_alt='پنجاب کے کھیتوں کا راستہ، فون اور چیک لسٹ: شکار کے پرمٹ کی گائیڈ، دستک آن لائن ڈاکومنٹ فیسیلیٹیشن (رجسٹرڈ فیسیلیٹیٹر کوڈ 90807)، پنجاب، پاکستان', css=["/assets/guide-extras.css?v=6"],
     crumbs=[("خدمات", "/ur/services/"), ("شکار کا پرمٹ", "/ur/services/wildlife-hunting-permit/")], faqs=[]))
 PHASE2_SERVICES.append("/services/wildlife-hunting-permit/")
