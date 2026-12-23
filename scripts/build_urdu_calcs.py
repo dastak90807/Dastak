@@ -32,9 +32,10 @@ CSS_VER = "1"
 PAGES = {
     "punjab-driving-license-fee-calculator": dict(
         title="پنجاب ڈرائیونگ لائسنس فیس کیلکولیٹر 2026 | LTV، بائیک، HTV",
-        desc="پنجاب میں 2026 کی ڈرائیونگ اور ٹریفک لائسنس فیس معلوم کریں: کار (LTV)، موٹر سائیکل، HTV، نیا لائسنس، 1 سے 5 سال تجدید، ڈپلیکیٹ اور IDP تجدید، جرمانے سمیت۔",
+        desc="پنجاب میں 2026 کی ڈرائیونگ اور ٹریفک لائسنس فیس معلوم کریں: کار، LTV، موٹر سائیکل، HTV، نیا لائسنس، 1 سے 5 سال تجدید، ڈپلیکیٹ اور IDP تجدید، جرمانے سمیت۔",
         name="پنجاب ڈرائیونگ لائسنس فیس کیلکولیٹر (DLIMS 2.0)",
         guide="calc-dl-guide-ur.html",
+        answer="calc-dl-answer-ur.html",
         app_desc="پنجاب ڈرائیونگ لائسنس کی تجدید، نئے لائسنس، ڈپلیکیٹ لائسنس اور انٹرنیشنل ڈرائیونگ پرمٹ کی تجدید کی تخمینی فیس کا مفت آن لائن کیلکولیٹر، 1 سے 5 سال کی میعاد کے ساتھ۔ یہ صرف اندازہ ہے؛ حتمی سرکاری فیس (PSID) مریم کی دستک پورٹل پر بنتی ہے۔",
         crumb="ڈرائیونگ لائسنس فیس کیلکولیٹر",
     ),
@@ -268,6 +269,12 @@ def build(slug, p, d):
         pat = re.compile(rf"    <!-- {mk}:START.*?<!-- {mk}:END -->\n", re.S)
         assert len(pat.findall(body)) == 1, "guide block"
         body = pat.sub(lambda m: ur_blk, body)
+
+    if p.get("answer"):
+        blk = open(os.path.join(ROOT, "scripts", "ur_hubs", p["answer"]), encoding="utf-8").read()
+        pat = re.compile(r"    <!-- DL-ANSWER:START.*?<!-- DL-ANSWER:END -->\n", re.S)
+        assert len(pat.findall(body)) == 1, "answer block"
+        body = pat.sub(lambda m: blk, body)
 
     out_dir = os.path.join(ROOT, "ur", "calculators", "tools")
     os.makedirs(out_dir, exist_ok=True)
