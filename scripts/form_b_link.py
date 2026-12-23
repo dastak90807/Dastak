@@ -15,6 +15,10 @@ PAGES = (
     "services/renewal-of-regular-license",
     "services/learner-driving-license",
     "services/renewal-of-learners-driving-license",
+    "faqs",
+    "services",
+    "gujar-khan",
+    "rawalpindi",
 )
 
 
@@ -34,7 +38,11 @@ def add(html, lang, page):
         return html
     start = html.index("<main")
     hub = page == "citizen-tools"
-    if hub:
+    # Pages where the line goes at the end of one section, found by what follows it.
+    before = {"faqs": 'id="category-3"', "services": 'id="police"', "gujar-khan": "fee-module", "rawalpindi": "fee-module"}
+    if page in before:
+        at = html.rindex("</section>", start, html.index(before[page], start))
+    elif hub:
         at = html.index("</p>", html.index('class="tp-lead"', start)) + 4
     elif page.endswith("rejected-punjab"):
         at = html.index("</p>", html.index("medical-form-b-dastak-90807.pdf", start)) + 4

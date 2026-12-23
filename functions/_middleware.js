@@ -55,7 +55,7 @@ export async function onRequest(context) {
           if (!headerHtml || hasHeader || headerDone) return;
           headerDone = true;
           // Header CSS right before the header (same URLs shared-header.js would add), so it is styled at first paint.
-          const css = ['<link rel="stylesheet" href="/assets/shared-header.css?v=13">', '<link rel="stylesheet" href="/assets/lang-switch.css?v=4">']
+          const css = ['<link rel="stylesheet" href="/assets/shared-header.css?v=15">', '<link rel="stylesheet" href="/assets/lang-switch.css?v=4">']
             .filter((link) => !loaded.has(pathOf(hrefOf(link)))).join("");
           el.before(css + headerHtml.replace("{{SWITCH_HREF}}", switchHref), { html: true });
         }

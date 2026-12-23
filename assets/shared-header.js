@@ -75,7 +75,7 @@
     home: '/ur/', brandAlt: 'دستک 90807، دستک آن لائن ڈاکومنٹ فیسیلیٹیشن', menu: 'مینو', navLabel: 'مرکزی مینو',
     links: [['/ur/', 'ہوم'], ['/ur/services/', 'خدمات'], ['/ur/calculators/', 'فیس کیلکولیٹر', 'nav-calc']],
     tools: 'شہری سہولیات',
-    toolLinks: [['/ur/document-checklist/', 'دستاویزات کی چیک لسٹ'], ['/ur/citizen-tools/', 'سرکاری پورٹلز'], ['/ur/downloads/', 'فارمز اور ڈاؤن لوڈز']],
+    toolLinks: [['/ur/citizen-tools/driving-license-form-b/', 'میڈیکل فارم بی <span class="nav-free">مفت</span>'], ['/ur/document-checklist/', 'دستاویزات کی چیک لسٹ'], ['/ur/citizen-tools/', 'سرکاری پورٹلز'], ['/ur/downloads/', 'فارمز اور ڈاؤن لوڈز']],
     after: [['/ur/guides/', 'رہنمائی اور تازہ ترین معلومات'], ['/ur/about/', 'ہمارے بارے میں'], ['/ur/contact/', 'رابطہ کریں']],
     searchLabel: 'سروس، گائیڈ یا فارم تلاش کریں', searchAria: 'دستک میں تلاش', placeholder: 'سروس تلاش کریں…', searchBtn: 'تلاش',
     switchText: 'English', switchLang: 'en', switchAria: 'یہ صفحہ انگریزی میں پڑھیں', wa: 'واٹس ایپ'
@@ -83,7 +83,7 @@
     home: '/en/', brandAlt: 'Dastak 90807 — Doorstep Delivery of Services', menu: 'Menu', navLabel: 'Main navigation',
     links: [['/en/', 'Home'], ['/en/services/', 'Services'], ['/en/calculators/', 'Fee Calculator', 'nav-calc']],
     tools: 'Citizen Tools',
-    toolLinks: [['/en/document-checklist/', 'Document Checklist'], ['/en/citizen-tools/', 'Official Portals'], ['/en/downloads/', 'Downloads &amp; Forms']],
+    toolLinks: [['/en/citizen-tools/driving-license-form-b/', 'Medical Form B <span class="nav-free">Free</span>'], ['/en/document-checklist/', 'Document Checklist'], ['/en/citizen-tools/', 'Official Portals'], ['/en/downloads/', 'Downloads &amp; Forms']],
     after: [['/en/guides/', 'Guides &amp; Updates'], ['/en/about/', 'About'], ['/en/contact/', 'Contact']],
     searchLabel: 'Find a service, guide or form', searchAria: 'Search Dastak', placeholder: 'Search services…', searchBtn: 'Search',
     switchText: 'اردو', switchLang: 'ur', switchAria: 'Read this page in Urdu', wa: 'WhatsApp'
