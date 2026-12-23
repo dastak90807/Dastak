@@ -188,7 +188,9 @@
     const url = URL.createObjectURL(makePdf(jpeg));
     const link = document.createElement('a');
     link.href = url;
-    link.download = 'driving-license-medical-form-b-punjab.pdf';
+    // Citizen name (letters only) in the file name; never the CNIC number.
+    const who = cleanName().match(/[A-Za-z]+/g).map(w => w[0].toUpperCase() + w.slice(1).toLowerCase()).join('-');
+    link.download = 'Form-B-' + who + '-Dastak-90807.pdf';
     document.body.appendChild(link);
     link.click();
     link.remove();
