@@ -60,3 +60,26 @@ def patch(root, lang):
 if __name__ == "__main__":
     here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     patch(here, "en")
+
+
+TOOL = {
+    "en": ("Free tool", "Driving license medical Form B", "Add your CNIC, name and photo, then download or print. For age 50+ or a commercial license.", "Fill Form B"),
+    "ur": ("مفت ٹول", "ڈرائیونگ لائسنس میڈیکل فارم بی", "شناختی کارڈ نمبر، نام اور تصویر لگائیں، پھر ڈاؤن لوڈ یا پرنٹ کریں۔ 50 سال یا اس سے زیادہ عمر، یا کمرشل لائسنس کے لیے۔", "فارم بی بھریں"),
+}
+
+
+def strip(lang):
+    """The Form B strip shown under the fee calculator cards (home and calculators pages)."""
+    tag, title, text, button = TOOL[lang]
+    return ('<link rel="stylesheet" href="/assets/form-b-strip.css?v=1"><aside class="card fb-strip"><div><span class="fb-strip-tag">%s</span>'
+            '<h3>%s</h3><p>%s</p></div><a class="btn y" href="/%s/citizen-tools/driving-license-form-b/">%s %s</a></aside>') % (tag, title, text, lang, button, "&#8598;" if lang == "ur" else "&#8599;")
+
+
+def after_block(html, opening):
+    """Position just after the <div> that starts with `opening` is closed."""
+    depth = 0
+    for m in re.compile(r"<div\b|</div>").finditer(html, html.index(opening)):
+        depth += -1 if m.group() == "</div>" else 1
+        if depth == 0:
+            return m.end()
+    raise ValueError(opening)
