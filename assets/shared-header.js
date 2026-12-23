@@ -44,7 +44,7 @@
 
   // Pages that have an Urdu version. Add a path here when a new /ur/ page is published.
   const urduPages = [
-    '/', '/services/', '/guides/', '/calculators/', '/contact/', '/gujar-khan/',
+    '/citizen-tools/driving-license-form-b/', '/', '/services/', '/guides/', '/calculators/', '/contact/', '/gujar-khan/',
     '/services/renewal-of-regular-license/', '/services/learner-driving-license/',
     '/services/character-certificate/', '/services/transfer-of-motor-vehicle/',
     '/services/token-tax/', '/services/domicile-certificate/',

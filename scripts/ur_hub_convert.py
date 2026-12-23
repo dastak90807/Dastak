@@ -14,7 +14,7 @@ import re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 URDU_PATHS = {
-    "/", "/services/", "/guides/", "/calculators/", "/contact/", "/gujar-khan/",
+    "/citizen-tools/driving-license-form-b/", "/", "/services/", "/guides/", "/calculators/", "/contact/", "/gujar-khan/",
     "/services/renewal-of-regular-license/", "/services/learner-driving-license/",
     "/services/character-certificate/", "/services/transfer-of-motor-vehicle/",
     "/services/token-tax/", "/services/domicile-certificate/",

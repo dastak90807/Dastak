@@ -1,0 +1,33 @@
+@font-face{font-family:"FormB Bold";src:local("Arial Bold"),local("Arial-BoldMT"),url("/assets/fonts/liberation-sans-bold-latin.woff2") format("woff2");font-weight:700;font-display:swap}
+.fbt .fb-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:start;padding-top:28px;padding-bottom:12px}
+.fbt .fb-panel{background:#fff;border:1px solid var(--bd);border-radius:14px;padding:20px}
+.fbt .fb-field{margin:0 0 18px}
+.fbt label{display:block;font-weight:700;margin-bottom:6px;color:var(--dg)}
+.fbt input[type=text]{box-sizing:border-box;width:100%;font:inherit;font-size:17px;padding:12px 14px;border:1px solid #b7cfc0;border-radius:10px;background:#fff;color:var(--ink)}
+.fbt input[type=file]{width:100%;font:inherit}
+.fbt input[type=range]{width:100%}
+.fbt .fb-hint{font-size:14px;color:var(--mut);margin:6px 0 0}
+.fbt .fb-error{font-size:14px;color:#a3241b;margin:6px 0 0;min-height:1em}
+.fbt .fb-adjust label{font-weight:600;font-size:14px;margin:8px 0 0}
+.fbt .fb-actions{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0}
+.fbt .fb-actions button{cursor:pointer;font:inherit;font-weight:700}
+.fbt .fb-actions button:disabled{opacity:.45;cursor:not-allowed}
+.fbt .fb-trust{background:var(--mint);border-radius:10px;padding:12px 14px;font-size:14px;margin:14px 0 0}
+.fbt .fb-preview{margin:0}
+.fbt .fb-preview canvas{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--bd);box-shadow:0 8px 24px rgba(0,0,0,.08)}
+.fbt .fb-text{max-width:860px;padding-bottom:36px}
+.fbt .fb-text h2{font-size:clamp(21px,2.3vw,26px);margin:30px 0 10px}
+.fbt .fb-text h3{color:var(--dg);margin:18px 0 6px}
+.fbt .fb-text p,.fbt .fb-text li{line-height:1.7}
+.fbt .fb-cta{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+.fbt .fb-crumbs{font-size:14px;margin-bottom:10px}
+.fbt .fb-ltr{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+#fb-sheet{display:none}
+@media (max-width:860px){.fbt .fb-grid{grid-template-columns:minmax(0,1fr)}}
+@media print{
+  @page{size:A4;margin:0}
+  body.fb-ready>*:not(#fb-sheet){display:none!important}
+  body.fb-ready{margin:0!important;padding:0!important;background:#fff!important;min-height:0!important}
+  body.fb-ready #fb-sheet{display:block}
+  #fb-sheet img{display:block;width:210mm;height:296.5mm}
+}
