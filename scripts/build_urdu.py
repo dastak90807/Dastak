@@ -2470,7 +2470,7 @@ _VP_SLUG = "verify-police-character-certificate-punjab"
 _VP_WA = "https://wa.me/923455583530?text=Assalam%20o%20Alaikum.%20Mujhe%20police%20certificate%20ke%20bare%20mein%20poochna%20hai.%20Facilitator%20Code%2090807."
 _VP_SVC = "/ur/services/character-certificate/"
 _VP_HERO_ALT = "پنجاب میں ایک شخص فون سے اپنا پولیس سرٹیفیکیٹ جمع کروانے سے پہلے چیک کر رہا ہے: QR کوڈ، تفصیل اور میعاد کی تاریخ"
-_VP_INFO = ('<figure class="guide-figure"><img src="/assets/how-to-check-police-certificate-qr-code-punjab-dastak-90807.webp" width="1200" height="675" loading="lazy" decoding="async" '
+_VP_INFO = ('<figure class="guide-figure"><img src="/assets/how-to-check-police-certificate-qr-code-punjab-dastak-90807.webp?v=2" width="1200" height="675" loading="lazy" decoding="async" '
             'alt="تین مراحل کی انفوگرافک: QR کوڈ اسکین کریں، شناختی کارڈ نمبر اور جمع کا جواب لکھیں، میعاد کی تاریخ دیکھیں۔ نمونہ صفحہ، اس پر کوئی اصل تفصیل نہیں"></figure>')
 _VP_CTA_TOP = (f'<div class="card quick guide-cta"><b>نیا پولیس سرٹیفیکیٹ چاہیے اور تھانے نہیں جانا؟</b><p>پہلے واٹس ایپ پر پیغام کریں۔ ہم سروس اور علاقہ کی تصدیق کر کے آپ کی طرف سے بکنگ کرتے ہیں، اس کے بعد دستاویزات مانگتے ہیں۔</p>'
                f'<div class="row"><a class="btn g" data-ga-event="guide_whatsapp_click" href="{_VP_WA}">واٹس ایپ {PHONE}</a><a class="btn o" data-ga-event="guide_calculator_click" href="{_VP_SVC}">سروس کی تفصیل</a></div></div>')
