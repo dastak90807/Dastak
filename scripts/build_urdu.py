@@ -315,6 +315,7 @@ _HERO_DIMS = {
     "punjab-driving-license-renewal-from-abroad-overseas-pakistanis-dastak-90807.webp": (1200, 670),
     "punjab-driving-license-renewal-guide-dastak-90807.webp": (1200, 670),
     "punjab-tenant-registration-documents-dastak-90807.webp": (1200, 670),
+    "verify-police-character-certificate-punjab-dastak-90807.webp": (1200, 675),
     "vehicle-ownership-transfer-online-punjab-dastak-90807.webp": (1200, 670),
 }
 
