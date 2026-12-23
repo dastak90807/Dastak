@@ -2,5 +2,17 @@
 .fb-strip>div{flex:1 1 260px}
 .fb-strip h3{margin:6px 0 4px;font-size:1.15rem}
 .fb-strip p{margin:0}
-.fb-strip-tag{display:inline-block;background:#e0f0e6;color:#0f5132;border-radius:10px;padding:1px 10px;font-size:.8rem}
+.fb-strip{position:relative;overflow:hidden;isolation:isolate}
+.fb-strip.card{padding-top:44px}
+.fb-strip-tag{position:absolute;top:18px;right:18px;background:var(--g,#0e7c66);color:#fff;font-size:11px;font-weight:700;line-height:1;padding:6px 10px;border-radius:99px}
+html[dir="rtl"] .fb-strip-tag{right:auto;left:16px}
+@media(hover:hover) and (pointer:fine) and (min-width:900px){
+.fb-strip>div{padding-inline-end:170px}
+.fb-strip::before{content:"";position:absolute;right:-90px;top:-190px;width:520px;height:520px;border-radius:50%;background:#e3f3ea;opacity:0;transform:scale(.7);transform-origin:top right;transition:opacity .25s ease,transform .3s ease;pointer-events:none;z-index:-1}
+.fb-strip::after{content:"";position:absolute;right:220px;top:50%;margin-top:-22px;width:126px;height:44px;background:url(/assets/dastak-90807-logo-hover.webp) center/contain no-repeat;opacity:0;transition:opacity .25s ease;pointer-events:none}
+html[dir="rtl"] .fb-strip::before{right:auto;left:-90px;transform-origin:top left}
+html[dir="rtl"] .fb-strip::after{right:auto;left:220px}
+.fb-strip.card:hover{border-color:var(--g,#0e7c66);transform:translateY(-4px);box-shadow:0 8px 24px rgba(11,61,46,.09)}
+.fb-strip:hover::before{opacity:1;transform:scale(1)}
+.fb-strip:hover::after{opacity:.95}}
 @media(max-width:560px){.fb-strip>.btn{width:100%;text-align:center}}
