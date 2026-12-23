@@ -2616,12 +2616,15 @@ if _unknown:
     raise SystemExit(f"scripts/ur_dates.json has paths that are not Urdu pages: {_unknown}")
 
 
+from form_b_link import add as form_b_link  # noqa: E402
+
+
 def main(out_root=None):
     for p in PAGES:
         out_dir = os.path.join(out_root or ROOT, "ur", p["path"].strip("/"))
         os.makedirs(out_dir, exist_ok=True)
         with open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8") as f:
-            f.write(fix_bidi(page(p)))
+            f.write(form_b_link(fix_bidi(page(p)), "ur", p["path"]))
     print(f"Built {len(PAGES)} Urdu pages")
 
 

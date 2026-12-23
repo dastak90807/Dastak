@@ -23,6 +23,8 @@
   const cnicInput = $('fb-cnic'), nameInput = $('fb-name'), photoInput = $('fb-photo');
   const zoom = $('fb-zoom'), moveX = $('fb-x'), moveY = $('fb-y');
   const download = $('fb-download'), print = $('fb-print');
+  // Browsers built into social apps often block file downloads and printing.
+  if (/FBAN|FBAV|Instagram|TikTok|musical_ly|BytedanceWebview|Snapchat|; wv\)/i.test(navigator.userAgent)) $('fb-inapp').hidden = false;
   let template = null, fontReady = false, photo = null;
 
   const digits = () => cnicInput.value.replace(/\D/g, '').slice(0, 13);
