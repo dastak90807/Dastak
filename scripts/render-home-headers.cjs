@@ -22,8 +22,9 @@ for (const lang of ['en', 'ur']) {
   html = html.replace(/<!-- Static shared header:[\s\S]*?<!-- End static shared header -->\n?/, '');
   html = html.replace(/<script src="\/assets\/shared-header.js\?v=[^"]+"><\/script>/, block + '<script src="/assets/shared-header.js?v=14"></script>');
   // Match the existing stylesheet versions; preserve the final cascade order.
-  const styles = '<link rel="stylesheet" href="/assets/shared-header.css?v=10"><link rel="stylesheet" href="/assets/lang-switch.css?v=4">';
-  if (!html.includes('/assets/shared-header.css?v=10')) html = html.replace('</head>', styles + '</head>');
+  const styles = '<link rel="stylesheet" href="/assets/shared-header.css?v=15"><link rel="stylesheet" href="/assets/lang-switch.css?v=4">';
+  html = html.replace(/shared-header\.css\?v=\d+/g, 'shared-header.css?v=15');
+  if (!html.includes('/assets/shared-header.css?v=15')) html = html.replace('</head>', styles + '</head>');
   fs.writeFileSync(file, html);
   // Same markup for every other page: functions/_middleware.js inserts it on the server
   // (the language-switch link is filled in per page there from the page's hreflang tags).
