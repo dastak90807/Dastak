@@ -1,3 +1,4 @@
+@font-face{font-family:"FormB Regular";src:local("Arial"),local("ArialMT"),url("/assets/fonts/liberation-sans-regular-latin.woff2") format("woff2");font-display:swap}
 @font-face{font-family:"FormB Bold";src:local("Arial Bold"),local("Arial-BoldMT"),url("/assets/fonts/liberation-sans-bold-latin.woff2") format("woff2");font-weight:700;font-display:swap}
 .fbt .fb-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:start;padding-top:28px;padding-bottom:12px}
 .fbt .fb-panel{background:#fff;border:1px solid var(--bd);border-radius:14px;padding:20px}

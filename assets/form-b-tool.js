@@ -11,9 +11,14 @@
   const PAGE_W = 594.96, PAGE_H = 841.92;
   const S = canvas.width / PAGE_W;
   const CNIC = { x: 304.8, y: 102.4, size: 12.6 };
-  const NAME = { x: 383.9, y: 596.9, size: 9.64, min: 6.5, max: 146 };
-  const PHOTO = { x: 34.9, y: 644.6, w: 103.7, h: 105.3 };
+  // The certificate sentence follows the original form: the name sits right after "applicant"
+  // and the rest of the sentence moves along and wraps after it.
+  const NAME = { x: 309.81, y: 596.92, size: 9.64, max: 270, blank: 93 };
+  const TEXT = { left: 16.38, right: 587, lineHeight: 14.83, size: 9.64 };
+  const TAIL = 'is the person here as above described and that the attached photograph is a reasonably'.split(' ');
+  const PHOTO = { x: 16.38, y: 633.99, w: 111.22, h: 114.93 };
   const font = size => '700 ' + (size * S) + 'px "FormB Bold", sans-serif';
+  const bodyFont = () => (TEXT.size * S) + 'px "FormB Regular", sans-serif';
 
   const cnicInput = $('fb-cnic'), nameInput = $('fb-name'), photoInput = $('fb-photo');
   const zoom = $('fb-zoom'), moveX = $('fb-x'), moveY = $('fb-y');
@@ -23,16 +28,35 @@
   const digits = () => cnicInput.value.replace(/\D/g, '').slice(0, 13);
   const cleanName = () => nameInput.value.trim().replace(/\s+/g, ' ').toUpperCase();
 
-  function nameSize(text) {
-    ctx.font = font(NAME.size);
-    const width = ctx.measureText(text).width / S;
-    return width > NAME.max ? NAME.size * NAME.max / width : NAME.size;
+  const widthOf = text => ctx.measureText(text).width / S;
+
+  function drawSentence(name) {
+    ctx.textAlign = 'left';
+    ctx.font = bodyFont();
+    const space = widthOf(' ');
+    let nameWidth = NAME.blank - space;
+    if (name) {
+      ctx.font = font(NAME.size);
+      nameWidth = widthOf(name);
+      ctx.fillText(name, NAME.x * S, NAME.y * S);
+    }
+    let x = NAME.x + nameWidth + space, y = NAME.y;
+    ctx.fillRect(NAME.x * S, (NAME.y + 0.74) * S, (x - NAME.x) * S, 0.75 * S);
+    ctx.font = bodyFont();
+    TAIL.forEach(word => {
+      const width = widthOf(word);
+      if (x + width > TEXT.right) { x = TEXT.left; y += TEXT.lineHeight; }
+      ctx.fillText(word, x * S, y * S);
+      x += width + space;
+    });
+    ctx.textAlign = 'center';
   }
   function nameProblem() {
     const name = cleanName();
     if (!name) return msg.nameEmpty;
     if (!/^[A-Z][A-Z .'-]+$/.test(name)) return msg.nameLetters;
-    if (nameSize(name) < NAME.min) return msg.nameLong;
+    ctx.font = font(NAME.size);
+    if (widthOf(name) > NAME.max) return msg.nameLong;
     return '';
   }
 
@@ -62,11 +86,13 @@
     ctx.font = font(CNIC.size);
     ctx.fillText(digits(), CNIC.x * S, CNIC.y * S);
     const name = cleanName();
-    if (name && !nameProblem()) {
-      ctx.font = font(nameSize(name));
-      ctx.fillText(name, NAME.x * S, NAME.y * S);
-    }
+    drawSentence(name && !nameProblem() ? name : '');
     if (photo) drawPhoto();
+    else {
+      ctx.strokeStyle = '#e6e6e6';
+      ctx.lineWidth = 0.8 * S;
+      ctx.strokeRect(PHOTO.x * S, PHOTO.y * S, PHOTO.w * S, PHOTO.h * S);
+    }
   }
 
   const isReady = () => Boolean(template && fontReady && photo && digits().length === 13 && !nameProblem());
@@ -182,6 +208,6 @@
   blank.onload = () => { template = blank; update(); };
   blank.onerror = () => { $('fb-status').textContent = msg.loadError; };
   blank.src = canvas.dataset.template;
-  document.fonts.load('700 20px "FormB Bold"').then(() => { fontReady = true; update(); },
+  Promise.all([document.fonts.load('700 20px "FormB Bold"'), document.fonts.load('20px "FormB Regular"')]).then(() => { fontReady = true; update(); },
     () => { fontReady = true; update(); });
 })();
