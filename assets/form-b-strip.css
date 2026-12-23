@@ -1,0 +1,6 @@
+.fb-strip{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:18px 0;padding:18px 20px}
+.fb-strip>div{flex:1 1 260px}
+.fb-strip h3{margin:6px 0 4px;font-size:1.15rem}
+.fb-strip p{margin:0}
+.fb-strip-tag{display:inline-block;background:#e0f0e6;color:#0f5132;border-radius:10px;padding:1px 10px;font-size:.8rem}
+@media(max-width:560px){.fb-strip>.btn{width:100%;text-align:center}}
