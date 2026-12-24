@@ -46,7 +46,7 @@ HOME = {
 
 
 def pair(html, lang):
-    """Home page only: put a Form F box beside the Form B box (stacked on phones)."""
+    """Home and calculators pages: put a Form F box beside the Form B box (stacked on phones)."""
     if 'class="fb-pair"' in html:
         return html
     start = html.index('<aside class="card fb-strip">')
@@ -59,13 +59,15 @@ def pair(html, lang):
 
 
 def patch(root, lang):
-    path = os.path.join(root, lang, "index.html")
-    with open(path, encoding="utf-8", newline="") as f:
-        old = f.read()
-    if pair(old, lang) != old:
-        with open(path, "w", encoding="utf-8", newline="") as f:
-            f.write(pair(old, lang))
-        print("boxed", lang, "home")
+    for box_page in ("", "calculators"):
+        path = os.path.join(root, lang, box_page, "index.html")
+        with open(path, encoding="utf-8", newline="") as f:
+            old = f.read()
+        new = pair(old, lang)
+        if new != old:
+            with open(path, "w", encoding="utf-8", newline="") as f:
+                f.write(new)
+            print("boxed", lang, box_page or "home")
     for page in PAGES:
         path = os.path.join(root, lang, page, "index.html")
         with open(path, encoding="utf-8", newline="") as f:
