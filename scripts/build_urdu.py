@@ -19,6 +19,7 @@ import re
 import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from form_b_link import strip as form_b_strip  # noqa: E402
+from form_f_link import pair as form_f_pair  # noqa: E402
 
 SITE = "https://www.dastak90807.com"
 UPDATED = "2026-11-25"
@@ -1937,7 +1938,7 @@ HOME_BODY = (
     f'<div class="home-category-grid">{CARDS_SVC}</div></section>'
     '<section class="wrap home-tools" id="citizen-tools"><p class="eyebrow">مفت فیس کیلکولیٹر</p><h2 id="fee-calculators">اپنی فیس کا اندازہ لگائیں</h2>'
     '<p class="sub">دستک 90807 ڈرائیونگ لائسنس کی تجدید، کار اور موٹر سائیکل کی ملکیت کی منتقلی اور ٹوکن ٹیکس کے مفت پنجاب فیس کیلکولیٹر دیتی ہے۔ ہر کیلکولیٹر اندازہ دکھاتا ہے جو آپ دستک 90807 کے واٹر مارک کے ساتھ PDF میں ڈاؤن لوڈ کر سکتے ہیں۔ یہ صرف اندازہ ہے، حتمی سرکاری فیس PSID چالان پر ہوتی ہے۔</p>'
-    f'<div class="home-category-grid">{CARDS_TOOLS}</div>' + form_b_strip('ur') + TOOL_LINKS + '</section>'
+    f'<div class="home-category-grid">{CARDS_TOOLS}</div>' + form_f_pair(form_b_strip('ur'), 'ur') + TOOL_LINKS + '</section>'
     '<section class="band process" id="how-it-works"><div class="wrap"><p class="eyebrow">طریقہ کار</p><h2>3 آسان قدموں میں اپلائی کریں</h2>'
     f'<p class="sub home-steps-sub">دستک 90807 کے ذریعے اپلائی کرنا تین قدموں میں ہوتا ہے: دستک ایپ، واٹس ایپ یا فون سے آغاز کریں، درخواست مکمل کر کے OTP سے تصدیق کریں، پھر جمع کروائیں اور محکمے کے مکمل کرنے تک اسٹیٹس اپ ڈیٹس لیتے رہیں۔ گوجرخان اور راولپنڈی میں گھر پر مدد دستیاب ہے۔</p><ol class="home-steps">{STEPS}</ol>'
     f'<div class="home-trust-strip">{trust_html}</div>'
@@ -2620,6 +2621,7 @@ if _unknown:
 
 
 from form_b_link import add as form_b_link  # noqa: E402
+from form_f_link import add as form_f_link  # noqa: E402
 
 
 def main(out_root=None):
@@ -2627,7 +2629,7 @@ def main(out_root=None):
         out_dir = os.path.join(out_root or ROOT, "ur", p["path"].strip("/"))
         os.makedirs(out_dir, exist_ok=True)
         with open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8") as f:
-            f.write(form_b_link(fix_bidi(page(p)), "ur", p["path"]))
+            f.write(form_f_link(form_b_link(fix_bidi(page(p)), "ur", p["path"]), "ur", p["path"]))
     print(f"Built {len(PAGES)} Urdu pages")
 
 

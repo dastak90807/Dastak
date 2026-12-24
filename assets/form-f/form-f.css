@@ -1,0 +1,48 @@
+/* Liberation Serif subset, SIL Open Font License 1.1: see /assets/form-f/LICENSES.txt */
+@font-face{font-family:"FFSerif";font-weight:400;src:url("/assets/form-f/LiberationSerif-Regular.ttf") format("truetype");font-display:swap}
+@font-face{font-family:"FFSerif";font-weight:700;src:url("/assets/form-f/LiberationSerif-Bold.ttf") format("truetype");font-display:swap}
+.fft .ff-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px;align-items:start;padding-top:28px;padding-bottom:12px}
+.fft .ff-panel{background:#fff;border:1px solid var(--bd);border-radius:14px;padding:16px;scroll-margin-top:90px}
+.fft .ff-group{border:1px solid var(--bd);border-radius:10px;padding:10px 12px;margin:0 0 12px}
+.fft .ff-group summary{font-weight:700;color:var(--dg);cursor:pointer}
+.fft label{display:block;font-weight:700;font-size:15px;color:var(--dg);margin:12px 0 4px}
+.fft input,.fft textarea{box-sizing:border-box;width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1px solid #b7cfc0;border-radius:10px;background:#fff;color:var(--ink)}
+.fft .ff-up{text-transform:uppercase}
+.fft .ff-hint{font-size:14px;color:var(--mut);margin:6px 0 0}
+.fft .ff-check{border:2px solid #a3241b;background:#fff6f6;border-radius:10px;padding:12px;margin:12px 0;font-size:15px;word-break:break-word}
+.fft .ff-check b{color:#a3241b}.fft .ff-check bdi{font-weight:700;color:var(--ink)}
+.fft .ff-warn{color:#a3241b;font-weight:700;font-size:14px}.fft .ff-warn:empty{display:none}
+.fft .ff-inapp{background:#fff7df;border:1px solid #e3b341;border-radius:8px;padding:10px 12px;font-size:.95rem}
+.fft .ff-actions{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0}
+.fft .ff-actions button{cursor:pointer;font:inherit;font-weight:700}
+.fft .ff-actions button:disabled{opacity:.5;cursor:wait}
+.fft .ff-trust{background:var(--mint);border-radius:10px;padding:12px 14px;font-size:14px;margin:14px 0 0}
+.fft .ff-view{position:sticky;top:90px;scroll-margin-top:90px;margin:0}
+.ff-sheet{position:relative;width:100%;aspect-ratio:595.304/841.89;background:#fff;box-shadow:0 8px 24px rgba(0,0,0,.08);direction:ltr}
+.fft .ff-sheet{border:1px solid var(--bd)}
+.ff-sheet img,.ff-sheet svg{position:absolute;inset:0;width:100%;height:100%;max-width:none}
+.ff-sheet svg text{font-family:FFSerif,"Times New Roman",serif!important;fill:#000;letter-spacing:normal!important}
+.fft .ff-jump{display:none}
+.fft .ff-help{background:var(--mint);border-radius:12px;padding:16px;margin:8px auto 20px}
+.fft .ff-help p{margin:0 0 10px;font-weight:700}
+.fft .ff-text{max-width:860px;padding-bottom:36px}
+.fft .ff-text h2{font-size:clamp(21px,2.3vw,26px);margin:30px 0 10px}
+.fft .ff-text h3{color:var(--dg);margin:18px 0 6px}
+.fft .ff-text p,.fft .ff-text li{line-height:1.7}
+.fft .ff-cta{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+.fft .ff-crumbs{font-size:14px;margin-bottom:10px}
+.fft .ff-ltr{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+.fft .ff-banner{margin:1rem 0}.fft .ff-banner img{display:block;width:100%;height:auto;border-radius:12px}
+#ff-print{display:none}
+@media (max-width:860px){
+  .fft .ff-grid{grid-template-columns:minmax(0,1fr)}
+  .fft .ff-view{position:static}
+  .fft .ff-jump{display:block;position:fixed;inset-inline-start:12px;bottom:84px;z-index:40;font:inherit;font-weight:700;background:#fff;color:var(--dg);border:2px solid var(--dg);border-radius:999px;padding:10px 16px;box-shadow:0 4px 12px rgba(0,0,0,.2);cursor:pointer}
+}
+@media print{
+  @page{size:A4;margin:0}
+  html,body{margin:0!important;padding:0!important;background:#fff!important;min-height:0!important;width:210mm;height:auto!important}
+  body>*:not(#ff-print){display:none!important}
+  #ff-print{display:block!important}
+  #ff-print .ff-sheet{width:210mm;height:296.5mm;aspect-ratio:auto;box-shadow:none;overflow:hidden}
+}

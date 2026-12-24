@@ -16,3 +16,12 @@ html[dir="rtl"] .fb-strip::after{right:auto;left:220px}
 .fb-strip:hover::before{opacity:1;transform:scale(1)}
 .fb-strip:hover::after{opacity:.95}}
 @media(max-width:560px){.fb-strip>.btn{width:100%;text-align:center}}
+
+.fb-pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:18px 0}
+.fb-pair>.fb-strip{margin:0;flex-direction:column;align-items:flex-start;flex-wrap:nowrap}
+.fb-pair>.fb-strip>div{flex:0 0 auto;padding-inline-end:0}
+.fb-pair>.fb-strip>.btn{margin-top:auto}
+.fb-pair>.fb-strip::after,html[dir="rtl"] .fb-pair>.fb-strip::after{top:auto;margin-top:0;bottom:18px}
+.fb-pair>.fb-strip::after{right:20px}
+html[dir="rtl"] .fb-pair>.fb-strip::after{right:auto;left:20px}
+@media(max-width:700px){.fb-pair{grid-template-columns:1fr}}

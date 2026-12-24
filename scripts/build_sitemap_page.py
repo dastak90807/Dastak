@@ -19,7 +19,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://www.dastak90807.com"
-MODIFIED = "2026-12-12"
+MODIFIED = "2026-12-24"
 
 TEXT = {
     "en": {
@@ -50,7 +50,7 @@ TEXT = {
     },
 }
 
-MAIN = ["services", "how-it-works", "document-checklist", "citizen-tools", "downloads", "about", "reviews", "faqs", "contact"]
+MAIN = ["services", "how-it-works", "document-checklist", "citizen-tools", "citizen-tools/driving-license-form-b", "citizen-tools/vehicle-registration-form-f", "downloads", "about", "reviews", "faqs", "contact"]
 AREAS = ["gujar-khan", "rawalpindi"]
 POLICIES = ["privacy", "terms", "disclaimer"]
 
@@ -118,7 +118,8 @@ def build(lang):
     sections = []
 
     def name_for(slug):
-        return names["/%s/%s/" % (lang, slug)]
+        url = "/%s/%s/" % (lang, slug)
+        return names[url] if url in names else page_title(lang, url)
 
     sections.append((t["main"], [("/%s/" % lang, t["home"])] + [("/%s/%s/" % (lang, s), name_for(s)) for s in MAIN]))
 

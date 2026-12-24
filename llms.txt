@@ -21,6 +21,7 @@ Doorstep facilitation in Gujar Khan, Rawalpindi, Kallar Syedan, Kahuta, Mandra, 
 - [Punjab Motorcycle Registration & Transfer Fee Calculator](https://www.dastak90807.com/en/calculators/tools/punjab-bike-registration-transfer-fee-calculator): estimated motorcycle and e-bike registration, ownership transfer and lifetime token tax by model year; smart card and number plate shown as government charges; optional PKR 950 Dastak fee shown separately; new registration only in Gujar Khan and Rawalpindi
 - [Downloads](https://www.dastak90807.com/en/downloads/): official form resources
 - [Medical Form B tool](https://www.dastak90807.com/en/citizen-tools/driving-license-form-b/): add CNIC, name and photo to the driving license medical form on your own device, then print
+- [Form F tool](https://www.dastak90807.com/en/citizen-tools/vehicle-registration-form-f/): fill the Punjab vehicle registration Form F on your own device, then download or print
 - [Local document guides](https://www.dastak90807.com/en/guides/): practical, sourced application guides
 - [Driving License Application Rejected in Punjab: Reasons](https://www.dastak90807.com/en/guides/driving-license-application-rejected-punjab/): common reasons Punjab driving license renewal and duplicate applications are rejected (photo rules, 500 KB upload limit, license number format, documents, medical Form B) and how to fix them
 - [How to Track Your Driving License in Punjab (DLIMS & Pakistan Post)](https://www.dastak90807.com/en/guides/how-to-track-driving-license-in-punjab/)
@@ -142,6 +143,7 @@ Urdu pages mirror the English URLs under /ur/ (same slugs). Fees on Urdu pages f
 - [پنجاب کی خدمات کے لیے دستاویزات کی چیک لسٹ](https://www.dastak90807.com/ur/document-checklist/)
 - [پنجاب کے درخواست فارمز (PDF)](https://www.dastak90807.com/ur/downloads/)
 - [ڈرائیونگ لائسنس میڈیکل فارم بی آن لائن بھریں](https://www.dastak90807.com/ur/citizen-tools/driving-license-form-b/)
+- [فارم ایف آن لائن بھریں: گاڑی رجسٹریشن](https://www.dastak90807.com/ur/citizen-tools/vehicle-registration-form-f/)
 - [طریقہ کار](https://www.dastak90807.com/ur/how-it-works/)
 - [کسٹمر ریویوز](https://www.dastak90807.com/ur/reviews/)
 - [محمد عثمان، گوجرخان میں آپ کے مریم کی دستک فیسیلیٹیٹر](https://www.dastak90807.com/ur/about/)
