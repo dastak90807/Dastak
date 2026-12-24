@@ -39,7 +39,33 @@ def add(html, lang, page):
     return html[:found.end()] + '\n<p class="%s">%s</p>' % (cls, text) + html[found.end():]
 
 
+HOME = {
+    "en": ("Free", "Vehicle Registration Form F", "Type your details, then download or print on A4. For first registration of a car or motorcycle.", "Fill Form F", "&#8599;"),
+    "ur": ("مفت", "گاڑی رجسٹریشن فارم ایف", "اپنی معلومات لکھیں، پھر ڈاؤن لوڈ کریں یا A4 پر پرنٹ کریں۔ کار یا موٹر سائیکل کی پہلی رجسٹریشن کے لیے۔", "فارم ایف بھریں", "&#8598;"),
+}
+
+
+def pair(html, lang):
+    """Home page only: put a Form F box beside the Form B box (stacked on phones)."""
+    if 'class="fb-pair"' in html:
+        return html
+    start = html.index('<aside class="card fb-strip">')
+    end = html.index("</aside>", start) + len("</aside>")
+    tag, title, text, button, arrow = HOME[lang]
+    box = ('<aside class="card fb-strip"><div><span class="fb-strip-tag">%s</span><h3>%s</h3><p>%s</p></div>'
+           '<a class="btn y" href="%s">%s %s</a></aside>') % (tag, title, text, url(lang), button, arrow)
+    html = html[:start] + '<div class="fb-pair">' + html[start:end] + box + "</div>" + html[end:]
+    return html.replace("form-b-strip.css?v=2", "form-b-strip.css?v=3")
+
+
 def patch(root, lang):
+    path = os.path.join(root, lang, "index.html")
+    with open(path, encoding="utf-8", newline="") as f:
+        old = f.read()
+    if pair(old, lang) != old:
+        with open(path, "w", encoding="utf-8", newline="") as f:
+            f.write(pair(old, lang))
+        print("boxed", lang, "home")
     for page in PAGES:
         path = os.path.join(root, lang, page, "index.html")
         with open(path, encoding="utf-8", newline="") as f:
