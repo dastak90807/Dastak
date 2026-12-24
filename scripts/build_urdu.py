@@ -2620,6 +2620,7 @@ if _unknown:
 
 
 from form_b_link import add as form_b_link  # noqa: E402
+from form_f_link import add as form_f_link  # noqa: E402
 
 
 def main(out_root=None):
@@ -2627,7 +2628,7 @@ def main(out_root=None):
         out_dir = os.path.join(out_root or ROOT, "ur", p["path"].strip("/"))
         os.makedirs(out_dir, exist_ok=True)
         with open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8") as f:
-            f.write(form_b_link(fix_bidi(page(p)), "ur", p["path"]))
+            f.write(form_f_link(form_b_link(fix_bidi(page(p)), "ur", p["path"]), "ur", p["path"]))
     print(f"Built {len(PAGES)} Urdu pages")
 
 
