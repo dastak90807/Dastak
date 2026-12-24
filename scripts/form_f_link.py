@@ -55,7 +55,7 @@ def pair(html, lang):
     box = ('<aside class="card fb-strip"><div><span class="fb-strip-tag">%s</span><h3>%s</h3><p>%s</p></div>'
            '<a class="btn y" href="%s">%s %s</a></aside>') % (tag, title, text, url(lang), button, arrow)
     html = html[:start] + '<div class="fb-pair">' + html[start:end] + box + "</div>" + html[end:]
-    return html.replace("form-b-strip.css?v=2", "form-b-strip.css?v=3")
+    return html.replace("form-b-strip.css?v=2", "form-b-strip.css?v=4")
 
 
 def patch(root, lang):

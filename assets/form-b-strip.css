@@ -25,3 +25,7 @@ html[dir="rtl"] .fb-strip::after{right:auto;left:220px}
 .fb-pair>.fb-strip::after{right:20px}
 html[dir="rtl"] .fb-pair>.fb-strip::after{right:auto;left:20px}
 @media(max-width:700px){.fb-pair{grid-template-columns:1fr}}
+@media(hover:hover) and (pointer:fine) and (min-width:900px){
+.fb-pair>.fb-strip::before{right:-135px;top:-125px;width:340px;height:340px}
+.fb-pair>.fb-strip::after,html[dir="rtl"] .fb-pair>.fb-strip::after{top:50px;bottom:auto;width:92px;height:32px}
+html[dir="rtl"] .fb-pair>.fb-strip::before{right:auto;left:-135px}}
