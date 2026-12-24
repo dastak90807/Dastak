@@ -112,7 +112,7 @@ const ok=()=>{const b=layout().bad;return !b.length||confirm(b.join('\n')+'\n\n'
 dl.onclick=async()=>{
   if(!ok())return;dl.disabled=true;
   try{const data=await makePDF(),u=URL.createObjectURL(new Blob([data],{type:'application/pdf'})),a=el('a');a.href=u;
-    const n=clean($('name').value).trim().replace(/[^A-Z0-9]+/g,'_').replace(/^_|_$/g,'');a.download='Form_F'+(n?'_'+n:'')+'.pdf';
+    const n=clean($('name').value).trim().replace(/[^A-Z0-9]+/g,'_').replace(/^_|_$/g,'');a.download='Form-F'+(n?'-'+n:'')+'-Dastak-90807.pdf';
     document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000);
   }catch(e){alert(M.pdfError)}
   dl.disabled=false;
