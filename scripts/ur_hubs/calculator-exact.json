@@ -1,0 +1,148 @@
+{
+ "punjab-driving-license-fee-calculator": [
+  [
+   "    .nw, .ltr { white-space: nowrap; }\n",
+   "    .nw, .ltr { white-space: nowrap; } .ltr { direction: ltr; unicode-bidi: isolate; }\n"
+  ],
+  [
+   "              <span class=\"field-num\">4.</span> License Expiry Date\n            </label>\n",
+   "              <span class=\"field-num\">4.</span> <span lang=\"ur\">میعاد ختم ہونے کی تاریخ</span> </label>\n"
+  ],
+  [
+   "            <span id=\"expiryDisplayText\" style=\"color:#64748b; font-weight:500;\">Select the expiry date on your card (DD-MM-YYYY), even if it has not expired</span>\n",
+   "            <span id=\"expiryDisplayText\" style=\"color:#64748b; font-weight:500;\">اپنے کارڈ پر لکھی میعاد ختم ہونے کی تاریخ منتخب کریں (دن-مہینہ-سال)، چاہے میعاد ابھی باقی ہو</span>\n"
+  ],
+  [
+   "          <p style=\"margin:8px 2px 0; font-size:13px; color:#475569;\">Don't know your expiry date? <a href=\"https://wa.me/923455583530\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color:#146336; font-weight:800; text-decoration:underline;\">Ask us on WhatsApp</a></p>\n",
+   "          <p style=\"margin:8px 2px 0; font-size:13px; color:#475569;\">میعاد ختم ہونے کی تاریخ معلوم نہیں؟ <a href=\"https://wa.me/923455583530\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color:#146336; font-weight:800; text-decoration:underline;\">واٹس ایپ پر پوچھیں</a></p>\n"
+  ],
+  [
+   "            <input type=\"checkbox\" id=\"licensePossession\" onchange=\"calculateAll()\" style=\"width:24px; height:24px; accent-color:#146336; flex:none;\" aria-label=\"My old license card is lost, adds Rs 200\">\n            <span>My old license card is lost <span style=\"white-space:nowrap;\">(+Rs.&nbsp;200)</span></span>\n",
+   "            <input type=\"checkbox\" id=\"licensePossession\" onchange=\"calculateAll()\" style=\"width:24px; height:24px; accent-color:#146336; flex:none;\" aria-label=\"میرا پرانا لائسنس کارڈ گم ہو گیا ہے، 200 روپے اضافی\">\n            <span>میرا پرانا لائسنس کارڈ گم ہو گیا ہے <span style=\"white-space:nowrap;\">(+200&nbsp;روپے)</span></span>\n"
+  ],
+  [
+   "      <p id=\"needExpiryMsg\" class=\"hidden\" role=\"status\" style=\"margin:0 0 12px; font-size:15px; font-weight:800; color:#991b1b;\">Select the expiry date on your card to see your fee.</p>\n",
+   "      <p id=\"needExpiryMsg\" class=\"hidden\" role=\"status\" style=\"margin:0 0 12px; font-size:15px; font-weight:800; color:#991b1b;\">اپنی فیس دیکھنے کے لیے کارڈ پر لکھی میعاد ختم ہونے کی تاریخ منتخب کریں۔</p>\n"
+  ],
+  [
+   "        <p id=\"sumPayChargeNote\" style=\"margin:6px 2px 0; font-size:12.5px; line-height:1.5; font-weight:700; color:#78350f;\">Your bank or payment app may also charge about Rs 15 when you pay the PSID.</p>\n",
+   "        <p id=\"sumPayChargeNote\" style=\"margin:6px 2px 0; font-size:12.5px; line-height:1.5; font-weight:700; color:#78350f;\">PSID کی ادائیگی پر آپ کا بینک یا پیمنٹ ایپ تقریباً 15 روپے سروس چارجز بھی لے سکتی ہے۔</p>\n"
+  ],
+  [
+   "        <p style=\"margin:6px 0 2px; font-size:12px; line-height:1.5; color:#475569;\">Card expires more than 1 year from now? Renewal is not open yet. For a lost or damaged card, choose <strong>Duplicate License</strong>.</p>\n",
+   "        <p lang=\"ur\" dir=\"rtl\" style=\"margin:6px 0 2px; font-size:13px; line-height:2; color:#475569;\">کارڈ کی میعاد آج سے ایک سال سے زیادہ باقی ہے؟ ابھی تجدید نہیں ہو سکتی۔ کارڈ گم یا خراب ہو تو <strong>ڈپلیکیٹ لائسنس</strong> منتخب کریں۔</p>\n"
+  ],
+  [
+   "        textSpan.innerText = \"Select the expiry date on your card (DD-MM-YYYY), even if it has not expired\";\n",
+   "        textSpan.innerText = \"اپنے کارڈ پر لکھی میعاد ختم ہونے کی تاریخ منتخب کریں (دن-مہینہ-سال)، چاہے میعاد ابھی باقی ہو\";\n"
+  ],
+  [
+   "          ? \"Your license is valid for more than 1 year, so renewal is not open yet. Lost or damaged card? Choose Duplicate License.\"\n          : \"Select the expiry date on your card to see your fee.\");\n",
+   "          ? \"آپ کے لائسنس کی میعاد ایک سال سے زیادہ باقی ہے، اس لیے ابھی تجدید نہیں ہو سکتی۔ کارڈ گم یا خراب ہے؟ ڈپلیکیٹ لائسنس منتخب کریں۔\"\n          : \"اپنی فیس دیکھنے کے لیے کارڈ پر لکھی میعاد ختم ہونے کی تاریخ منتخب کریں۔\");\n"
+  ]
+ ],
+ "punjab-car-token-tax-transfer-fee-calculator": [
+  [
+   "    .nw, .ltr { white-space: nowrap; }\n",
+   "    .nw, .ltr { white-space: nowrap; } .ltr { direction: ltr; unicode-bidi: isolate; }\n"
+  ],
+  [
+   "          <input type=\"number\" inputmode=\"numeric\" id=\"engineCc\" class=\"form-input\" min=\"600\" max=\"6000\" step=\"1\" placeholder=\"e.g. 1300\" oninput=\"onServiceTypeChange()\" aria-label=\"Engine capacity in cc of the car or jeep\" aria-describedby=\"engineBandHelp\">\n          <p id=\"engineBandHelp\" class=\"field-help\">Type the engine size from the registration book, between 600 and 6000 cc. Examples: Cultus 1000, Swift 1200, Yaris 1300, Civic 1500, Corolla 1600, Sportage 2000, Fortuner 2700.</p>\n",
+   "          <input type=\"number\" inputmode=\"numeric\" id=\"engineCc\" class=\"form-input\" min=\"600\" max=\"6000\" step=\"1\" placeholder=\"مثلاً 1300\" oninput=\"onServiceTypeChange()\" aria-label=\"کار یا جیپ کے انجن کی طاقت CC میں\" aria-describedby=\"engineBandHelp\">\n          <p id=\"engineBandHelp\" class=\"field-help\">رجسٹریشن بک کے مطابق انجن کی طاقت 600 سے 6000 cc کے درمیان لکھیں۔ مثالیں: Cultus 1000، Swift 1200، Yaris 1300، Civic 1500، Corolla 1600، Sportage 2000، Fortuner 2700۔</p>\n"
+  ],
+  [
+   "            <span class=\"field-num\">4.</span> Original Factory Invoice Value (PKR) (optional)\n          </label>\n",
+   "            <span class=\"field-num\">4.</span> فیکٹری کی اصل انوائس قیمت (PKR) (اختیاری)‏ </label>\n"
+  ],
+  [
+   "          <p id=\"invoiceLowWarn\" class=\"field-warn hidden\" role=\"alert\">This invoice amount looks very small. Please type the full amount, for example 4500000.</p>\n",
+   "          <p id=\"invoiceLowWarn\" class=\"field-warn hidden\" role=\"alert\">انوائس کی رقم بہت کم لگ رہی ہے۔ براہِ کرم پوری رقم لکھیں، مثلاً 4500000۔</p>\n"
+  ],
+  [
+   "            <span style=\"color:#475569;\"><span lang=\"ur\">سمارٹ کارڈ فیس</span>:</span>\n",
+   "            <span style=\"color:#475569;\"><span lang=\"ur\">سمارٹ کارڈ فیس</span> (Automated Registration Card Fee):</span>\n"
+  ],
+  [
+   "            <span style=\"color:#475569;\"><span lang=\"ur\">نمبر پلیٹس</span>:</span>\n",
+   "            <span style=\"color:#475569;\"><span lang=\"ur\">نمبر پلیٹس</span> (Additional Reg Mark Fee):</span>\n"
+  ],
+  [
+   "        <p id=\"sumPayChargeNote\" style=\"margin:6px 2px 0; font-size:12.5px; line-height:1.5; font-weight:700; color:#78350f;\">Your bank or payment app may also charge about Rs 15 when you pay the PSID.</p>\n",
+   "        <p id=\"sumPayChargeNote\" style=\"margin:6px 2px 0; font-size:12.5px; line-height:1.5; font-weight:700; color:#78350f;\">PSID کی ادائیگی پر آپ کا بینک یا پیمنٹ ایپ تقریباً 15 روپے سروس چارجز بھی لے سکتی ہے۔</p>\n"
+  ],
+  [
+   "              <div id=\"tblCol3Header\">Reg. Card Fee</div>\n              <div id=\"tblCol4Header\">Reg Mark Fee</div>\n",
+   "              <div id=\"tblCol3Header\">سمارٹ کارڈ (Reg. Card Fee)</div>\n              <div id=\"tblCol4Header\">نمبر پلیٹس (Reg Mark Fee)</div>\n"
+  ],
+  [
+   "          <p class=\"field-help\" style=\"margin:0 0 10px;\">Estimate only. Government charges follow the official Excise and FBR schedule; the final amount is the PSID issued at submission.</p>\n",
+   "          <p class=\"field-help\" style=\"margin:0 0 10px;\">یہ صرف تخمینہ ہے۔ سرکاری چارجز ایکسائز اور FBR کے شیڈول کے مطابق ہیں؛ حتمی رقم جمع کراتے وقت جاری ہونے والا PSID ہوگا۔</p>\n"
+  ],
+  [
+   "            `<button type=\"button\" onclick=\"selectEngineCategory('${k}')\" aria-pressed=\"${isSelected}\" aria-label=\"${item.short}${(mode === \"token\" && item.isLifetime) ? \" Lifetime\" : \"\"}: selected total ${fmtRs(selTotal)}\" class=\"my-row${isSelected ? \" active\" : \"\"}\">` +\n              `<span class=\"yr\">${item.short}${(mode === \"token\" && item.isLifetime) ? '<small class=\"life-tag\">Lifetime</small>' : \"\"}</span>` +\n",
+   "            `<button type=\"button\" onclick=\"selectEngineCategory('${k}')\" aria-pressed=\"${isSelected}\" aria-label=\"${item.short}${(mode === \"token\" && item.isLifetime) ? \" لائف ٹائم\" : \"\"}: selected total ${fmtRs(selTotal)}\" class=\"my-row${isSelected ? \" active\" : \"\"}\">` +\n              `<span class=\"yr\">${item.short}${(mode === \"token\" && item.isLifetime) ? '<small class=\"life-tag\">لائف ٹائم</small>' : \"\"}</span>` +\n"
+  ]
+ ],
+ "punjab-bike-registration-transfer-fee-calculator": [
+  [
+   "    .nw, .ltr { white-space: nowrap; }\n",
+   "    .nw, .ltr { white-space: nowrap; } .ltr { direction: ltr; unicode-bidi: isolate; }\n"
+  ],
+  [
+   "            <option value=\"\" selected>-- سروس کی قسم منتخب کریں --</option>\n            <option value=\"transfer\">Ownership Transfer (ٹرانسفر)</option>\n            <option value=\"registration\">New Registration (رجسٹریشن)</option>\n",
+   "            <option value=\"\" selected>-- سروس منتخب کریں --</option>\n            <option value=\"transfer\">ملکیت کی منتقلی (ٹرانسفر)‏</option>\n            <option value=\"registration\">نئی رجسٹریشن</option>\n"
+  ],
+  [
+   "            <option value=\"up_to_70\">Up to 70cc (CD 70, Dream 70)</option>\n            <option value=\"71_100\">71cc to 100cc (CD 100, Pridor)</option>\n",
+   "            <option value=\"up_to_70\">70cc تک (CD 70, Dream 70)‏</option>\n            <option value=\"71_100\">71cc سے 100cc (CD 100, Pridor)‏</option>\n"
+  ],
+  [
+   "            <option value=\"above_150\">Above 150cc (2% of invoice value)</option>\n            <option value=\"ev_bike\">Electric Motorcycle (EV Bike)</option>\n",
+   "            <option value=\"above_150\">150cc سے زیادہ (انوائس قیمت کا 2%)‏</option>\n            <option value=\"ev_bike\">الیکٹرک موٹر سائیکل (EV بائیک)‏</option>\n"
+  ],
+  [
+   "          <label for=\"customInvoicePrice\" class=\"field-label\">\n            4. Invoice Price (PKR) — 2% Calc (needed above 150cc)\n          </label>\n          <input type=\"number\" inputmode=\"numeric\" id=\"customInvoicePrice\" aria-label=\"Invoice Price in PKR for 2 percent registration fee\" min=\"0\" step=\"1000\" oninput=\"calculateBikeFees()\" aria-describedby=\"invoiceHelp\" placeholder=\"عام کیٹیگری ریٹ کے لیے خالی چھوڑ دیں\" class=\"form-input\" />\n",
+   "          <label for=\"customInvoicePrice\" class=\"field-label\"> 4. انوائس قیمت (PKR) — 2% حساب (150cc سے اوپر ضروری) </label>\n          <input type=\"number\" inputmode=\"numeric\" id=\"customInvoicePrice\" aria-label=\"1 فیصد حساب کے لیے انوائس قیمت PKR میں، اختیاری\" min=\"0\" step=\"1000\" oninput=\"calculateBikeFees()\" aria-describedby=\"invoiceHelp\" placeholder=\"عام کیٹیگری ریٹ کے لیے خالی چھوڑ دیں\" class=\"form-input\" />\n"
+  ],
+  [
+   "          <p id=\"invoiceHelp\" class=\"field-help\">Motorcycles above 150cc pay 2% of the showroom invoice price as registration fee. Enter the invoice price for the exact amount.</p>\n",
+   "          <p id=\"invoiceHelp\" class=\"field-help\">150cc سے زیادہ موٹر سائیکل کی رجسٹریشن فیس شوروم انوائس قیمت کا 2% ہے۔ درست رقم کے لیے انوائس قیمت لکھیں۔</p>\n"
+  ],
+  [
+   "            <option value=\"on_time\" selected>Within 30 Days (No Fine)</option>\n            <option value=\"late_30\">After 30 Days (+Rs. 500)</option>\n",
+   "            <option value=\"on_time\" selected>30 دن کے اندر (جرمانہ نہیں)‏</option>\n            <option value=\"late_30\">30 دن کے بعد (+Rs. 500)‏</option>\n"
+  ],
+  [
+   "            <span style=\"color:#475569;\">Electric Vehicle Discount Reg Fee:</span>\n",
+   "            <span style=\"color:#475569;\"><span lang=\"ur\">الیکٹرک گاڑی رعایت</span> (Electric Vehicle Discount Reg Fee):</span>\n"
+  ],
+  [
+   "            <span style=\"color:#475569;\"><span lang=\"ur\">سمارٹ کارڈ فیس</span>:</span>\n",
+   "            <span style=\"color:#475569;\"><span lang=\"ur\">سمارٹ کارڈ فیس</span> (Automated Registration Card Fee):</span>\n"
+  ],
+  [
+   "            <span style=\"color:#475569;\"><span lang=\"ur\">نمبر پلیٹ</span>:</span>\n",
+   "            <span style=\"color:#475569;\"><span lang=\"ur\">نمبر پلیٹ</span> (Additional Reg Mark Fee):</span>\n"
+  ],
+  [
+   "            <span style=\"font-weight:600;\">Late Registration Fee (&gt;30 Days):</span>\n",
+   "            <span style=\"font-weight:600;\">تاخیر سے رجسٹریشن فیس (Late Registration Fee، &gt;30 دن):</span>\n"
+  ],
+  [
+   "        <p id=\"sumPayChargeNote\" style=\"margin:6px 2px 0; font-size:12.5px; line-height:1.5; font-weight:700; color:#78350f;\">Your bank or payment app may also charge about Rs 15 when you pay the PSID.</p>\n",
+   "        <p id=\"sumPayChargeNote\" style=\"margin:6px 2px 0; font-size:12.5px; line-height:1.5; font-weight:700; color:#78350f;\">PSID کی ادائیگی پر آپ کا بینک یا پیمنٹ ایپ تقریباً 15 روپے سروس چارجز بھی لے سکتی ہے۔</p>\n"
+  ],
+  [
+   "              <div>Reg. Card Fee</div>\n              <div>Reg Mark Fee</div>\n              <div>Life Time Token</div>\n",
+   "              <div>سمارٹ کارڈ (Reg. Card Fee)</div>\n              <div>نمبر پلیٹ (Reg Mark Fee)</div>\n              <div>لائف ٹائم ٹوکن</div>\n"
+  ],
+  [
+   "          <p class=\"field-help\" style=\"margin:0 0 10px;\">Estimate only. Government charges follow the official Excise schedule; the final amount is the PSID issued at submission.</p>\n",
+   "          <p class=\"field-help\" style=\"margin:0 0 10px;\">یہ صرف تخمینہ ہے۔ سرکاری چارجز ایکسائز کے شیڈول کے مطابق ہیں؛ حتمی رقم جمع کراتے وقت جاری ہونے والا PSID ہوگا۔</p>\n"
+  ],
+  [
+   "              <div style=\"text-align:left; padding-left:4px;\">ماڈل سال</div>\n              <div>Life Time Token</div>\n              <div>سرکاری فیس</div>\n",
+   "              <div style=\"text-align:left; padding-left:4px;\">ماڈل سال</div>\n              <div>لائف ٹائم ٹوکن</div>\n              <div>سرکاری فیس</div>\n"
+  ]
+ ]
+}
