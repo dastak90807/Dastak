@@ -1411,9 +1411,9 @@
           <label for="serviceType" class="field-label"> 1. سروس کی قسم منتخب کریں <span class="req-star">*</span>
           </label>
           <select id="serviceType" onchange="onServiceTypeChange()" class="form-select" aria-label="سروس کی قسم منتخب کریں: موٹر سائیکل کی ملکیت کی منتقلی یا نئی موٹر سائیکل رجسٹریشن">
-            <option value="" selected>-- سروس کی قسم منتخب کریں --</option>
-            <option value="transfer">موٹر سائیکل کی ملکیت کی منتقلی</option>
-            <option value="registration">نئی موٹر سائیکل رجسٹریشن</option>
+            <option value="" selected>-- سروس منتخب کریں --</option>
+            <option value="transfer">ملکیت کی منتقلی (ٹرانسفر)‏</option>
+            <option value="registration">نئی رجسٹریشن</option>
           </select>
         </div>
 
@@ -1461,8 +1461,8 @@
         <div id="invoiceDelayWrapper" class="hidden">
           <label for="invoiceDelay" class="field-label"> 5. ڈیلر انوائس کی تاریخ </label>
           <select id="invoiceDelay" onchange="calculateBikeFees()" class="form-select" aria-label="ڈیلر انوائس کی تاریخ: 30 دن کے اندر، یا 30 دن کے بعد تاخیر کے جرمانے کے ساتھ">
-            <option value="on_time" selected>انوائس کے 30 دن کے اندر (کوئی جرمانہ نہیں — Rs. 0)‏</option>
-            <option value="late_30">انوائس کے 30 دن کے بعد (+Rs. 500 تاخیر کا جرمانہ)‏</option>
+            <option value="on_time" selected>30 دن کے اندر (جرمانہ نہیں)‏</option>
+            <option value="late_30">30 دن کے بعد (+Rs. 500)‏</option>
           </select>
         </div>
 
@@ -2045,6 +2045,18 @@
         if (btn) btn.setAttribute("aria-expanded", nowHidden ? "false" : "true");
       }
 
+      // Number only the fields that are on screen (field 4 shows only above 150cc)
+      function renumberFields() {
+        let n = 1;
+        ["serviceType", "engineCategory", "modelYear", "customInvoicePrice", "invoiceDelay", "taxStatus"].forEach((id) => {
+          const label = document.querySelector('label[for="' + id + '"]');
+          if (!label || label.parentElement.classList.contains("hidden")) return;
+          const node = label.firstChild;
+          node.textContent = node.textContent.replace(/\d+\./, n + ".");
+          n++;
+        });
+      }
+
       function onServiceTypeChange() {
         const mode = $("serviceType").value;
         const customInvWrapper = $("customInvoiceWrapper");
@@ -2064,6 +2076,7 @@
           taxWrapper.classList.add("hidden");
         }
 
+        renumberFields();
         calculateBikeFees();
       }
 

@@ -1453,8 +1453,8 @@
           </label>
           <select id="serviceType" onchange="onServiceTypeChange()" class="form-select" aria-label="Select Service Type: motorcycle transfer of ownership or new motorcycle registration">
             <option value="" selected>-- Select Service Type --</option>
-            <option value="transfer">Transfer of Ownership (موٹر سائیکل ٹرانسفر آف اونرشپ)</option>
-            <option value="registration">New Motorcycle Registration (نئی موٹر سائیکل رجسٹریشن)</option>
+            <option value="transfer">Ownership Transfer (ٹرانسفر)</option>
+            <option value="registration">New Registration (رجسٹریشن)</option>
           </select>
         </div>
 
@@ -1508,8 +1508,8 @@
             5. Dealer Invoice Date Status
           </label>
           <select id="invoiceDelay" onchange="calculateBikeFees()" class="form-select" aria-label="Dealer Invoice Date Status: within 30 days or beyond 30 days with late fine">
-            <option value="on_time" selected>Within 30 Days of Invoice (No Fine — Rs. 0)</option>
-            <option value="late_30">Beyond 30 Days of Invoice (+Rs. 500 Late Fine)</option>
+            <option value="on_time" selected>Within 30 Days (No Fine)</option>
+            <option value="late_30">After 30 Days (+Rs. 500)</option>
           </select>
         </div>
 
@@ -2108,6 +2108,18 @@
         if (btn) btn.setAttribute("aria-expanded", nowHidden ? "false" : "true");
       }
 
+      // Number only the fields that are on screen (field 4 shows only above 150cc)
+      function renumberFields() {
+        let n = 1;
+        ["serviceType", "engineCategory", "modelYear", "customInvoicePrice", "invoiceDelay", "taxStatus"].forEach((id) => {
+          const label = document.querySelector('label[for="' + id + '"]');
+          if (!label || label.parentElement.classList.contains("hidden")) return;
+          const node = label.firstChild;
+          node.textContent = node.textContent.replace(/\d+\./, n + ".");
+          n++;
+        });
+      }
+
       function onServiceTypeChange() {
         const mode = $("serviceType").value;
         const customInvWrapper = $("customInvoiceWrapper");
@@ -2127,6 +2139,7 @@
           taxWrapper.classList.add("hidden");
         }
 
+        renumberFields();
         calculateBikeFees();
       }
 
