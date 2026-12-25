@@ -24,7 +24,7 @@ def build(ns):
                f'<div class="row"><a class="btn g" data-ga-event="guide_whatsapp_click" href="{WA}">واٹس ایپ پر پوچھیں</a>'
                f'<a class="btn o" data-ga-event="guide_service_click" href="{SVC}">ڈومیسائل سروس کی تفصیل</a></div></aside>')
     cta_close = (f'<div class="card book guide-cta" aria-labelledby="cta-final"><h2 id="cta-final">ڈومیسائل سرٹیفیکیٹ کے لیے رجسٹرڈ فیسیلیٹیٹر سے رابطہ کریں</h2>'
-                 f'<p>میں <b>محمد عثمان</b> ہوں، مریم کی دستک کا رجسٹرڈ فیسیلیٹیٹر (<b>کوڈ {CODE}</b>)۔ میں <b><span class="ltr">700+</span> شہریوں</b> کی مدد کر چکا ہوں اور میری <b>5 اسٹار ریٹنگ</b> ہے، جن میں گوجرخان اور راولپنڈی میں ڈومیسائل کی درخواستیں بھی شامل ہیں۔</p>'
+                 f'<p>میں <b>محمد عثمان</b> ہوں، مریم کی دستک کا رجسٹرڈ فیسیلیٹیٹر (<b>کوڈ {CODE}</b>)۔ میں <b><span class="ltr">800+</span> شہریوں</b> کی مدد کر چکا ہوں اور میری <b>5 اسٹار ریٹنگ</b> ہے، جن میں گوجرخان اور راولپنڈی میں ڈومیسائل کی درخواستیں بھی شامل ہیں۔</p>'
                  f'<div class="row"><a class="btn g" data-ga-event="guide_whatsapp_click" href="{WA}">واٹس ایپ {PHONE}</a>'
                  f'<a class="btn o" data-ga-event="guide_service_click" href="{SVC}">ڈومیسائل سروس کی تفصیل</a></div></div>')
 

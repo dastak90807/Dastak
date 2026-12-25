@@ -718,7 +718,7 @@ _TR_MID = (f'<aside class="card quick guide-cta" aria-label="تجدید یا ڈ�
            f'<p>پورے پنجاب میں ڈرائیونگ لائسنس کی تجدید اور ڈپلیکیٹ میں مدد۔ پہلے پیغام کریں، ہم بتا دیں گے کہ آپ کے کیس میں کیا چاہیے۔</p>'
            f'<div class="row"><a class="btn g" data-ga-event="guide_whatsapp_click" href="{_TR_WA}">تجدید یا ڈپلیکیٹ کا پوچھیں</a>'
            f'<a class="btn o" data-ga-event="guide_calculator_click" href="{_TR_CALC}">فیس کا اندازہ لگائیں</a></div></aside>')
-_TR_CTA = (f'<div class="card quick guide-cta"><b>لائسنس میں مسئلہ ہے؟ دستک 90807 سے بات کریں</b><p>اگر آپ کا لائسنس ختم شدہ، گم شدہ یا رکا ہوا ہے تو ہم پورے پنجاب میں آن لائن تجدید، ڈپلیکیٹ اور کاغذات کی جانچ میں مدد کرتے ہیں۔ مریم کی دستک کے رجسٹرڈ فیسیلیٹیٹر <b>محمد عثمان</b> نے <b>700+ درخواستیں</b> مکمل کی ہیں، <b>5 اسٹار ریٹنگ</b> کے ساتھ۔</p>'
+_TR_CTA = (f'<div class="card quick guide-cta"><b>لائسنس میں مسئلہ ہے؟ دستک 90807 سے بات کریں</b><p>اگر آپ کا لائسنس ختم شدہ، گم شدہ یا رکا ہوا ہے تو ہم پورے پنجاب میں آن لائن تجدید، ڈپلیکیٹ اور کاغذات کی جانچ میں مدد کرتے ہیں۔ مریم کی دستک کے رجسٹرڈ فیسیلیٹیٹر <b>محمد عثمان</b> نے <b>800+ درخواستیں</b> مکمل کی ہیں، <b>5 اسٹار ریٹنگ</b> کے ساتھ۔</p>'
            f'<p>رجسٹرڈ فیسیلیٹیٹر کوڈ: {CODE} | واٹس ایپ: {PHONE}</p>'
            f'<div class="row"><a class="btn g" data-ga-event="guide_whatsapp_click" href="{_TR_WA}">واٹس ایپ پر رابطہ کریں</a><a class="btn o" data-ga-event="guide_calculator_click" href="{_TR_CALC}">فیس کا اندازہ لگائیں</a></div></div>')
 PAGES.append(dict(
@@ -1471,7 +1471,7 @@ _JV_BIKE_CALC = "/ur/calculators/tools/punjab-bike-registration-transfer-fee-cal
 _JV_LEARNER = "/ur/guides/learner-license-punjab-online/"
 _JV_WA = "https://wa.me/923455583530?text=Assalam%20o%20Alaikum.%20Mujhe%20Punjab%20driving%20license%20service%20mein%20madad%20chahiye."
 _JV_STEPS_FIG = (f'<figure class="guide-figure"><img src="{_JV_STEPS}.webp?v=1" width="1080" height="1080" loading="lazy" decoding="async" alt="{_JV_STEPS_ALT}"></figure>' if _JV_HAS_STEPS else "")
-_JV_CTA = (f'<div class="card quick guide-cta"><b>ڈرائیونگ لائسنس سروسز میں مدد چاہیے؟</b><p>جووینائل پرمٹ لائسنسنگ سینٹر پر بنتا ہے، لیکن لرنر پرمٹ، لائسنس کی تجدید اور گاڑی کی منتقلی میں ہم پورے پنجاب میں آن لائن مدد کرتے ہیں۔ مریم کی دستک کے رجسٹرڈ فیسیلیٹیٹر <b>محمد عثمان</b> نے <b>700+ درخواستیں</b> مکمل کی ہیں، <b>5 اسٹار ریٹنگ</b> کے ساتھ۔</p>'
+_JV_CTA = (f'<div class="card quick guide-cta"><b>ڈرائیونگ لائسنس سروسز میں مدد چاہیے؟</b><p>جووینائل پرمٹ لائسنسنگ سینٹر پر بنتا ہے، لیکن لرنر پرمٹ، لائسنس کی تجدید اور گاڑی کی منتقلی میں ہم پورے پنجاب میں آن لائن مدد کرتے ہیں۔ مریم کی دستک کے رجسٹرڈ فیسیلیٹیٹر <b>محمد عثمان</b> نے <b>800+ درخواستیں</b> مکمل کی ہیں، <b>5 اسٹار ریٹنگ</b> کے ساتھ۔</p>'
            f'<p>رجسٹرڈ فیسیلیٹیٹر کوڈ: {CODE} | واٹس ایپ: {PHONE}</p>'
            f'<div class="row"><a class="btn g" data-ga-event="guide_whatsapp_click" href="{_JV_WA}">واٹس ایپ پر رابطہ کریں</a><a class="btn o" data-ga-event="guide_calculator_click" href="{_JV_CALC}">فیس کا اندازہ لگائیں</a></div></div>')
 
@@ -2244,7 +2244,7 @@ PHASE5_PAGES = []
 PAGES.append(dict(
     path="/about/", kind="page", en_title="About",
     title="ہمارے بارے میں: محمد عثمان، کوڈ 90807 | دستک 90807",
-    desc="محمد عثمان، مریم کی دستک کے رجسٹرڈ فیسیلیٹیٹر (کوڈ 90807)، گوجرخان۔ 700 سے زیادہ خدمات مکمل، Google ریٹنگ 5.0، بیرونِ ملک پاکستانیوں کے لیے آن لائن مدد۔",
+    desc="محمد عثمان، مریم کی دستک کے رجسٹرڈ فیسیلیٹیٹر (کوڈ 90807)، گوجرخان۔ 800 سے زیادہ خدمات مکمل، Google ریٹنگ 5.0، بیرونِ ملک پاکستانیوں کے لیے آن لائن مدد۔",
     h1="محمد عثمان، گوجرخان میں آپ کے مریم کی دستک فیسیلیٹیٹر", og="/assets/dastak-online-document-facilitation-punjab-og.jpg?v=1",
     crumbs=[("محمد عثمان، گوجرخان میں آپ کے مریم کی دستک فیسیلیٹیٹر", "/ur/about/")], faqs=[]))
 PHASE5_PAGES.append("/about/")
@@ -2487,7 +2487,7 @@ _VP_CTA_TOP = (f'<div class="card quick guide-cta"><b>نیا پولیس سرٹی
                f'<div class="row"><a class="btn g" data-ga-event="guide_whatsapp_click" href="{_VP_WA}">واٹس ایپ {PHONE}</a><a class="btn o" data-ga-event="guide_calculator_click" href="{_VP_SVC}">سروس کی تفصیل</a></div></div>')
 _VP_CTA_MID = (f'<div class="card quick guide-cta"><b>سرٹیفیکیٹ بنوانے سے پہلے فائل چیک کروانا چاہتے ہیں؟</b><p>مریم کی دستک کے رجسٹرڈ فیسیلیٹیٹر <b>محمد عثمان (کوڈ {CODE})</b> سے واٹس ایپ پر پوچھیں۔ ہم بلا تاخیر درخواست جمع کراتے ہیں، محکمہ عموماً 3–5 کام کے دن لیتا ہے، کبھی 24 گھنٹوں میں بھی ہو جاتا ہے، اور حتمی وقت محکمے پر منحصر ہے۔</p>'
                 f'<div class="row"><a class="btn g" data-ga-event="guide_whatsapp_click" href="{_VP_WA}">واٹس ایپ پر پوچھیں</a><a class="btn o" data-ga-event="guide_calculator_click" href="{_VP_SVC}">سروس کی تفصیل دیکھیں</a></div></div>')
-_VP_CTA_END = (f'<div class="card book guide-cta"><h2>کوڈ {CODE} کے ساتھ اپنا پولیس سرٹیفیکیٹ بنوائیں</h2><p>میں <b>محمد عثمان</b> ہوں، مریم کی دستک کا رجسٹرڈ فیسیلیٹیٹر (<b>کوڈ {CODE}</b>)۔ میں <b>700+ درخواستیں</b> مکمل کر چکا ہوں اور میری <b>5 اسٹار</b> ریٹنگ ہے۔ پورے پنجاب اور بیرون ملک پاکستانیوں کے لیے آن لائن مدد، اور گوجرخان و راولپنڈی میں گھر پر وزٹ۔</p>'
+_VP_CTA_END = (f'<div class="card book guide-cta"><h2>کوڈ {CODE} کے ساتھ اپنا پولیس سرٹیفیکیٹ بنوائیں</h2><p>میں <b>محمد عثمان</b> ہوں، مریم کی دستک کا رجسٹرڈ فیسیلیٹیٹر (<b>کوڈ {CODE}</b>)۔ میں <b>800+ درخواستیں</b> مکمل کر چکا ہوں اور میری <b>5 اسٹار</b> ریٹنگ ہے۔ پورے پنجاب اور بیرون ملک پاکستانیوں کے لیے آن لائن مدد، اور گوجرخان و راولپنڈی میں گھر پر وزٹ۔</p>'
                f'<p>واٹس ایپ: {PHONE} | ای میل: <a href="mailto:support@dastak90807.com">support@dastak90807.com</a></p><div class="row"><a class="btn g" data-ga-event="guide_whatsapp_click" href="{_VP_WA}">واٹس ایپ پر بات کریں</a><a class="btn o" data-ga-event="guide_calculator_click" href="{_VP_SVC}">سروس کی تفصیل</a></div></div>')
 _VP_SEC = [
     ("پنجاب پولیس کریکٹر سرٹیفیکیٹ آن لائن چیک کرنے کا طریقہ",
