@@ -1348,16 +1348,16 @@
               <span class="field-num">4.</span> <span lang="ur">میعاد ختم ہونے کی تاریخ</span> — کیلنڈر کھولنے کے لیے ٹیپ کریں </label>
             <div style="display:flex; align-items:center; gap:8px;">
               <span id="expiryLiveBadge" class="badge-status badge-valid hidden" aria-live="polite"> میعاد کے اندر </span>
-              <button type="button" onclick="clearExpiryDate()" aria-label="میعاد کی تاریخ صاف کریں (لائسنس کی میعاد ختم نہیں ہوئی)‏" style="border:none; background:none; font-size:12px; font-weight:700; color:#146336; text-decoration:underline;"> تاریخ صاف کریں (میعاد ختم نہیں ہوئی)‏ </button>
             </div>
           </div>
           <button type="button" id="expiryDisplayBtn" onclick="openCalendarModal()" class="expiry-trigger-btn" aria-label="لائسنس کی میعاد ختم ہونے کی تاریخ منتخب کریں، کیلنڈر کھلے گا" aria-describedby="expiryDisplayText">
-            <span id="expiryDisplayText" style="color:#64748b; font-weight:500;"> میعاد ختم ہونے کی تاریخ منتخب کرنے کے لیے ٹیپ کریں (دن-مہینہ-سال) — میعاد ختم نہ ہوئی ہو تو خالی چھوڑ دیں </span>
+            <span id="expiryDisplayText" style="color:#64748b; font-weight:500;">اپنے کارڈ پر لکھی میعاد ختم ہونے کی تاریخ منتخب کریں (دن-مہینہ-سال)، چاہے میعاد ابھی باقی ہو</span>
             <span class="select-date-chip">
               <svg aria-hidden="true" aria-label="Calendar icon" focusable="false" width="15" height="15" fill="none" stroke="#f3b722" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
               <span>تاریخ منتخب کریں</span>
             </span>
           </button>
+          <p style="margin:8px 2px 0; font-size:13px; color:#475569;">میعاد ختم ہونے کی تاریخ معلوم نہیں؟ <a href="https://wa.me/923455583530" target="_blank" rel="noopener noreferrer" style="color:#146336; font-weight:800; text-decoration:underline;">واٹس ایپ پر پوچھیں</a></p>
           <input type="hidden" id="expiryDateValue" value="" aria-label="منتخب کردہ میعاد ختم ہونے کی تاریخ" />
         </div>
 
@@ -1372,6 +1372,7 @@
 
     <!-- 3. BLANK STATE PROMPT CARD -->
     <div id="blankPromptCard" class="blank-prompt-card no-print">
+      <p id="needExpiryMsg" class="hidden" role="status" style="margin:0 0 12px; font-size:15px; font-weight:800; color:#991b1b;">اپنی فیس دیکھنے کے لیے کارڈ پر لکھی میعاد ختم ہونے کی تاریخ منتخب کریں۔</p>
       <div class="prompt-icon-box">
         <svg aria-hidden="true" aria-label="Calculator icon" focusable="false" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
       </div>
@@ -2302,7 +2303,7 @@
       function clearExpiryDate() {
         $("expiryDateValue").value = "";
         const textSpan = $("expiryDisplayText");
-        textSpan.innerText = "Tap to select expiry date (DD-MM-YYYY) — Leave blank if not expired";
+        textSpan.innerText = "اپنے کارڈ پر لکھی میعاد ختم ہونے کی تاریخ منتخب کریں (دن-مہینہ-سال)، چاہے میعاد ابھی باقی ہو";
         textSpan.style.color = "#64748b";
         textSpan.style.fontWeight = "500";
         updateExpiryLiveBadge("");
@@ -2695,10 +2696,11 @@
           } else if (mode === "fresh") {
             isReady = Boolean(validityVal);
           } else if (mode === "international" || mode === "renewal") {
-            isReady = Boolean(validityVal && possessionVal);
+            isReady = Boolean(validityVal && (mode !== "renewal" || expiryVal));
           }
         }
 
+        $("needExpiryMsg").classList.toggle("hidden", !(mode === "renewal" && cat && validityVal && !expiryVal));
         const blankCard = $("blankPromptCard");
         const resultsBox = $("resultsContainer");
 
