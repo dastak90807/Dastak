@@ -14,7 +14,14 @@ watermark) are not touched. The PDF stays English because the built-in PDF fonts
 have no Urdu letters. The footer brand line stays English because the calculator
 locks itself if it is removed.
 
-Run: python3 scripts/build_urdu_calcs.py
+Some Urdu wording cannot come from the dictionary (text inside scripts, or lines
+that mix Urdu and English). Those are kept as exact [generated, wanted] pairs in
+scripts/ur_hubs/calculator-exact.json. If the English page changes so that a
+pair no longer matches, the build stops before writing anything.
+
+Run:    python3 scripts/build_urdu_calcs.py
+Check:  python3 scripts/build_urdu_calcs.py --check   (writes nothing; fails if
+        a rebuild would change any live Urdu calculator file)
 """
 import base64
 import html
@@ -28,6 +35,7 @@ BASE = "https://www.dastak90807.com"
 DICT_FILE = os.path.join(ROOT, "scripts", "ur_hubs", "calculator-tools.json")
 JS_VER = "2"
 CSS_VER = "1"
+EXACT_FILE = os.path.join(ROOT, "scripts", "ur_hubs", "calculator-exact.json")
 
 PAGES = {
     "punjab-driving-license-fee-calculator": dict(
@@ -144,7 +152,18 @@ def jsonld(slug, p):
                      for x in (app, crumbs))
 
 
-def build(slug, p, d):
+def apply_exact(slug, built, pairs):
+    """Apply the hand-kept Urdu wording. Each generated block must occur exactly once."""
+    for wrong, right in pairs:
+        n = built.count(wrong)
+        if n != 1:
+            sys.exit(f"{slug}: a block in calculator-exact.json matches {n} times, expected 1. "
+                     f"Update that pair; nothing was written.\n{wrong.strip()[:200]}")
+        built = built.replace(wrong, right)
+    return built
+
+
+def build(slug, p, d, pairs):
     src = os.path.join(ROOT, "en", "calculators", "tools", slug + ".html")
     h = open(src, encoding="utf-8").read()
     en_url = f"{BASE}/en/calculators/tools/{slug}"
@@ -276,11 +295,9 @@ def build(slug, p, d):
         assert len(pat.findall(body)) == 1, "answer block"
         body = pat.sub(lambda m: blk, body)
 
-    out_dir = os.path.join(ROOT, "ur", "calculators", "tools")
-    os.makedirs(out_dir, exist_ok=True)
-    built = head + body
+    built = apply_exact(slug, head + body, pairs)
     check_brand_lock(slug, built)
-    open(os.path.join(out_dir, slug + ".html"), "w", encoding="utf-8").write(built)
+    return built
 
 
 def check_brand_lock(slug, built):
@@ -304,12 +321,12 @@ def check_brand_lock(slug, built):
     assert re.search(r"950", built), slug + ": 950 facilitator fee missing"
 
 
-def write_runtime(d):
+def runtime_js(d):
     """assets/calculator-ur.js: same dictionary, applied to text the calculator writes."""
     tpl = open(os.path.join(ROOT, "scripts", "calculator-ur.template.js"), encoding="utf-8").read()
     js = tpl.replace("/*DICT*/{}", json.dumps(d, ensure_ascii=False, separators=(",", ":"))) \
             .replace("/*MONTHS*/{}", json.dumps(MONTHS, ensure_ascii=False, separators=(",", ":")))
-    open(os.path.join(ROOT, "assets", "calculator-ur.js"), "w", encoding="utf-8").write(js)
+    return js
 
 
 def main():
@@ -317,9 +334,21 @@ def main():
     bad = [k for k, v in d.items() if v.count("#") + len(re.findall(r"\{\d\}", v)) > k.count("#")]
     if bad:
         sys.exit("Urdu values with more numbers than the English key: " + repr(bad[:5]))
-    for slug, p in PAGES.items():
-        build(slug, p, d)
-    write_runtime(d)
+    exact = json.load(open(EXACT_FILE, encoding="utf-8"))
+    # Build everything first, so a failure on one page leaves all files untouched.
+    out = {os.path.join(ROOT, "ur", "calculators", "tools", slug + ".html"): build(slug, p, d, exact.get(slug, []))
+           for slug, p in PAGES.items()}
+    out[os.path.join(ROOT, "assets", "calculator-ur.js")] = runtime_js(d)
+    if "--check" in sys.argv:
+        changed = [os.path.relpath(f, ROOT) for f, text in out.items()
+                   if not os.path.exists(f) or open(f, encoding="utf-8").read() != text]
+        if changed:
+            sys.exit("A rebuild would change: " + ", ".join(changed))
+        print("OK: a rebuild would change nothing.")
+        return
+    for f, text in out.items():
+        os.makedirs(os.path.dirname(f), exist_ok=True)
+        open(f, "w", encoding="utf-8").write(text)
     print(f"Built {len(PAGES)} Urdu calculator pages ({len(d)} dictionary entries)")
 
 
