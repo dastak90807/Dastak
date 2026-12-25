@@ -1,0 +1,4 @@
+{
+  "completed_services": 800,
+  "note": "Current public count shown as N+ on the site. Change it only with: python3 scripts/set_citizen_count.py NEW (dry run first, then --apply)."
+}
