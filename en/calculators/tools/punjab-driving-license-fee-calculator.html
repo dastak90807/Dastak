@@ -490,6 +490,19 @@
       }
     }
 
+    .expiry-lost-row { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr; gap: 16px; }
+    .expiry-lost-row.is-solo { display: contents; }
+    #possessionWrapper > label { box-sizing: border-box; }
+    @media (min-width: 768px) {
+      .expiry-lost-row:not(.is-solo) { grid-template-columns: 1fr 1fr; gap: 0 16px; }
+      .expiry-lost-row:not(.is-solo) > #expiryWrapper { display: contents; }
+      .expiry-lost-row:not(.is-solo) .expiry-header-bar { grid-column: 1; grid-row: 1; }
+      .expiry-lost-row:not(.is-solo) .expiry-trigger-btn { grid-column: 1; grid-row: 2; }
+      .expiry-lost-row:not(.is-solo) #expiryWrapper > p { grid-column: 1; grid-row: 3; }
+      .expiry-lost-row:not(.is-solo) > #possessionWrapper { grid-column: 2; grid-row: 2; }
+      .expiry-lost-row:not(.is-solo) > #possessionWrapper > label { height: 100%; }
+    }
+
     .field-label {
       display: block;
       font-size: 12px;
@@ -1380,7 +1393,8 @@
           </div>
         </div>
 
-        <div id="expiryWrapper" class="span-2-lg">
+        <div id="expiryRow" class="expiry-lost-row">
+        <div id="expiryWrapper">
           <div class="expiry-header-bar">
             <label for="expiryDisplayBtn" class="field-label" style="margin-bottom:0;">
               <span class="field-num">4.</span> License Expiry Date (<span lang="ur">میعاد ختم ہونے کی تاریخ</span> — Tap to Open Calendar)
@@ -1389,38 +1403,32 @@
               <span id="expiryLiveBadge" class="badge-status badge-valid hidden" aria-live="polite">
                 Within Validity
               </span>
-              <button type="button" onclick="clearExpiryDate()" aria-label="Clear expiry date (license not expired)" style="border:none; background:none; font-size:12px; font-weight:700; color:#146336; text-decoration:underline;">
-                Clear Date (Not Expired)
-              </button>
             </div>
           </div>
           <button type="button" id="expiryDisplayBtn" onclick="openCalendarModal()" class="expiry-trigger-btn" aria-label="Select license expiry date, opens a calendar" aria-describedby="expiryDisplayText">
-            <span id="expiryDisplayText" style="color:#64748b; font-weight:500;">
-              Tap to select expiry date (DD-MM-YYYY) — Leave blank if not expired
-            </span>
+            <span id="expiryDisplayText" style="color:#64748b; font-weight:500;">Select the expiry date on your card (DD-MM-YYYY), even if it has not expired</span>
             <span class="select-date-chip">
               <svg aria-hidden="true" aria-label="Calendar icon" focusable="false" width="15" height="15" fill="none" stroke="#f3b722" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
               <span>Select Date</span>
             </span>
           </button>
+          <p style="margin:8px 2px 0; font-size:13px; color:#475569;">Don't know your expiry date? <a href="https://wa.me/923455583530" target="_blank" rel="noopener noreferrer" style="color:#146336; font-weight:800; text-decoration:underline;">Ask us on WhatsApp</a></p>
           <input type="hidden" id="expiryDateValue" value="" aria-label="Selected license expiry date value" />
         </div>
 
         <div id="possessionWrapper">
-          <label for="licensePossession" class="field-label">
-            <span class="field-num">5.</span> Original License Available? <span class="req-star">*</span>
+          <label for="licensePossession" style="display:flex; gap:12px; align-items:center; padding:14px; border:2px solid #146336; border-radius:12px; background:#f0fdf4; font-weight:800; font-size:15px; line-height:1.6; color:#0e4b28; cursor:pointer;">
+            <input type="checkbox" id="licensePossession" onchange="calculateAll()" style="width:24px; height:24px; accent-color:#146336; flex:none;" aria-label="My old license card is lost, adds Rs 200">
+            <span>My old license card is lost <span style="white-space:nowrap;">(+Rs.&nbsp;200)</span></span>
           </label>
-          <select id="licensePossession" onchange="calculateAll()" class="form-select" aria-label="Original License Available? Yes in possession or No lost or missing">
-            <option value="" selected>-- Select Option --</option>
-            <option value="yes">Yes — Available in Possession (Rs. 0)</option>
-            <option value="no" id="possessionNoOption">No — Lost / Missing (+Rs. 200 Duplicate Fee)</option>
-          </select>
+        </div>
         </div>
       </div>
     </div>
 
     <!-- 3. BLANK STATE PROMPT CARD -->
     <div id="blankPromptCard" class="blank-prompt-card no-print">
+      <p id="needExpiryMsg" class="hidden" role="status" style="margin:0 0 12px; font-size:15px; font-weight:800; color:#991b1b;">Select the expiry date on your card to see your fee.</p>
       <div class="prompt-icon-box">
         <svg aria-hidden="true" aria-label="Calculator icon" focusable="false" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
       </div>
@@ -2368,7 +2376,7 @@
       function clearExpiryDate() {
         $("expiryDateValue").value = "";
         const textSpan = $("expiryDisplayText");
-        textSpan.innerText = "Tap to select expiry date (DD-MM-YYYY) — Leave blank if not expired";
+        textSpan.innerText = "Select the expiry date on your card (DD-MM-YYYY), even if it has not expired";
         textSpan.style.color = "#64748b";
         textSpan.style.fontWeight = "500";
         updateExpiryLiveBadge("");
@@ -2720,12 +2728,13 @@
           if (["1", "2", "3"].includes(currentVal)) validitySelect.value = currentVal;
         } else {
           validityWrapper.style.display = "block";
-          expiryWrapper.style.display = "block";
+          expiryWrapper.style.display = "";
           possessionWrapper.style.display = "block";
           buildValidityOptions(5);
           if (currentVal) validitySelect.value = currentVal;
         }
 
+        $("expiryRow").classList.toggle("is-solo", expiryWrapper.style.display === "none");
         renumberFields();
         syncValidityPillsFromSelect();
         calculateAll();
@@ -2735,7 +2744,7 @@
         $("serviceType").value = "";
         $("licenseCategory").value = "";
         $("validityYears").value = "";
-        $("licensePossession").value = "";
+        $("licensePossession").checked = false;
         if (!fineRowsVisible) toggleFineRows();
         syncValidityPillsFromSelect();
         clearExpiryDate();
@@ -2750,9 +2759,16 @@
         const mode = $("serviceType").value;
         const catKey = $("licenseCategory").value;
         const validityVal = $("validityYears").value;
-        const possessionVal = $("licensePossession").value;
+        const possessionVal = $("licensePossession").checked ? "no" : "yes";
         const expiryVal = $("expiryDateValue").value;
         const cat = dlimsCategories[catKey];
+
+        // Renewal is not open while more than 1 year of validity is left
+        let tooEarly = false;
+        if (mode === "renewal" && expiryVal) {
+          const [y, m, d] = expiryVal.split("-").map(Number);
+          tooEarly = makeUTCDate(y, m, d) > addYearsUTC(todayUTC(), 1);
+        }
 
         let isReady = false;
         if (mode && catKey && cat) {
@@ -2761,10 +2777,15 @@
           } else if (mode === "fresh") {
             isReady = Boolean(validityVal);
           } else if (mode === "international" || mode === "renewal") {
-            isReady = Boolean(validityVal && possessionVal);
+            isReady = Boolean(validityVal && (mode !== "renewal" || (expiryVal && !tooEarly)));
           }
         }
 
+        const askExpiry = mode === "renewal" && cat && validityVal && !expiryVal;
+        setText("needExpiryMsg", tooEarly
+          ? "Your license is valid for more than 1 year, so renewal is not open yet. Lost or damaged card? Choose Duplicate License."
+          : "Select the expiry date on your card to see your fee.");
+        $("needExpiryMsg").classList.toggle("hidden", !(askExpiry || tooEarly));
         const blankCard = $("blankPromptCard");
         const resultsBox = $("resultsContainer");
 
@@ -3114,8 +3135,6 @@
         _bootstrapped = true;
         initIframeAutoResize();
         initCalendarSelects();
-        const lostOpt = $("possessionNoOption");
-        if (lostOpt) lostOpt.textContent = `No — Lost / Missing (+${fmtRs(LOST_ORIGINAL_ADDON)} Duplicate Fee)`;
         resetToBlankState();
         verifyBrandIntegrity();
 
