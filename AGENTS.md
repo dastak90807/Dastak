@@ -18,8 +18,8 @@ Any AI tool (Claude, ChatGPT/Codex, others) must follow these rules. Reply in si
 - Facilitator: Muhammad Usman, Registered Citizen Facilitator, Code 90807, Maryam Ki Dastak (Punjab).
 - WhatsApp/phone: +92-345-5583530. Only public email: support@dastak90807.com.
 - Address: Sandal Road, Ward No. 14, Gujar Khan, District Rawalpindi, Punjab.
-- "800+ citizens" and the 5-star rating appear as text or a badge only. Never add AggregateRating or Review schema.
-- To change the public count, never edit pages one by one. Run `python3 scripts/set_citizen_count.py NEW` (dry run), read the list, then add `--apply`. The current count is stored in `scripts/site_facts.json`. Then use a branch and a pull request.
+- "800+ citizens" and the Google rating appear as text or a badge only. Never add AggregateRating or Review schema.
+- To change the public count, never edit pages one by one. Run `python3 scripts/set_citizen_count.py NEW` (dry run), read the list, then add `--apply`. The current count is stored in `scripts/site_facts.json`. For the Google rating card (shown with a date in only a few places) run the same script with `--rating`, `--reviews` and `--date`. Elsewhere say "highly rated on Google", never a number. Then use a branch and a pull request.
 - Helpline 1202 stays as is, labelled the official Dastak helpline, never as our number.
 - Local doorstep area: Gujar Khan, Rawalpindi and nearby areas. Online priority services: all Punjab and overseas Pakistanis.
 
