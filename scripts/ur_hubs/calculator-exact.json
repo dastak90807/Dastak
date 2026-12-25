@@ -102,7 +102,7 @@
   ],
   [
    "          <label for=\"customInvoicePrice\" class=\"field-label\">\n            4. Invoice Price (PKR) — 2% Calc (needed above 150cc)\n          </label>\n          <input type=\"number\" inputmode=\"numeric\" id=\"customInvoicePrice\" aria-label=\"Invoice Price in PKR for 2 percent registration fee\" min=\"0\" step=\"1000\" oninput=\"calculateBikeFees()\" aria-describedby=\"invoiceHelp\" placeholder=\"عام کیٹیگری ریٹ کے لیے خالی چھوڑ دیں\" class=\"form-input\" />\n",
-   "          <label for=\"customInvoicePrice\" class=\"field-label\"> 4. انوائس قیمت (PKR) — 2% حساب (150cc سے اوپر ضروری) </label>\n          <input type=\"number\" inputmode=\"numeric\" id=\"customInvoicePrice\" aria-label=\"1 فیصد حساب کے لیے انوائس قیمت PKR میں، اختیاری\" min=\"0\" step=\"1000\" oninput=\"calculateBikeFees()\" aria-describedby=\"invoiceHelp\" placeholder=\"عام کیٹیگری ریٹ کے لیے خالی چھوڑ دیں\" class=\"form-input\" />\n"
+   "          <label for=\"customInvoicePrice\" class=\"field-label\"> 4. انوائس قیمت (PKR) — 2% حساب (150cc سے اوپر ضروری) </label>\n          <input type=\"number\" inputmode=\"numeric\" id=\"customInvoicePrice\" aria-label=\"2 فیصد حساب کے لیے انوائس قیمت PKR میں، اختیاری\" min=\"0\" step=\"1000\" oninput=\"calculateBikeFees()\" aria-describedby=\"invoiceHelp\" placeholder=\"عام کیٹیگری ریٹ کے لیے خالی چھوڑ دیں\" class=\"form-input\" />\n"
   ],
   [
    "          <p id=\"invoiceHelp\" class=\"field-help\">Motorcycles above 150cc pay 2% of the showroom invoice price as registration fee. Enter the invoice price for the exact amount.</p>\n",
