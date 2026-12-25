@@ -231,6 +231,13 @@
       }
     }
 
+    @media (max-width: 767px) {
+      .brand-bar .logo-box,
+      .brand-bar .header-actions .pill-btn-gold {
+        display: none;
+      }
+    }
+
     .logo-box {
       display: flex;
       align-items: center;
@@ -902,6 +909,11 @@
       background: #dceee2;
     }
 
+    .results-grid > .disclaimer-box {
+      grid-column: 1 / -1;
+      margin-top: 0;
+    }
+
     .disclaimer-box {
       margin-top: 16px;
       padding: 13px;
@@ -1493,6 +1505,109 @@
     <!-- 4. RESULTS CONTAINER -->
     <div id="resultsContainer" class="results-grid hidden">
 
+      <!-- SUMMARY (first): Estimated Cost Summary & Actions -->
+      <div class="website-card">
+        <div class="card-head">
+          <div>
+            <h3 class="card-title">تخمینی لاگت کا خلاصہ</h3>
+            <p id="summarySubLabel" style="font-size:12px; font-weight:700; color:#146336; margin-top:2px;">—</p>
+          </div>
+          <span class="est-badge">تخمینی لاگت</span>
+        </div>
+
+        <!-- EV exemption notice -->
+        <div id="evNoticeBox" class="notice-green-box hidden">
+          <div style="color:#0e4b28; font-weight:800; font-size:12.5px; text-transform:uppercase;">EV بائیک شیڈول</div>
+          <p lang="ur" dir="rtl" class="urdu-text notice-urdu-inner">
+            <strong>الیکٹرک بائیک رعایت:</strong> الیکٹرک موٹر سائیکل (EV Bike) کی نئی رجسٹریشن پر رجسٹریشن فیس میں 95% رعایت ملتی ہے (1,000 روپے میں سے 950 روپے کم)۔ لائف ٹائم ٹوکن 1,500 روپے، سمارٹ کارڈ 1,300 روپے اور نمبر پلیٹ 1,000 روپے لاگو ہوتے ہیں۔
+          </p>
+          <p class="ur-hide" style="font-size:12px; color:#334155;">
+            <strong>EV بائیک شیڈول:</strong> New electric motorcycles get a 95% discount on the registration fee (Rs. 950 off Rs. 1,000). Life Time Token (Rs. 1,500), Registration Card (Rs. 1,300) and Reg Mark Fee (Rs. 1,000) apply.
+          </p>
+        </div>
+
+        <!-- Non-filer notice -->
+        <div id="nonFilerNoticeBox" class="notice-amber-box hidden" style="font-size:12px;">
+          <strong>نان فائلر ٹیکس نوٹ:</strong>  <strong>نان فائلرز</strong> کے لیے نئی موٹر سائیکل کی رجسٹریشن پر ایکسائز فیس کے علاوہ PSID چالان میں FBR ود ہولڈنگ / ایڈوانس ٹیکس (انوائس کے مطابق تقریباً Rs. 1,500–3,000) بھی لگ سکتا ہے۔ </div>
+
+        <!-- Itemized summary rows -->
+        <div class="summary-list">
+          <div class="summary-item">
+            <span id="sumBaseLabel" style="color:#475569;">ٹرانسفر فیس:</span>
+            <span id="sumBaseVal" style="font-weight:700;">Rs. 0</span>
+          </div>
+          <div id="sumEvDiscountRow" class="summary-item hidden">
+            <span style="color:#475569;"><span lang="ur">الیکٹرک گاڑی رعایت</span> (Electric Vehicle Discount Reg Fee):</span>
+            <span id="sumEvDiscountVal" style="font-weight:700; color:#0e4b28;">- Rs. 950</span>
+          </div>
+          <div class="summary-item">
+            <span style="color:#475569;"><span lang="ur">سمارٹ کارڈ فیس</span> (Automated Registration Card Fee):</span>
+            <span id="sumSmartCardVal" style="font-weight:700;">Rs. 0</span>
+          </div>
+          <div class="summary-item">
+            <span style="color:#475569;"><span lang="ur">نمبر پلیٹ</span> (Additional Reg Mark Fee):</span>
+            <span id="sumPlateVal" style="font-weight:700;">Rs. 0</span>
+          </div>
+          <div class="summary-item">
+            <span id="sumTokenLabel" style="color:#475569;">لائف ٹائم ٹوکن ٹیکس:</span>
+            <span id="sumTokenVal" style="font-weight:700; color:#b45309;">Rs. 0</span>
+          </div>
+          <div id="sumLateFineRow" class="summary-item hidden" style="background:#fef2f2; border:1px solid #fecaca; color:#7f1d1d;">
+            <span style="font-weight:600;">تاخیر سے رجسٹریشن فیس (Late Registration Fee، &gt;30 دن):</span>
+            <span id="sumLateFineVal" style="font-weight:800;">+ Rs. 500</span>
+          </div>
+          <div class="summary-item-govt">
+            <span>تخمینی سرکاری فیس:</span>
+            <span id="sumGovtTotal" style="font-size:15.5px;">Rs. 0</span>
+          </div>
+          <div id="sumFacilitatorRow" class="summary-item">
+            <span style="color:#475569;">فیسیلیٹیٹر چارجز (آپ کے PSID میں):</span>
+            <span id="sumFacilitatorVal" style="font-weight:700; color:#146336;">+ Rs. 950</span>
+          </div>
+        </div>
+
+        <!-- Grand total -->
+        <div class="grand-total-banner">
+          <div>
+            <span style="font-size:11px; text-transform:uppercase; letter-spacing:0.06em; color:#a7f3d0; font-weight:800; display:block;">کل تخمینی لاگت</span>
+            <span id="sumGrandSubtitle" style="font-size:11px; color:#d1fae5;">(تخمینی سرکاری فیس + فیسیلیٹیٹر چارجز = آپ کا PSID)‏</span>
+          </div>
+          <div id="sumGrandTotal" class="grand-amount" aria-live="polite" aria-atomic="true">Rs. 0</div>
+        </div>
+
+        <div class="no-print" style="margin:14px 0 6px;">
+          <div id="waBookingWrapper">
+            <a id="waBookingLink" href="https://wa.me/923455583530" target="_blank" rel="noopener noreferrer" class="wa-gold-cta">
+              <span class="wa-icon-circle">
+                <svg aria-hidden="true" aria-label="WhatsApp icon" focusable="false" width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.76.459 3.477 1.332 4.992L2 22l5.188-1.359a9.927 9.927 0 004.843 1.258h.004c5.515 0 9.969-4.454 9.969-9.969A9.93 9.93 0 0019.08 4.92 9.903 9.903 0 0012.031 2zm5.822 14.281c-.246.693-1.434 1.326-1.984 1.408-.508.076-1.152.108-1.859-.117-.43-.137-.98-.32-1.686-.625-2.969-1.281-4.908-4.27-5.057-4.469-.148-.199-1.207-1.605-1.207-3.062 0-1.457.764-2.174 1.035-2.471.271-.297.592-.371.789-.371.197 0 .395.002.568.01.182.009.426-.069.666.508.246.592.838 2.047.912 2.195.074.148.123.32.025.518-.099.197-.148.32-.296.494-.148.173-.312.386-.445.518-.148.148-.303.309-.13.605.173.297.768 1.267 1.649 2.052 1.133 1.01 2.088 1.323 2.385 1.471.296.148.469.124.642-.074.173-.198.741-.864.939-1.161.197-.296.395-.247.666-.148.272.099 1.728.815 2.024.963.296.148.494.222.568.346.074.123.074.716-.172 1.409z"/></svg>
+              </span>
+              <span style="flex:1; text-align:center;">
+                <span style="display:block; font-size:15px; font-weight:800;">موٹر سائیکل کی سروس گھر پر بک کرنے کے لیے واٹس ایپ کریں</span>
+                <span style="display:block; font-size:12px; font-weight:800; color:#0e4b28; margin-top:2px;">www.dastak90807.com • کوڈ: <span class="ltr">90807</span></span>
+                <span style="display:block; font-size:12.5px; font-weight:800; margin-top:1px;"><span class="ltr">+92-345-5583530</span></span>
+              </span>
+            </a>
+          </div>
+
+          <div class="secondary-actions-grid">
+            <button type="button" id="downloadPdfBtn" onclick="downloadPdfSlip()" class="btn-pdf" aria-label="PDF رسید: دستک 90807 واٹر مارک کے ساتھ فیس کا اندازہ ڈاؤن لوڈ کریں (انگریزی میں)‏">
+              <svg aria-hidden="true" aria-label="PDF download icon" focusable="false" width="16" height="16" fill="none" stroke="#f3b722" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+              <span id="downloadPdfBtnText">PDF رسید محفوظ کریں (انگریزی)‏</span>
+            </button>
+
+            <button type="button" id="copySummaryBtn" onclick="copyFeeSummary()" class="btn-copy" aria-label="خلاصہ کاپی کریں: فیس کا خلاصہ کلپ بورڈ پر کاپی کریں">
+              <svg aria-hidden="true" aria-label="Copy icon" focusable="false" width="16" height="16" fill="none" stroke="#146336" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+              <span id="copySummaryBtnText">خلاصہ کاپی کریں</span>
+            </button>
+          </div>
+        </div>
+        <p id="sumPsidNote" style="margin:8px 2px 0; font-size:12px; line-height:1.5; color:#475569;">آپ کا حتمی PSID دستک سسٹم بناتا ہے اور اس میں 950 روپے فیسیلیٹیٹر چارجز شامل ہیں۔ اس کے لیے الگ PSID نہیں ہوتا۔</p>
+        <p id="sumPayChargeNote" style="margin:6px 2px 0; font-size:12.5px; line-height:1.5; font-weight:700; color:#78350f;">PSID کی ادائیگی پر آپ کا بینک یا پیمنٹ ایپ تقریباً 15 روپے سروس چارجز بھی لے سکتی ہے۔</p>
+
+        <!-- Actions -->
+
+      </div>
+
       <!-- LEFT COLUMN -->
       <div class="left-stack">
 
@@ -1596,107 +1711,9 @@
         </div>
       </div>
 
-      <!-- RIGHT COLUMN: Estimated Cost Summary & Actions -->
-      <div class="website-card">
-        <div class="card-head">
-          <div>
-            <h3 class="card-title">تخمینی لاگت کا خلاصہ</h3>
-            <p id="summarySubLabel" style="font-size:12px; font-weight:700; color:#146336; margin-top:2px;">—</p>
-          </div>
-          <span class="est-badge">تخمینی لاگت</span>
-        </div>
 
-        <!-- EV exemption notice -->
-        <div id="evNoticeBox" class="notice-green-box hidden">
-          <div style="color:#0e4b28; font-weight:800; font-size:12.5px; text-transform:uppercase;">EV بائیک شیڈول</div>
-          <p lang="ur" dir="rtl" class="urdu-text notice-urdu-inner">
-            <strong>الیکٹرک بائیک رعایت:</strong> الیکٹرک موٹر سائیکل (EV Bike) کی نئی رجسٹریشن پر رجسٹریشن فیس میں 95% رعایت ملتی ہے (1,000 روپے میں سے 950 روپے کم)۔ لائف ٹائم ٹوکن 1,500 روپے، سمارٹ کارڈ 1,300 روپے اور نمبر پلیٹ 1,000 روپے لاگو ہوتے ہیں۔
-          </p>
-          <p class="ur-hide" style="font-size:12px; color:#334155;">
-            <strong>EV بائیک شیڈول:</strong> New electric motorcycles get a 95% discount on the registration fee (Rs. 950 off Rs. 1,000). Life Time Token (Rs. 1,500), Registration Card (Rs. 1,300) and Reg Mark Fee (Rs. 1,000) apply.
-          </p>
-        </div>
-
-        <!-- Non-filer notice -->
-        <div id="nonFilerNoticeBox" class="notice-amber-box hidden" style="font-size:12px;">
-          <strong>نان فائلر ٹیکس نوٹ:</strong>  <strong>نان فائلرز</strong> کے لیے نئی موٹر سائیکل کی رجسٹریشن پر ایکسائز فیس کے علاوہ PSID چالان میں FBR ود ہولڈنگ / ایڈوانس ٹیکس (انوائس کے مطابق تقریباً Rs. 1,500–3,000) بھی لگ سکتا ہے۔ </div>
-
-        <!-- Itemized summary rows -->
-        <div class="summary-list">
-          <div class="summary-item">
-            <span id="sumBaseLabel" style="color:#475569;">ٹرانسفر فیس:</span>
-            <span id="sumBaseVal" style="font-weight:700;">Rs. 0</span>
-          </div>
-          <div id="sumEvDiscountRow" class="summary-item hidden">
-            <span style="color:#475569;"><span lang="ur">الیکٹرک گاڑی رعایت</span> (Electric Vehicle Discount Reg Fee):</span>
-            <span id="sumEvDiscountVal" style="font-weight:700; color:#0e4b28;">- Rs. 950</span>
-          </div>
-          <div class="summary-item">
-            <span style="color:#475569;"><span lang="ur">سمارٹ کارڈ فیس</span> (Automated Registration Card Fee):</span>
-            <span id="sumSmartCardVal" style="font-weight:700;">Rs. 0</span>
-          </div>
-          <div class="summary-item">
-            <span style="color:#475569;"><span lang="ur">نمبر پلیٹ</span> (Additional Reg Mark Fee):</span>
-            <span id="sumPlateVal" style="font-weight:700;">Rs. 0</span>
-          </div>
-          <div class="summary-item">
-            <span id="sumTokenLabel" style="color:#475569;">لائف ٹائم ٹوکن ٹیکس:</span>
-            <span id="sumTokenVal" style="font-weight:700; color:#b45309;">Rs. 0</span>
-          </div>
-          <div id="sumLateFineRow" class="summary-item hidden" style="background:#fef2f2; border:1px solid #fecaca; color:#7f1d1d;">
-            <span style="font-weight:600;">تاخیر سے رجسٹریشن فیس (Late Registration Fee، &gt;30 دن):</span>
-            <span id="sumLateFineVal" style="font-weight:800;">+ Rs. 500</span>
-          </div>
-          <div class="summary-item-govt">
-            <span>تخمینی سرکاری فیس:</span>
-            <span id="sumGovtTotal" style="font-size:15.5px;">Rs. 0</span>
-          </div>
-          <div id="sumFacilitatorRow" class="summary-item">
-            <span style="color:#475569;">فیسیلیٹیٹر چارجز (آپ کے PSID میں):</span>
-            <span id="sumFacilitatorVal" style="font-weight:700; color:#146336;">+ Rs. 950</span>
-          </div>
-        </div>
-
-        <!-- Grand total -->
-        <div class="grand-total-banner">
-          <div>
-            <span style="font-size:11px; text-transform:uppercase; letter-spacing:0.06em; color:#a7f3d0; font-weight:800; display:block;">کل تخمینی لاگت</span>
-            <span id="sumGrandSubtitle" style="font-size:11px; color:#d1fae5;">(تخمینی سرکاری فیس + فیسیلیٹیٹر چارجز = آپ کا PSID)‏</span>
-          </div>
-          <div id="sumGrandTotal" class="grand-amount" aria-live="polite" aria-atomic="true">Rs. 0</div>
-        </div>
-        <p id="sumPsidNote" style="margin:8px 2px 0; font-size:12px; line-height:1.5; color:#475569;">آپ کا حتمی PSID دستک سسٹم بناتا ہے اور اس میں 950 روپے فیسیلیٹیٹر چارجز شامل ہیں۔ اس کے لیے الگ PSID نہیں ہوتا۔</p>
-        <p id="sumPayChargeNote" style="margin:6px 2px 0; font-size:12.5px; line-height:1.5; font-weight:700; color:#78350f;">PSID کی ادائیگی پر آپ کا بینک یا پیمنٹ ایپ تقریباً 15 روپے سروس چارجز بھی لے سکتی ہے۔</p>
-
-        <!-- Actions -->
-        <div class="no-print">
-          <div id="waBookingWrapper">
-            <a id="waBookingLink" href="https://wa.me/923455583530" target="_blank" rel="noopener noreferrer" class="wa-gold-cta">
-              <span class="wa-icon-circle">
-                <svg aria-hidden="true" aria-label="WhatsApp icon" focusable="false" width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.76.459 3.477 1.332 4.992L2 22l5.188-1.359a9.927 9.927 0 004.843 1.258h.004c5.515 0 9.969-4.454 9.969-9.969A9.93 9.93 0 0019.08 4.92 9.903 9.903 0 0012.031 2zm5.822 14.281c-.246.693-1.434 1.326-1.984 1.408-.508.076-1.152.108-1.859-.117-.43-.137-.98-.32-1.686-.625-2.969-1.281-4.908-4.27-5.057-4.469-.148-.199-1.207-1.605-1.207-3.062 0-1.457.764-2.174 1.035-2.471.271-.297.592-.371.789-.371.197 0 .395.002.568.01.182.009.426-.069.666.508.246.592.838 2.047.912 2.195.074.148.123.32.025.518-.099.197-.148.32-.296.494-.148.173-.312.386-.445.518-.148.148-.303.309-.13.605.173.297.768 1.267 1.649 2.052 1.133 1.01 2.088 1.323 2.385 1.471.296.148.469.124.642-.074.173-.198.741-.864.939-1.161.197-.296.395-.247.666-.148.272.099 1.728.815 2.024.963.296.148.494.222.568.346.074.123.074.716-.172 1.409z"/></svg>
-              </span>
-              <span style="flex:1; text-align:center;">
-                <span style="display:block; font-size:15px; font-weight:800;">موٹر سائیکل کی سروس گھر پر بک کرنے کے لیے واٹس ایپ کریں</span>
-                <span style="display:block; font-size:12px; font-weight:800; color:#0e4b28; margin-top:2px;">www.dastak90807.com • کوڈ: <span class="ltr">90807</span></span>
-                <span style="display:block; font-size:12.5px; font-weight:800; margin-top:1px;"><span class="ltr">+92-345-5583530</span></span>
-              </span>
-            </a>
-          </div>
-
-          <div class="secondary-actions-grid">
-            <button type="button" id="downloadPdfBtn" onclick="downloadPdfSlip()" class="btn-pdf" aria-label="PDF رسید: دستک 90807 واٹر مارک کے ساتھ فیس کا اندازہ ڈاؤن لوڈ کریں (انگریزی میں)‏">
-              <svg aria-hidden="true" aria-label="PDF download icon" focusable="false" width="16" height="16" fill="none" stroke="#f3b722" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-              <span id="downloadPdfBtnText">PDF رسید محفوظ کریں (انگریزی)‏</span>
-            </button>
-
-            <button type="button" id="copySummaryBtn" onclick="copyFeeSummary()" class="btn-copy" aria-label="خلاصہ کاپی کریں: فیس کا خلاصہ کلپ بورڈ پر کاپی کریں">
-              <svg aria-hidden="true" aria-label="Copy icon" focusable="false" width="16" height="16" fill="none" stroke="#146336" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
-              <span id="copySummaryBtnText">خلاصہ کاپی کریں</span>
-            </button>
-          </div>
-        </div>
-
-        <div class="disclaimer-box">
+      <!-- Note and disclaimer: below the summary and fee tables -->
+      <div class="disclaimer-box">
           <p lang="ur" dir="rtl" class="urdu-text" style="color:#1e293b; font-weight:500; margin-bottom:8px;">
             <strong>اہم وضاحت (Estimated Cost):</strong> اس کیلکولیٹر میں دکھائی گئی تمام فیسیں صرف شہریوں کی رہنمائی کے لیے <strong>تخمینی لاگت (Estimated Cost)</strong> ہیں۔ اصل اور حتمی سرکاری چالان (PSID) <strong>پنجاب ایکسائز اینڈ ٹیکسیشن / مریم کی دستک</strong> سسٹم میں خودکار طریقے سے جنریٹ ہوتا ہے۔
           </p>
@@ -1704,8 +1721,6 @@
             <strong>ڈسکلیمر:</strong> All amounts shown above are <strong>Estimated Costs</strong> for citizen guidance only. The actual and final official challan (PSID) is automatically generated by the <strong>Punjab Excise &amp; Maryam Ki Dastak</strong> system at the time of application processing.
           </p>
         </div>
-      </div>
-
     </div>
 
 
