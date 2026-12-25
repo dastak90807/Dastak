@@ -148,7 +148,7 @@ def build(ns):
                f'<p>مریم کی دستک کے رجسٹرڈ فیسیلیٹیٹر <b>محمد عثمان (کوڈ {CODE})</b> آپ کے شناختی کارڈ، لائسنس، پاسپورٹ اور تصویر کی جانچ کر کے درخواست درست طریقے سے جمع کروا سکتے ہیں، تاکہ کاغذات کی غلطی سے فائل نہ رکے۔</p>'
                f'<div class="row"><a class="btn g" data-ga-event="guide_whatsapp_click" href="{WA_IDP}">واٹس ایپ پر پوچھیں</a></div></aside>')
     cta_close = (f'<div class="card book guide-cta" aria-labelledby="cta-final"><h2 id="cta-final">IDP کی تجدید یا ڈپلیکیٹ میں مدد چاہیے؟</h2>'
-                 f'<p>میں <b>محمد عثمان</b> ہوں، مریم کی دستک کا رجسٹرڈ فیسیلیٹیٹر (<b>کوڈ {CODE}</b>)۔ میں <b><span class="ltr">800+</span> شہریوں</b> کی مدد کر چکا ہوں اور میری <b>5 اسٹار ریٹنگ</b> ہے۔ پنجاب بھر میں IDP کی تجدید اور ڈپلیکیٹ کے لیے شفاف آن لائن مدد دستیاب ہے۔</p>'
+                 f'<p>میں <b>محمد عثمان</b> ہوں، مریم کی دستک کا رجسٹرڈ فیسیلیٹیٹر (<b>کوڈ {CODE}</b>)۔ میں <b><span class="ltr">800+</span> شہریوں</b> کی مدد کر چکا ہوں اور گوگل پر میری <b>بہترین ریٹنگ</b> ہے۔ پنجاب بھر میں IDP کی تجدید اور ڈپلیکیٹ کے لیے شفاف آن لائن مدد دستیاب ہے۔</p>'
                  f'<div class="row"><a class="btn g" data-ga-event="guide_whatsapp_click" href="{WA_IDP}">واٹس ایپ {PHONE}</a>'
                  f'<a class="btn o" data-ga-event="guide_calculator_click" href="{CALC}">اپنی فیس کا اندازہ لگائیں</a></div></div>')
 
