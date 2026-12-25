@@ -490,6 +490,19 @@
       }
     }
 
+    .expiry-lost-row { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr; gap: 16px; }
+    .expiry-lost-row.is-solo { display: contents; }
+    #possessionWrapper > label { box-sizing: border-box; }
+    @media (min-width: 768px) {
+      .expiry-lost-row:not(.is-solo) { grid-template-columns: 1fr 1fr; gap: 0 16px; }
+      .expiry-lost-row:not(.is-solo) > #expiryWrapper { display: contents; }
+      .expiry-lost-row:not(.is-solo) .expiry-header-bar { grid-column: 1; grid-row: 1; }
+      .expiry-lost-row:not(.is-solo) .expiry-trigger-btn { grid-column: 1; grid-row: 2; }
+      .expiry-lost-row:not(.is-solo) #expiryWrapper > p { grid-column: 1; grid-row: 3; }
+      .expiry-lost-row:not(.is-solo) > #possessionWrapper { grid-column: 2; grid-row: 2; }
+      .expiry-lost-row:not(.is-solo) > #possessionWrapper > label { height: 100%; }
+    }
+
     .field-label {
       display: block;
       font-size: 12px;
@@ -1380,7 +1393,8 @@
           </div>
         </div>
 
-        <div id="expiryWrapper" class="span-2-lg">
+        <div id="expiryRow" class="expiry-lost-row">
+        <div id="expiryWrapper">
           <div class="expiry-header-bar">
             <label for="expiryDisplayBtn" class="field-label" style="margin-bottom:0;">
               <span class="field-num">4.</span> License Expiry Date (<span lang="ur">میعاد ختم ہونے کی تاریخ</span> — Tap to Open Calendar)
@@ -1407,6 +1421,7 @@
             <input type="checkbox" id="licensePossession" onchange="calculateAll()" style="width:24px; height:24px; accent-color:#146336; flex:none;" aria-label="My old license card is lost, adds Rs 200">
             <span>My old license card is lost <span style="white-space:nowrap;">(+Rs.&nbsp;200)</span></span>
           </label>
+        </div>
         </div>
       </div>
     </div>
@@ -2713,12 +2728,13 @@
           if (["1", "2", "3"].includes(currentVal)) validitySelect.value = currentVal;
         } else {
           validityWrapper.style.display = "block";
-          expiryWrapper.style.display = "block";
+          expiryWrapper.style.display = "";
           possessionWrapper.style.display = "block";
           buildValidityOptions(5);
           if (currentVal) validitySelect.value = currentVal;
         }
 
+        $("expiryRow").classList.toggle("is-solo", expiryWrapper.style.display === "none");
         renumberFields();
         syncValidityPillsFromSelect();
         calculateAll();
@@ -2747,6 +2763,13 @@
         const expiryVal = $("expiryDateValue").value;
         const cat = dlimsCategories[catKey];
 
+        // Renewal is not open while more than 1 year of validity is left
+        let tooEarly = false;
+        if (mode === "renewal" && expiryVal) {
+          const [y, m, d] = expiryVal.split("-").map(Number);
+          tooEarly = makeUTCDate(y, m, d) > addYearsUTC(todayUTC(), 1);
+        }
+
         let isReady = false;
         if (mode && catKey && cat) {
           if (mode === "duplicate") {
@@ -2754,11 +2777,15 @@
           } else if (mode === "fresh") {
             isReady = Boolean(validityVal);
           } else if (mode === "international" || mode === "renewal") {
-            isReady = Boolean(validityVal && (mode !== "renewal" || expiryVal));
+            isReady = Boolean(validityVal && (mode !== "renewal" || (expiryVal && !tooEarly)));
           }
         }
 
-        $("needExpiryMsg").classList.toggle("hidden", !(mode === "renewal" && cat && validityVal && !expiryVal));
+        const askExpiry = mode === "renewal" && cat && validityVal && !expiryVal;
+        setText("needExpiryMsg", tooEarly
+          ? "Your license is valid for more than 1 year, so renewal is not open yet. Lost or damaged card? Choose Duplicate License."
+          : "Select the expiry date on your card to see your fee.");
+        $("needExpiryMsg").classList.toggle("hidden", !(askExpiry || tooEarly));
         const blankCard = $("blankPromptCard");
         const resultsBox = $("resultsContainer");
 
