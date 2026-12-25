@@ -503,6 +503,12 @@
       .expiry-lost-row:not(.is-solo) > #possessionWrapper > label { height: 100%; }
     }
 
+    #validityYears { display: none; }
+    #validityQuickPills { margin-top: 0; }
+    #validityQuickPills .year-pill-btn { min-height: 46px; border-radius: 12px; font-size: 14px; }
+    @media (max-width: 360px) { #validityQuickPills .year-pill-btn { font-size: 12px; padding-left: 0; padding-right: 0; white-space: nowrap; } }
+    .expiry-header-bar { justify-content: flex-start !important; column-gap: 10px !important; }
+
     .field-label {
       display: block;
       font-size: 12px;
@@ -1373,10 +1379,10 @@
         </div>
 
         <div id="validityWrapper">
-          <label for="validityYears" class="field-label">
+          <div class="field-label" id="validityLabel">
             <span class="field-num">3.</span> Validity Duration (Years) <span class="req-star">*</span>
-          </label>
-          <select id="validityYears" onchange="syncValidityPillsFromSelect(); calculateAll();" class="form-select" aria-label="Validity Duration in years, 1 to 5 years">
+          </div>
+          <select id="validityYears" hidden onchange="syncValidityPillsFromSelect(); calculateAll();" class="form-select" aria-label="Validity Duration in years, 1 to 5 years">
             <option value="" selected>-- Select Validity --</option>
             <option value="1">1 Year</option>
             <option value="2">2 Years</option>
@@ -1384,7 +1390,7 @@
             <option value="4">4 Years</option>
             <option value="5">5 Years</option>
           </select>
-          <div id="validityQuickPills" class="pills-grid-5" role="group" aria-label="Quick validity selection">
+          <div id="validityQuickPills" class="pills-grid-5" role="group" aria-labelledby="validityLabel">
             <button type="button" data-yr="1" onclick="setValidityFromPill('1')" class="year-pill-btn" aria-label="1 Year validity">1 Yr</button>
             <button type="button" data-yr="2" onclick="setValidityFromPill('2')" class="year-pill-btn" aria-label="2 Years validity">2 Yrs</button>
             <button type="button" data-yr="3" onclick="setValidityFromPill('3')" class="year-pill-btn" aria-label="3 Years validity">3 Yrs</button>
@@ -1397,7 +1403,7 @@
         <div id="expiryWrapper">
           <div class="expiry-header-bar">
             <label for="expiryDisplayBtn" class="field-label" style="margin-bottom:0;">
-              <span class="field-num">4.</span> License Expiry Date (<span lang="ur">میعاد ختم ہونے کی تاریخ</span> — Tap to Open Calendar)
+              <span class="field-num">4.</span> License Expiry Date
             </label>
             <div style="display:flex; align-items:center; gap:8px;">
               <span id="expiryLiveBadge" class="badge-status badge-valid hidden" aria-live="polite">
