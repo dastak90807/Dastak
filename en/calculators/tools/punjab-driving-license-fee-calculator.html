@@ -3185,15 +3185,15 @@
           docs: !showFacilitatorFee ? null
             : mode === "renewal" ? { title: "Documents you need for renewal", items: [
                 "Original CNIC (both sides)", "Live photo on a plain white background", "Old driving license (both sides)",
-                "Medical certificate: age 50 or above, or commercial license", "Lost license: FIR or loss report"] }
+                "Medical certificate: age 50+, or commercial license (LTV, HTV, PSV, rickshaw)", "Lost license: FIR or loss report"] }
             : mode === "duplicate" ? { title: "Documents you need for a duplicate license", items: [
                 "Original CNIC (both sides)", "Live photo on a plain white background",
                 "Lost license: loss report. Stolen license: loss report or FIR",
                 "Damaged license: loss report only if the card cannot be read",
-                "Medical certificate: age 50 or above, or commercial license"] }
+                "Medical certificate: age 50+, or commercial license (LTV, HTV, PSV, rickshaw)"] }
             : mode === "international" ? { title: "Documents you need for an International Driving Permit", items: [
                 "Original CNIC", "Valid driving license", "Passport valid for at least 6 months, with visa",
-                "Live photo on a plain white background", "Medical certificate: age 50 or above",
+                "Live photo on a plain white background", "Medical certificate: age 50+, or commercial license (LTV, HTV, PSV, rickshaw)",
                 "Lost original: FIR or loss report"] }
             : null,
           hasLateFine: combinedFine > 0 && !isDastakRestricted,
