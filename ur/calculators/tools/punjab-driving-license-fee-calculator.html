@@ -1050,6 +1050,8 @@
       transition: all 0.15s ease;
     }
 
+    .calendar-day-btn:disabled, .calendar-day-btn:disabled:hover { color: #cbd5e1; background: transparent; font-weight: 400; cursor: not-allowed; }
+
     .calendar-day-btn:hover {
       background: #dcfce7;
       color: var(--dastak-green);
@@ -1867,6 +1869,7 @@
           <div>S</div><div>M</div><div>T</div><div>W</div><div>T</div><div>F</div><div>S</div>
         </div>
         <div id="calDaysGrid" class="cal-grid-7" style="row-gap:4px; padding:4px 0;"></div>
+        <p lang="ur" dir="rtl" style="margin:6px 0 2px; font-size:13px; line-height:2; color:#475569;">کارڈ کی میعاد آج سے ایک سال سے زیادہ باقی ہے؟ ابھی تجدید نہیں ہو سکتی۔ کارڈ گم یا خراب ہو تو <strong>ڈپلیکیٹ لائسنس</strong> منتخب کریں۔</p>
       </div>
 
       <div class="cal-footer">
@@ -1925,7 +1928,10 @@
       const SHORT_MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
       const SHORT_DAYS   = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
       const CAL_MIN_YEAR = 1985;
-      const CAL_MAX_YEAR = Math.max(2031, new Date().getFullYear() + 6);
+      // Calendar stops 1 year from today: renewal is not open before that
+      const CAL_MAX_UTC = addYearsUTC(todayUTC(), 1);
+      const CAL_MAX_YEAR = new Date(CAL_MAX_UTC).getUTCFullYear();
+      const CAL_MAX_MONTH = new Date(CAL_MAX_UTC).getUTCMonth();
 
       let fineRowsVisible = true;
       const _now0 = new Date();
@@ -2210,6 +2216,7 @@
       function clampCalView() {
         if (calViewYear > CAL_MAX_YEAR) { calViewYear = CAL_MAX_YEAR; calViewMonth = 11; }
         if (calViewYear < CAL_MIN_YEAR) { calViewYear = CAL_MIN_YEAR; calViewMonth = 0; }
+        if (calViewYear === CAL_MAX_YEAR && calViewMonth > CAL_MAX_MONTH) { calViewMonth = CAL_MAX_MONTH; }
       }
 
       function openCalendarModal() {
@@ -2245,7 +2252,7 @@
         let y = calViewYear;
         if (m < 0) { m = 11; y--; }
         else if (m > 11) { m = 0; y++; }
-        if (y > CAL_MAX_YEAR || y < CAL_MIN_YEAR) return; // stay inside the year list
+        if (y > CAL_MAX_YEAR || y < CAL_MIN_YEAR || (y === CAL_MAX_YEAR && m > CAL_MAX_MONTH)) return; // stay inside the allowed range
         calViewMonth = m;
         calViewYear = y;
         renderCalendarModal();
@@ -2254,6 +2261,7 @@
       function onCalMonthYearSelect() {
         calViewMonth = parseInt($("calMonthSelect").value, 10);
         calViewYear  = parseInt($("calYearSelect").value, 10);
+        clampCalView();
         renderCalendarModal();
       }
 
@@ -2267,6 +2275,9 @@
       function renderCalendarModal() {
         $("calMonthSelect").value = String(calViewMonth);
         $("calYearSelect").value  = String(calViewYear);
+        Array.from($("calMonthSelect").options).forEach((o) => {
+          o.disabled = calViewYear === CAL_MAX_YEAR && Number(o.value) > CAL_MAX_MONTH;
+        });
 
         const selDateObj = new Date(calTempSelected.year, calTempSelected.month, calTempSelected.day);
         const dayName = SHORT_DAYS[selDateObj.getDay()];
@@ -2289,7 +2300,8 @@
             calTempSelected.day === d;
           const isToday =
             now.getFullYear() === calViewYear && now.getMonth() === calViewMonth && now.getDate() === d;
-          html += `<div><button type="button" data-day="${d}" onclick="selectCalendarDay(${d})" aria-pressed="${isSelected}" aria-label="${d} ${MONTH_NAMES[calViewMonth]} ${calViewYear}${isToday ? " (today)" : ""}" class="calendar-day-btn${isSelected ? " calendar-day-selected" : ""}${isToday ? " calendar-day-today" : ""}">${d}</button></div>`;
+          const isTooFar = makeUTCDate(calViewYear, calViewMonth + 1, d) > CAL_MAX_UTC;
+          html += `<div><button type="button" data-day="${d}" ${isTooFar ? "disabled" : ""} onclick="selectCalendarDay(${d})" aria-pressed="${isSelected}" aria-label="${d} ${MONTH_NAMES[calViewMonth]} ${calViewYear}${isToday ? " (today)" : ""}" class="calendar-day-btn${isSelected ? " calendar-day-selected" : ""}${isToday ? " calendar-day-today" : ""}">${d}</button></div>`;
         }
         $("calDaysGrid").innerHTML = html;
       }
