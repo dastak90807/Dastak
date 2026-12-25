@@ -2470,6 +2470,28 @@
       /* ==========================================================================
          DIRECT DEPENDENCY-FREE PDF SLIP GENERATOR WITH DIAGONAL (-28°) WATERMARK
       ========================================================================== */
+      // Short download name: service, category, then expiry date (or download date)
+      function pdfFileStem(mode, category) {
+        const services = { renewal: "renewal", fresh: "new", duplicate: "duplicate", international: "international" };
+        const categories = {
+          mcycle: "motorcycle", mcycle_car: "motorcycle-car-jeep", car: "car-jeep", ltv: "ltv",
+          mcycle_ltv: "motorcycle-ltv", htv: "htv", mcycle_htv: "motorcycle-htv",
+          trac_com: "tractor-commercial", rickshaw: "rickshaw",
+          mcycle_car_agri: "motorcycle-car-jeep-tractor-agri",
+          mcycle_ltv_com: "motorcycle-ltv-tractor-commercial",
+          ltv_psv: "ltv-psv", htv_psv: "htv-psv", trac_agri: "tractor-agri", invalid: "invalid-carriage"
+        };
+        return ["license", services[mode], categories[category]].filter(Boolean).join("-");
+      }
+
+      function pdfFileName(r) {
+        const now = new Date();
+        const two = (n) => String(n).padStart(2, "0");
+        const today = two(now.getDate()) + "-" + two(now.getMonth() + 1) + "-" + now.getFullYear();
+        const date = r.fileExpiry ? "exp-" + r.fileExpiry : today;
+        return r.fileStem + "-" + date + "-dastak-90807.pdf";
+      }
+
       function downloadPdfSlip() {
         if (!latestReceiptData || brandLocked) return;
         const r = latestReceiptData;
@@ -2715,7 +2737,7 @@
         const url = URL.createObjectURL(blob);
         const a = _d.createElement("a");
         a.href = url;
-        a.download = "Dastak_90807_Driving_License_Fee_Estimate.pdf";
+        a.download = pdfFileName(r);
         a.rel = "noopener";
         _d.body.appendChild(a);
         a.click();
@@ -3171,6 +3193,8 @@
           generatedDate: new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" }),
           serviceLabel: serviceLabel,
           categoryLabel: cat.label,
+          fileStem: pdfFileStem(mode, $("licenseCategory").value),
+          fileExpiry: expiryDMY ? expiryVal.split("-").reverse().join("-") : "",
           validityLabel: validityText,
           expiryLabel: expiryDMY,
           expiryStatus: (() => {
