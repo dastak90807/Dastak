@@ -1407,14 +1407,10 @@
         </div>
 
         <div id="possessionWrapper">
-          <label for="licensePossession" class="field-label">
-            <span class="field-num">5.</span> Original License Available? <span class="req-star">*</span>
+          <label for="licensePossession" style="display:flex; gap:12px; align-items:center; padding:14px; border:2px solid #146336; border-radius:12px; background:#f0fdf4; font-weight:800; font-size:15px; line-height:1.6; color:#0e4b28; cursor:pointer;">
+            <input type="checkbox" id="licensePossession" onchange="calculateAll()" style="width:24px; height:24px; accent-color:#146336; flex:none;" aria-label="My old license card is lost, adds Rs 200">
+            <span>My old license card is lost <span style="white-space:nowrap;">(+Rs.&nbsp;200)</span></span>
           </label>
-          <select id="licensePossession" onchange="calculateAll()" class="form-select" aria-label="Original License Available? Yes in possession or No lost or missing">
-            <option value="" selected>-- Select Option --</option>
-            <option value="yes">Yes — Available in Possession (Rs. 0)</option>
-            <option value="no" id="possessionNoOption">No — Lost / Missing (+Rs. 200 Duplicate Fee)</option>
-          </select>
         </div>
       </div>
     </div>
@@ -2735,7 +2731,7 @@
         $("serviceType").value = "";
         $("licenseCategory").value = "";
         $("validityYears").value = "";
-        $("licensePossession").value = "";
+        $("licensePossession").checked = false;
         if (!fineRowsVisible) toggleFineRows();
         syncValidityPillsFromSelect();
         clearExpiryDate();
@@ -2750,7 +2746,7 @@
         const mode = $("serviceType").value;
         const catKey = $("licenseCategory").value;
         const validityVal = $("validityYears").value;
-        const possessionVal = $("licensePossession").value;
+        const possessionVal = $("licensePossession").checked ? "no" : "yes";
         const expiryVal = $("expiryDateValue").value;
         const cat = dlimsCategories[catKey];
 
@@ -3114,8 +3110,6 @@
         _bootstrapped = true;
         initIframeAutoResize();
         initCalendarSelects();
-        const lostOpt = $("possessionNoOption");
-        if (lostOpt) lostOpt.textContent = `No — Lost / Missing (+${fmtRs(LOST_ORIGINAL_ADDON)} Duplicate Fee)`;
         resetToBlankState();
         verifyBrandIntegrity();
 
