@@ -1576,6 +1576,7 @@
           <div id="sumGrandTotal" class="grand-amount" aria-live="polite" aria-atomic="true">Rs. 0</div>
         </div>
         <p id="sumPsidNote" style="margin:8px 2px 0; font-size:12px; line-height:1.5; color:#475569;">آپ کا حتمی PSID دستک سسٹم بناتا ہے اور اس میں 950 روپے فیسیلیٹیٹر چارجز شامل ہیں۔ اس کے لیے الگ PSID نہیں ہوتا۔</p>
+        <p id="sumPayChargeNote" style="margin:6px 2px 0; font-size:12.5px; line-height:1.5; font-weight:700; color:#78350f;">PSID کی ادائیگی پر آپ کا بینک یا پیمنٹ ایپ تقریباً 15 روپے سروس چارجز بھی لے سکتی ہے۔</p>
 
         <!-- Action Buttons -->
         <div class="no-print">
@@ -2487,6 +2488,8 @@
         // Disclaimer & footer (footer split onto lines that fit the page)
         y -= 10;
         pdfText(ops, { text: "Disclaimer: Amounts shown are Estimated Costs for guidance. Final PSID is auto-generated on Maryam Ki Dastak.", size: 8.5, color: "0.38 0.42 0.45", x: 40, y: y, maxW: 515 });
+        y -= 12;
+        pdfText(ops, { text: "Your bank or payment app may also charge about Rs 15 when you pay the PSID.", size: 8.5, bold: true, color: "0.47 0.21 0.06", x: 40, y: y, maxW: 515 });
         ops.push("0.80 0.85 0.82 RG 0.8 w 40 62 m 555 62 l S");
         pdfText(ops, { text: "Dastak Online Document Facilitation - Muhammad Usman (Registered Facilitator Code: 90807)", size: 9, bold: true, color: GREEN, x: 40, y: 48, maxW: 515 });
         pdfText(ops, { text: "Doorstep help in Gujar Khan & Rawalpindi. Online services across Punjab.", size: 8.5, color: "0.25 0.30 0.28", x: 40, y: 36, maxW: 515 });
@@ -3017,6 +3020,7 @@
             (expiryDMY ? `• Expiry Date: ${expiryDMY}\n` : "") +
             `• Est. Govt Fee: ${fmtRs(govtTotal)}\n` +
             `• Est. Total with Doorstep Service: ${fmtRs(grandTotal)}\n` +
+            `Your bank or payment app may also charge about Rs 15 when you pay the PSID.\n` +
             `Please guide me for processing.`
           );
           $("waBookingLink").href = `https://wa.me/923455583530?text=${waText}`;
