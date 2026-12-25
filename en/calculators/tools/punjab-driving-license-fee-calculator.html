@@ -265,6 +265,13 @@
       }
     }
 
+    @media (max-width: 767px) {
+      .brand-bar .logo-box,
+      .brand-bar .header-actions .pill-btn-gold {
+        display: none;
+      }
+    }
+
     .logo-box {
       display: flex;
       align-items: center;
@@ -1454,19 +1461,145 @@
     <!-- 4. RESULTS CONTAINER -->
     <div id="resultsContainer" class="results-grid hidden">
 
-      <!-- LEFT COLUMN: Official DLIMS 2.0 Breakdown Schedule -->
+      <!-- SUMMARY (first): Estimated Cost Summary & Actions -->
+      <div class="website-card">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding-bottom:12px; margin-bottom:16px; border-bottom:1px solid #e2e8f0;">
+          <div>
+            <h3 class="card-title">Estimated Cost Summary</h3>
+            <p id="summarySubLabel" style="font-size:12px; font-weight:700; color:#146336; margin-top:2px;">—</p>
+          </div>
+          <span class="est-badge">Estimated Cost</span>
+        </div>
+
+        <!-- Fresh Regular License & Learner Permit Policy Notice -->
+        <div id="freshLearnerNoticeBox" class="notice-green-box hidden">
+          <div style="display:flex; align-items:center; gap:8px; color:#0e4b28; font-weight:800; font-size:12.5px; text-transform:uppercase;">
+            <span>Maryam Ki Dastak Learner &amp; Regular License Policy</span>
+          </div>
+          <p lang="ur" dir="rtl" class="urdu-text notice-urdu-inner">
+            <strong>اہم وضاحت:</strong> مریم کی دستک کے ذریعے آپ گھر بیٹھے <strong>فریش لرنر پرمٹ (نیا لرنر)</strong> یا <strong>لرنر رینیول</strong> کی سہولت حاصل کر سکتے ہیں، جبکہ <strong>ریگولر ڈرائیونگ لائسنس</strong> کے حصول (ڈرائیونگ ٹیسٹ اور بائیو میٹرک) کے لیے آپ کو قریبی <strong>ڈرائیونگ لائسنس سینٹر</strong> یا <strong>پولیس خدمت مرکز (PKM)</strong> وزٹ کرنا ضروری ہے۔
+          </p>
+          <p style="font-size:12px; color:#334155; margin-bottom:12px;">
+            <strong>Important Note:</strong> Through <strong>Maryam Ki Dastak</strong>, you can avail doorstep services for <strong>Fresh Learner Permit (New Learner)</strong> and <strong>Learner Permit Renewal</strong> at home. However, to obtain a <strong>Fresh Regular Driving License</strong>, visiting your nearest <strong>Driving License Center or Police Khidmat Markaz (PKM)</strong> is mandatory.
+          </p>
+          <a id="waLearnerBtn" href="https://wa.me/923455583530" target="_blank" rel="noopener noreferrer" class="wa-gold-cta no-print">
+            <span class="wa-icon-circle">
+              <svg aria-hidden="true" aria-label="WhatsApp icon" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.76.459 3.477 1.332 4.992L2 22l5.188-1.359a9.927 9.927 0 004.843 1.258h.004c5.515 0 9.969-4.454 9.969-9.969A9.93 9.93 0 0019.08 4.92 9.903 9.903 0 0012.031 2zm5.822 14.281c-.246.693-1.434 1.326-1.984 1.408-.508.076-1.152.108-1.859-.117-.43-.137-.98-.32-1.686-.625-2.969-1.281-4.908-4.27-5.057-4.469-.148-.199-1.207-1.605-1.207-3.062 0-1.457.764-2.174 1.035-2.471.271-.297.592-.371.789-.371.197 0 .395.002.568.01.182.009.426-.069.666.508.246.592.838 2.047.912 2.195.074.148.123.32.025.518-.099.197-.148.32-.296.494-.148.173-.312.386-.445.518-.148.148-.303.309-.13.605.173.297.768 1.267 1.649 2.052 1.133 1.01 2.088 1.323 2.385 1.471.296.148.469.124.642-.074.173-.198.741-.864.939-1.161.197-.296.395-.247.666-.148.272.099 1.728.815 2.024.963.296.148.494.222.568.346.074.123.074.716-.172 1.409z"/></svg>
+            </span>
+            <span style="flex:1; text-align:center;">
+              <span style="display:block; font-size:14.5px; font-weight:800;">Book Learner Permit on WhatsApp</span>
+              <span style="display:block; font-size:12px; font-weight:800; color:#0e4b28;">www.dastak90807.com • Code: <span class="nw">90807</span> • <span class="nw">+92-345-5583530</span></span>
+            </span>
+          </a>
+        </div>
+
+        <!-- Non-Dastak / 5+ Years Expired Policy Notice -->
+        <div id="nonDastakNoticeBox" class="notice-amber-box hidden">
+          <p id="nonDastakUrduText" lang="ur" dir="rtl" class="urdu-text" style="font-size:13px; font-weight:600; margin-bottom:8px;"></p>
+          <p id="nonDastakEngText" style="font-size:12px; border-top:1px solid #fcd34d; padding-top:8px;"></p>
+        </div>
+
+        <!-- Itemized Summary Rows -->
+        <div class="summary-list">
+          <div id="sumTestFeeRow" class="summary-item hidden" style="background:#eff6ff; border:1px solid #bfdbfe; color:#1e3a8a;">
+            <span style="font-weight:600;">Official Driving Test Fee:</span>
+            <span id="sumTestFeeVal" style="font-weight:800;">Rs. 150</span>
+          </div>
+
+          <div class="summary-item">
+            <span id="sumBaseLabel" style="color:#475569;">Estimated License Fee:</span>
+            <span id="sumBaseVal" style="font-weight:700;">Rs. 0</span>
+          </div>
+
+          <div id="sumFineRow" class="summary-item">
+            <span style="color:#475569;">Estimated Total Fine (Old + New):</span>
+            <span id="sumFineVal" style="font-weight:700; color:#b91c1c;">Rs. 0</span>
+          </div>
+
+          <div id="sumDupAddonRow" class="summary-item hidden" style="background:#fef9e7; border:1px solid #f3b722; color:#78350f;">
+            <span style="font-weight:600;">Renew Duplicate Fee (Lost Original):</span>
+            <span id="sumDupAddonVal" style="font-weight:800;">+ Rs. 200</span>
+          </div>
+
+          <div class="summary-item">
+            <span style="color:#475569;">Official Courier / Card Fee:</span>
+            <span id="sumCourierVal" style="font-weight:700;">Rs. 480</span>
+          </div>
+
+          <div class="summary-item-govt">
+            <span>Estimated Official Govt Fee:</span>
+            <span id="sumGovtTotal" style="font-size:15.5px;">Rs. 0</span>
+          </div>
+
+          <div id="sumFacilitatorRow" class="summary-item">
+            <span style="color:#475569;">Facilitator Charges (in your PSID):</span>
+            <span id="sumFacilitatorVal" style="font-weight:700; color:#146336;">+ Rs. 950</span>
+          </div>
+        </div>
+
+        <!-- Grand Total Banner -->
+        <div class="grand-total-banner">
+          <div>
+            <span style="font-size:11px; text-transform:uppercase; letter-spacing:0.06em; color:#a7f3d0; font-weight:800; display:block;">Total Estimated Cost</span>
+            <span id="sumGrandSubtitle" style="font-size:11px; color:#d1fae5;">(Estimated Govt Fee + Facilitator Charges = your PSID)</span>
+          </div>
+          <div id="sumGrandTotal" class="grand-amount" aria-live="polite" aria-atomic="true">Rs. 0</div>
+        </div>
+
+        <div class="no-print" style="margin:14px 0 6px;">
+          <div id="waBookingWrapper">
+            <a id="waBookingLink" href="https://wa.me/923455583530" target="_blank" rel="noopener noreferrer" class="wa-gold-cta">
+              <span class="wa-icon-circle">
+                <svg aria-hidden="true" aria-label="WhatsApp icon" focusable="false" width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.76.459 3.477 1.332 4.992L2 22l5.188-1.359a9.927 9.927 0 004.843 1.258h.004c5.515 0 9.969-4.454 9.969-9.969A9.93 9.93 0 0019.08 4.92 9.903 9.903 0 0012.031 2zm5.822 14.281c-.246.693-1.434 1.326-1.984 1.408-.508.076-1.152.108-1.859-.117-.43-.137-.98-.32-1.686-.625-2.969-1.281-4.908-4.27-5.057-4.469-.148-.199-1.207-1.605-1.207-3.062 0-1.457.764-2.174 1.035-2.471.271-.297.592-.371.789-.371.197 0 .395.002.568.01.182.009.426-.069.666.508.246.592.838 2.047.912 2.195.074.148.123.32.025.518-.099.197-.148.32-.296.494-.148.173-.312.386-.445.518-.148.148-.303.309-.13.605.173.297.768 1.267 1.649 2.052 1.133 1.01 2.088 1.323 2.385 1.471.296.148.469.124.642-.074.173-.198.741-.864.939-1.161.197-.296.395-.247.666-.148.272.099 1.728.815 2.024.963.296.148.494.222.568.346.074.123.074.716-.172 1.409z"/></svg>
+              </span>
+              <span style="flex:1; text-align:center;">
+                <span style="display:block; font-size:15px; font-weight:800;">WhatsApp to Book Doorstep Service</span>
+                <span style="display:block; font-size:12px; font-weight:800; color:#0e4b28; margin-top:2px;">www.dastak90807.com • Code: <span class="nw">90807</span></span>
+                <span style="display:block; font-size:12.5px; font-weight:800; margin-top:1px;"><span class="nw">+92-345-5583530</span></span>
+              </span>
+            </a>
+          </div>
+
+          <div class="secondary-actions-grid">
+            <button type="button" id="downloadPdfBtn" onclick="downloadPdfSlip()" class="btn-pdf" aria-label="Save PDF Slip: download the fee estimate with Dastak 90807 watermark">
+              <svg aria-hidden="true" aria-label="PDF download icon" focusable="false" width="16" height="16" fill="none" stroke="#f3b722" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+              <span id="downloadPdfBtnText">Save PDF Slip (رسید PDF)</span>
+            </button>
+
+            <button type="button" id="copySummaryBtn" onclick="copyFeeSummary()" class="btn-copy" aria-label="Copy Summary: copy the fee summary to clipboard">
+              <svg aria-hidden="true" aria-label="Copy icon" focusable="false" width="16" height="16" fill="none" stroke="#146336" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+              <span id="copySummaryBtnText">Copy Summary (کاپی کریں)</span>
+            </button>
+          </div>
+        </div>
+        <p id="sumPsidNote" style="margin:8px 2px 0; font-size:12px; line-height:1.5; color:#475569;">Your final PSID is generated by the Dastak system and includes the PKR 950 Facilitator Charges. There is no separate PSID for it.</p>
+        <p id="sumPayChargeNote" style="margin:6px 2px 0; font-size:12.5px; line-height:1.5; font-weight:700; color:#78350f;">Your bank or payment app may also charge about Rs 15 when you pay the PSID.</p>
+
+        <!-- Action Buttons -->
+
+        <div class="disclaimer-box">
+          <p lang="ur" dir="rtl" class="urdu-text" style="color:#1e293b; font-weight:500; margin-bottom:8px;">
+            <strong>اہم وضاحت (Estimated Cost):</strong> اس کیلکولیٹر میں دکھائی گئی تمام فیسیں صرف شہریوں کی رہنمائی کے لیے <strong>تخمینی لاگت (Estimated Cost)</strong> ہیں۔ اصل اور حتمی سرکاری فیس <strong>مریم کی دستک (Maryam Ki Dastak)</strong> ایپلیکیشن میں خودکار طریقے (Automatic System) سے جنریٹ ہوتی ہے۔
+          </p>
+          <p style="border-top:1px solid #e2e8f0; padding-top:8px; font-size:11.5px;">
+            <strong>Disclaimer:</strong> All amounts shown above are <strong>Estimated Costs</strong> for citizen guidance only. The actual and final official fee (PSID) is automatically generated by the <strong>Maryam Ki Dastak</strong> portal system at the time of application processing.
+          </p>
+        </div>
+      </div>
+
+      <!-- DETAILS: Official DLIMS 2.0 Breakdown Schedule -->
       <div class="website-card">
         <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; padding-bottom:12px; margin-bottom:16px; border-bottom:1px solid #e2e8f0;">
           <div>
             <span class="eyebrow-label">DLIMS 2.0 Estimated Rate Schedule</span>
             <h3 id="leftTableTitle" class="card-title">Detailed Fee &amp; Fine Breakdown</h3>
           </div>
-          <button type="button" id="toggleFineDetailsBtn" onclick="toggleFineRows()" class="reset-btn no-print" aria-controls="renewalFineSection" aria-expanded="true" aria-label="Hide or show old and new fine rows">
-            Hide Old/New Fine Rows
+          <button type="button" id="toggleFineDetailsBtn" onclick="toggleFineRows()" class="reset-btn no-print" aria-controls="renewalFineSection" aria-expanded="false" aria-label="Hide or show old and new fine rows">
+            Show Old/New Fine Rows
           </button>
         </div>
 
-        <div id="renewalFineSection">
+        <div id="renewalFineSection" style="display:none;">
           <!-- Period 1: Till 15 Jan 2024 -->
           <div class="schedule-box">
             <div class="grid-4 dastak-pill-header" style="text-align:center;">
@@ -1555,131 +1688,6 @@
           <div id="multiYearValuesRow" role="group" aria-label="Total by validity — tap to select" class="multi-year-values" style="display:grid; grid-template-columns:repeat(5, 1fr);">
             <div>0</div><div>0</div><div>0</div><div>0</div><div>0</div>
           </div>
-        </div>
-      </div>
-
-      <!-- RIGHT COLUMN: Estimated Cost Summary & Actions -->
-      <div class="website-card">
-        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding-bottom:12px; margin-bottom:16px; border-bottom:1px solid #e2e8f0;">
-          <div>
-            <h3 class="card-title">Estimated Cost Summary</h3>
-            <p id="summarySubLabel" style="font-size:12px; font-weight:700; color:#146336; margin-top:2px;">—</p>
-          </div>
-          <span class="est-badge">Estimated Cost</span>
-        </div>
-
-        <!-- Fresh Regular License & Learner Permit Policy Notice -->
-        <div id="freshLearnerNoticeBox" class="notice-green-box hidden">
-          <div style="display:flex; align-items:center; gap:8px; color:#0e4b28; font-weight:800; font-size:12.5px; text-transform:uppercase;">
-            <span>Maryam Ki Dastak Learner &amp; Regular License Policy</span>
-          </div>
-          <p lang="ur" dir="rtl" class="urdu-text notice-urdu-inner">
-            <strong>اہم وضاحت:</strong> مریم کی دستک کے ذریعے آپ گھر بیٹھے <strong>فریش لرنر پرمٹ (نیا لرنر)</strong> یا <strong>لرنر رینیول</strong> کی سہولت حاصل کر سکتے ہیں، جبکہ <strong>ریگولر ڈرائیونگ لائسنس</strong> کے حصول (ڈرائیونگ ٹیسٹ اور بائیو میٹرک) کے لیے آپ کو قریبی <strong>ڈرائیونگ لائسنس سینٹر</strong> یا <strong>پولیس خدمت مرکز (PKM)</strong> وزٹ کرنا ضروری ہے۔
-          </p>
-          <p style="font-size:12px; color:#334155; margin-bottom:12px;">
-            <strong>Important Note:</strong> Through <strong>Maryam Ki Dastak</strong>, you can avail doorstep services for <strong>Fresh Learner Permit (New Learner)</strong> and <strong>Learner Permit Renewal</strong> at home. However, to obtain a <strong>Fresh Regular Driving License</strong>, visiting your nearest <strong>Driving License Center or Police Khidmat Markaz (PKM)</strong> is mandatory.
-          </p>
-          <a id="waLearnerBtn" href="https://wa.me/923455583530" target="_blank" rel="noopener noreferrer" class="wa-gold-cta no-print">
-            <span class="wa-icon-circle">
-              <svg aria-hidden="true" aria-label="WhatsApp icon" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.76.459 3.477 1.332 4.992L2 22l5.188-1.359a9.927 9.927 0 004.843 1.258h.004c5.515 0 9.969-4.454 9.969-9.969A9.93 9.93 0 0019.08 4.92 9.903 9.903 0 0012.031 2zm5.822 14.281c-.246.693-1.434 1.326-1.984 1.408-.508.076-1.152.108-1.859-.117-.43-.137-.98-.32-1.686-.625-2.969-1.281-4.908-4.27-5.057-4.469-.148-.199-1.207-1.605-1.207-3.062 0-1.457.764-2.174 1.035-2.471.271-.297.592-.371.789-.371.197 0 .395.002.568.01.182.009.426-.069.666.508.246.592.838 2.047.912 2.195.074.148.123.32.025.518-.099.197-.148.32-.296.494-.148.173-.312.386-.445.518-.148.148-.303.309-.13.605.173.297.768 1.267 1.649 2.052 1.133 1.01 2.088 1.323 2.385 1.471.296.148.469.124.642-.074.173-.198.741-.864.939-1.161.197-.296.395-.247.666-.148.272.099 1.728.815 2.024.963.296.148.494.222.568.346.074.123.074.716-.172 1.409z"/></svg>
-            </span>
-            <span style="flex:1; text-align:center;">
-              <span style="display:block; font-size:14.5px; font-weight:800;">Book Learner Permit on WhatsApp</span>
-              <span style="display:block; font-size:12px; font-weight:800; color:#0e4b28;">www.dastak90807.com • Code: <span class="nw">90807</span> • <span class="nw">+92-345-5583530</span></span>
-            </span>
-          </a>
-        </div>
-
-        <!-- Non-Dastak / 5+ Years Expired Policy Notice -->
-        <div id="nonDastakNoticeBox" class="notice-amber-box hidden">
-          <p id="nonDastakUrduText" lang="ur" dir="rtl" class="urdu-text" style="font-size:13px; font-weight:600; margin-bottom:8px;"></p>
-          <p id="nonDastakEngText" style="font-size:12px; border-top:1px solid #fcd34d; padding-top:8px;"></p>
-        </div>
-
-        <!-- Itemized Summary Rows -->
-        <div class="summary-list">
-          <div id="sumTestFeeRow" class="summary-item hidden" style="background:#eff6ff; border:1px solid #bfdbfe; color:#1e3a8a;">
-            <span style="font-weight:600;">Official Driving Test Fee:</span>
-            <span id="sumTestFeeVal" style="font-weight:800;">Rs. 150</span>
-          </div>
-
-          <div class="summary-item">
-            <span id="sumBaseLabel" style="color:#475569;">Estimated License Fee:</span>
-            <span id="sumBaseVal" style="font-weight:700;">Rs. 0</span>
-          </div>
-
-          <div id="sumFineRow" class="summary-item">
-            <span style="color:#475569;">Estimated Total Fine (Old + New):</span>
-            <span id="sumFineVal" style="font-weight:700; color:#b91c1c;">Rs. 0</span>
-          </div>
-
-          <div id="sumDupAddonRow" class="summary-item hidden" style="background:#fef9e7; border:1px solid #f3b722; color:#78350f;">
-            <span style="font-weight:600;">Renew Duplicate Fee (Lost Original):</span>
-            <span id="sumDupAddonVal" style="font-weight:800;">+ Rs. 200</span>
-          </div>
-
-          <div class="summary-item">
-            <span style="color:#475569;">Official Courier / Card Fee:</span>
-            <span id="sumCourierVal" style="font-weight:700;">Rs. 480</span>
-          </div>
-
-          <div class="summary-item-govt">
-            <span>Estimated Official Govt Fee:</span>
-            <span id="sumGovtTotal" style="font-size:15.5px;">Rs. 0</span>
-          </div>
-
-          <div id="sumFacilitatorRow" class="summary-item">
-            <span style="color:#475569;">Facilitator Charges (in your PSID):</span>
-            <span id="sumFacilitatorVal" style="font-weight:700; color:#146336;">+ Rs. 950</span>
-          </div>
-        </div>
-
-        <!-- Grand Total Banner -->
-        <div class="grand-total-banner">
-          <div>
-            <span style="font-size:11px; text-transform:uppercase; letter-spacing:0.06em; color:#a7f3d0; font-weight:800; display:block;">Total Estimated Cost</span>
-            <span id="sumGrandSubtitle" style="font-size:11px; color:#d1fae5;">(Estimated Govt Fee + Facilitator Charges = your PSID)</span>
-          </div>
-          <div id="sumGrandTotal" class="grand-amount" aria-live="polite" aria-atomic="true">Rs. 0</div>
-        </div>
-        <p id="sumPsidNote" style="margin:8px 2px 0; font-size:12px; line-height:1.5; color:#475569;">Your final PSID is generated by the Dastak system and includes the PKR 950 Facilitator Charges. There is no separate PSID for it.</p>
-        <p id="sumPayChargeNote" style="margin:6px 2px 0; font-size:12.5px; line-height:1.5; font-weight:700; color:#78350f;">Your bank or payment app may also charge about Rs 15 when you pay the PSID.</p>
-
-        <!-- Action Buttons -->
-        <div class="no-print">
-          <div id="waBookingWrapper">
-            <a id="waBookingLink" href="https://wa.me/923455583530" target="_blank" rel="noopener noreferrer" class="wa-gold-cta">
-              <span class="wa-icon-circle">
-                <svg aria-hidden="true" aria-label="WhatsApp icon" focusable="false" width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.76.459 3.477 1.332 4.992L2 22l5.188-1.359a9.927 9.927 0 004.843 1.258h.004c5.515 0 9.969-4.454 9.969-9.969A9.93 9.93 0 0019.08 4.92 9.903 9.903 0 0012.031 2zm5.822 14.281c-.246.693-1.434 1.326-1.984 1.408-.508.076-1.152.108-1.859-.117-.43-.137-.98-.32-1.686-.625-2.969-1.281-4.908-4.27-5.057-4.469-.148-.199-1.207-1.605-1.207-3.062 0-1.457.764-2.174 1.035-2.471.271-.297.592-.371.789-.371.197 0 .395.002.568.01.182.009.426-.069.666.508.246.592.838 2.047.912 2.195.074.148.123.32.025.518-.099.197-.148.32-.296.494-.148.173-.312.386-.445.518-.148.148-.303.309-.13.605.173.297.768 1.267 1.649 2.052 1.133 1.01 2.088 1.323 2.385 1.471.296.148.469.124.642-.074.173-.198.741-.864.939-1.161.197-.296.395-.247.666-.148.272.099 1.728.815 2.024.963.296.148.494.222.568.346.074.123.074.716-.172 1.409z"/></svg>
-              </span>
-              <span style="flex:1; text-align:center;">
-                <span style="display:block; font-size:15px; font-weight:800;">WhatsApp to Book Doorstep Service</span>
-                <span style="display:block; font-size:12px; font-weight:800; color:#0e4b28; margin-top:2px;">www.dastak90807.com • Code: <span class="nw">90807</span></span>
-                <span style="display:block; font-size:12.5px; font-weight:800; margin-top:1px;"><span class="nw">+92-345-5583530</span></span>
-              </span>
-            </a>
-          </div>
-
-          <div class="secondary-actions-grid">
-            <button type="button" id="downloadPdfBtn" onclick="downloadPdfSlip()" class="btn-pdf" aria-label="Save PDF Slip: download the fee estimate with Dastak 90807 watermark">
-              <svg aria-hidden="true" aria-label="PDF download icon" focusable="false" width="16" height="16" fill="none" stroke="#f3b722" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-              <span id="downloadPdfBtnText">Save PDF Slip (رسید PDF)</span>
-            </button>
-
-            <button type="button" id="copySummaryBtn" onclick="copyFeeSummary()" class="btn-copy" aria-label="Copy Summary: copy the fee summary to clipboard">
-              <svg aria-hidden="true" aria-label="Copy icon" focusable="false" width="16" height="16" fill="none" stroke="#146336" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
-              <span id="copySummaryBtnText">Copy Summary (کاپی کریں)</span>
-            </button>
-          </div>
-        </div>
-
-        <div class="disclaimer-box">
-          <p lang="ur" dir="rtl" class="urdu-text" style="color:#1e293b; font-weight:500; margin-bottom:8px;">
-            <strong>اہم وضاحت (Estimated Cost):</strong> اس کیلکولیٹر میں دکھائی گئی تمام فیسیں صرف شہریوں کی رہنمائی کے لیے <strong>تخمینی لاگت (Estimated Cost)</strong> ہیں۔ اصل اور حتمی سرکاری فیس <strong>مریم کی دستک (Maryam Ki Dastak)</strong> ایپلیکیشن میں خودکار طریقے (Automatic System) سے جنریٹ ہوتی ہے۔
-          </p>
-          <p style="border-top:1px solid #e2e8f0; padding-top:8px; font-size:11.5px;">
-            <strong>Disclaimer:</strong> All amounts shown above are <strong>Estimated Costs</strong> for citizen guidance only. The actual and final official fee (PSID) is automatically generated by the <strong>Maryam Ki Dastak</strong> portal system at the time of application processing.
-          </p>
         </div>
       </div>
 
@@ -1991,7 +1999,7 @@
       const CAL_MAX_YEAR = new Date(CAL_MAX_UTC).getUTCFullYear();
       const CAL_MAX_MONTH = new Date(CAL_MAX_UTC).getUTCMonth();
 
-      let fineRowsVisible = true;
+      let fineRowsVisible = false;
       const _now0 = new Date();
       let calViewYear = _now0.getFullYear();
       let calViewMonth = _now0.getMonth();
@@ -2868,7 +2876,7 @@
         $("licenseCategory").value = "";
         $("validityYears").value = "";
         $("licensePossession").checked = false;
-        if (!fineRowsVisible) toggleFineRows();
+        if (fineRowsVisible) toggleFineRows();
         syncValidityPillsFromSelect();
         clearExpiryDate();
         onServiceTypeChange();
