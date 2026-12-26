@@ -1326,7 +1326,8 @@
             <option value="renewal">ریگولر لائسنس کی تجدید</option>
             <option value="fresh">نیا ریگولر لائسنس</option>
             <option value="duplicate">ڈپلیکیٹ ڈرائیونگ لائسنس</option>
-            <option value="international">انٹرنیشنل پرمٹ (تجدید / ڈپلیکیٹ)‏</option>
+            <option value="international">انٹرنیشنل پرمٹ کی تجدید</option>
+            <option value="idpdup">ڈپلیکیٹ انٹرنیشنل پرمٹ</option>
             <option value="newidp">نیا انٹرنیشنل پرمٹ</option>
           </select>
         </div>
@@ -1457,6 +1458,11 @@
         </div>
 
         <!-- Non-Dastak / 5+ Years Expired Policy Notice -->
+        <div id="idpDupNoticeBox" class="notice-amber-box hidden">
+          <p lang="ur" dir="rtl" class="urdu-text notice-urdu-inner">ڈپلیکیٹ انٹرنیشنل پرمٹ کے لیے گمشدگی رپورٹ ضروری ہے۔ اس کی الگ PSID ہوتی ہے اور فیس اس کل رقم میں شامل نہیں۔ اگر رپورٹ پہلے سے موجود ہے تو دوبارہ بنوانے کی ضرورت نہیں۔</p>
+          <p class="ur-hide" style="font-size:12px; border-top:1px solid #fcd34d; padding-top:8px;">A loss report is required for a duplicate international permit. It has its own PSID and is not included in this total. If you already have the report, you do not need a new one.</p>
+        </div>
+
         <div id="newIdpNoticeBox" class="notice-amber-box hidden">
           <p lang="ur" dir="rtl" class="urdu-text notice-urdu-inner">پہلی بار بننے والا انٹرنیشنل ڈرائیونگ پرمٹ دستک کے ذریعے دستیاب نہیں۔ براہِ کرم پولیس خدمت مرکز یا ٹریفک آفس تشریف لے جائیں۔ یہ صرف فیس کا اندازہ ہے۔</p>
           <p class="ur-hide" style="font-size:12px; border-top:1px solid #fcd34d; padding-top:8px;">A first-time permit is not available through Dastak. Please visit a Police Khidmat Markaz or Traffic Office. This is a fee estimate only.</p>
@@ -2436,7 +2442,7 @@
       ========================================================================== */
       // Short download name: service, category, then expiry date (or download date)
       function pdfFileStem(mode, category) {
-        const services = { renewal: "renewal", fresh: "new", duplicate: "duplicate", international: "international", newidp: "new-international" };
+        const services = { renewal: "renewal", fresh: "new", duplicate: "duplicate", international: "international", idpdup: "duplicate-international", newidp: "new-international" };
         const categories = {
           mcycle: "motorcycle", mcycle_car: "motorcycle-car-jeep", car: "car-jeep", ltv: "ltv",
           mcycle_ltv: "motorcycle-ltv", htv: "htv", mcycle_htv: "motorcycle-htv",
@@ -2797,7 +2803,7 @@
         const validitySelect = $("validityYears");
         const currentVal = validitySelect.value;
 
-        if (mode === "duplicate") {
+        if (mode === "duplicate" || mode === "idpdup") {
           validityWrapper.style.display = "none";
           expiryWrapper.style.display = "none";
           possessionWrapper.style.display = "none";
@@ -2859,7 +2865,7 @@
 
         let isReady = false;
         if (mode && catKey && cat) {
-          if (mode === "duplicate") {
+          if (mode === "duplicate" || mode === "idpdup") {
             isReady = true;
           } else if (mode === "fresh" || mode === "newidp") {
             isReady = Boolean(validityVal);
@@ -2895,6 +2901,7 @@
         const isFreshMode = (mode === "fresh");
         const isNewIdp = (mode === "newidp");
         const isIdpMode = (mode === "international" || isNewIdp);
+        const isIdpDup = (mode === "idpdup");
         const isNonDastakCategory = cat.nonDastak;
         const dupAddon = ((mode === "renewal" || mode === "international") && !inPossession && catKey !== "invalid") ? LOST_ORIGINAL_ADDON : 0;
 
@@ -2905,7 +2912,13 @@
         let isExpiredFiveYearsPlus = false;
         let baseLabel = "";
 
-        if (mode === "duplicate") {
+        if (isIdpDup) {
+          annualRate = LOST_ORIGINAL_ADDON;
+          baseFee = LOST_ORIGINAL_ADDON;
+          baseLabel = "Estimated Duplicate Fee";
+          setText("tblYearlyFeeHeader", "Duplicate Fee");
+          setText("summarySubLabel", `${cat.label} · International Permit Duplicate`);
+        } else if (mode === "duplicate") {
           annualRate = cat.dup;
           baseFee = cat.dup;
           baseLabel = "Estimated Duplicate Fee";
@@ -2933,7 +2946,7 @@
           setText("tblYearlyFeeHeader", "Yearly IDP Fee");
           setText("summarySubLabel", isNewIdp
             ? `${cat.label} · New International Permit (${yearsWord(years)})`
-            : `${cat.label} · International (Renewal / Duplicate · ${yearsWord(years)})`);
+            : `${cat.label} · International (Renewal · ${yearsWord(years)})`);
         } else {
           annualRate = cat.newAnnual;
           baseFee = annualRate * years;
@@ -2999,6 +3012,7 @@
 
         $("newIdpNoticeBox").classList.toggle("hidden", !isNewIdp);
         $("newIdpPsidNote").classList.toggle("hidden", !isNewIdp);
+        $("idpDupNoticeBox").classList.toggle("hidden", !isIdpDup);
 
         if (!isFreshMode && !isNewIdp && isDastakRestricted) {
           noticeBox.classList.remove("hidden");
@@ -3035,7 +3049,13 @@
           }
         } else {
           noticeBox.classList.add("hidden");
-          if (isNewIdp) {
+          if (isIdpDup) {
+            pdfPolicyLines = [
+              "DUPLICATE INTERNATIONAL DRIVING PERMIT:",
+              "A loss report is required. It has its own PSID and is not included in this total.",
+              "If you already have the loss report, you do not need a new one."
+            ];
+          } else if (isNewIdp) {
             pdfPolicyLines = [
               "NEW INTERNATIONAL DRIVING PERMIT (ESTIMATE ONLY):",
               "A first-time permit is not available through Dastak. Visit a Police Khidmat Markaz or Traffic Office.",
@@ -3145,7 +3165,9 @@
         }
 
         const serviceLabel = (mode === "international")
-          ? "International Driving Permit (Renewal / Duplicate)"
+          ? "International Driving Permit (Renewal)"
+          : isIdpDup
+            ? "International Driving Permit (Duplicate)"
           : isNewIdp
             ? "New International Driving Permit (Estimate Only)"
           : mode === "fresh"
@@ -3154,7 +3176,7 @@
               ? "Duplicate Driving License"
               : "Regular License Renewal";
 
-        const validityText = mode === "duplicate" ? "Replacement Card" : yearsWord(years);
+        const validityText = mode === "duplicate" ? "Replacement Card" : isIdpDup ? "Replacement Permit" : yearsWord(years);
         const expiryDMY = (mode === "renewal" && expiryVal) ? isoToDMY(expiryVal) : "";
 
         const pdfRows = [];
@@ -3196,6 +3218,9 @@
                 "Lost license: loss report. Stolen license: loss report or FIR",
                 "Damaged license: loss report only if the card cannot be read",
                 "Medical certificate: age 50+, or commercial license (LTV, HTV, PSV, rickshaw)"] }
+            : isIdpDup ? { title: "Documents you need for a duplicate international permit", items: [
+                "CNIC (front and back)", "Your photo", "Passport with visa", "Loss report",
+                "Old international permit number and issue date"] }
             : mode === "international" ? { title: "Documents you need for an International Driving Permit", items: [
                 "Original CNIC", "Valid driving license", "Passport valid for at least 6 months, with visa",
                 "Live photo on a plain white background", "Medical certificate: age 50+, or commercial license (LTV, HTV, PSV, rickshaw)",
