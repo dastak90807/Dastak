@@ -44,6 +44,7 @@ PAGES = {
         name="پنجاب ڈرائیونگ لائسنس فیس کیلکولیٹر (DLIMS 2.0)",
         guide="calc-dl-guide-ur.html",
         answer="calc-dl-answer-ur.html",
+        modified="2026-12-26",
         app_desc="پنجاب ڈرائیونگ لائسنس کی تجدید، نئے لائسنس، ڈپلیکیٹ لائسنس اور انٹرنیشنل ڈرائیونگ پرمٹ کی تجدید کی تخمینی فیس کا مفت آن لائن کیلکولیٹر، 1 سے 5 سال کی میعاد کے ساتھ۔ یہ صرف اندازہ ہے؛ حتمی سرکاری فیس (PSID) مریم کی دستک پورٹل پر بنتی ہے۔",
         crumb="ڈرائیونگ لائسنس فیس کیلکولیٹر",
     ),
@@ -142,6 +143,10 @@ def jsonld(slug, p):
         "provider": {"@type": "LocalBusiness", "@id": f"{BASE}/#org",
                      "name": "Dastak Online Document Facilitation"},
     }
+    if p.get("modified"):  # only pages whose content changed carry a modified date and author
+        app["dateModified"] = p["modified"]
+        app["author"] = {"@type": "Person", "name": "Muhammad Usman",
+                         "jobTitle": "Registered Citizen Facilitator (Code 90807)"}
     crumbs = {
         "@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "ہوم", "item": f"{BASE}/ur/"},
