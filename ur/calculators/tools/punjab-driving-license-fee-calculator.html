@@ -1321,12 +1321,13 @@
           <label for="serviceType" class="field-label">
             <span class="field-num">1.</span> سروس کی قسم منتخب کریں <span class="req-star">*</span>
           </label>
-          <select id="serviceType" onchange="onServiceTypeChange()" class="form-select" aria-label="سروس کی قسم منتخب کریں: لائسنس کی تجدید، نیا لائسنس، ڈپلیکیٹ لائسنس یا انٹرنیشنل ڈرائیونگ پرمٹ">
+          <select id="serviceType" onchange="onServiceTypeChange()" class="form-select" aria-label="Select Service Type: license renewal, fresh license, duplicate license, international driving permit renewal or new international permit estimate">
             <option value="" selected>-- سروس کی قسم منتخب کریں --</option>
             <option value="renewal">ریگولر لائسنس کی تجدید</option>
             <option value="fresh">نیا ریگولر لائسنس</option>
             <option value="duplicate">ڈپلیکیٹ ڈرائیونگ لائسنس</option>
-            <option value="international">انٹرنیشنل ڈرائیونگ پرمٹ (تجدید / ڈپلیکیٹ)‏</option>
+            <option value="international">انٹرنیشنل پرمٹ (تجدید / ڈپلیکیٹ)‏</option>
+            <option value="newidp">نیا انٹرنیشنل پرمٹ (صرف اندازہ)‏</option>
           </select>
         </div>
 
@@ -1456,6 +1457,11 @@
         </div>
 
         <!-- Non-Dastak / 5+ Years Expired Policy Notice -->
+        <div id="newIdpNoticeBox" class="notice-amber-box hidden">
+          <p lang="ur" dir="rtl" class="urdu-text notice-urdu-inner">پہلی بار بننے والا انٹرنیشنل ڈرائیونگ پرمٹ دستک کے ذریعے دستیاب نہیں۔ براہِ کرم پولیس خدمت مرکز یا ٹریفک آفس تشریف لے جائیں۔ یہ صرف فیس کا اندازہ ہے۔</p>
+          <p class="ur-hide" style="font-size:12px; border-top:1px solid #fcd34d; padding-top:8px;">A first-time permit is not available through Dastak. Please visit a Police Khidmat Markaz or Traffic Office. This is a fee estimate only.</p>
+        </div>
+
         <div id="nonDastakNoticeBox" class="notice-amber-box hidden">
           <p id="nonDastakUrduText" lang="ur" dir="rtl" class="urdu-text" style="font-size:13px; font-weight:600; margin-bottom:8px;"></p>
           <p id="nonDastakEngText" class="ur-hide" style="font-size:12px; border-top:1px solid #fcd34d; padding-top:8px;"></p>
@@ -1535,6 +1541,7 @@
           </div>
         </div>
         <p id="sumPsidNote" style="margin:8px 2px 0; font-size:12px; line-height:1.5; color:#475569;">آپ کا حتمی PSID دستک سسٹم بناتا ہے اور اس میں 950 روپے فیسیلیٹیٹر چارجز شامل ہیں۔ اس کے لیے الگ PSID نہیں ہوتا۔</p>
+        <p id="newIdpPsidNote" class="hidden" style="margin:8px 2px 0; font-size:12px; line-height:1.5; color:#475569;">تمام فیس صرف PSID کے ذریعے ادا ہوتی ہے۔ ٹریفک آفس میں کوئی اضافی ادائیگی نہیں۔</p>
         <p id="sumPayChargeNote" style="margin:6px 2px 0; font-size:12.5px; line-height:1.5; font-weight:700; color:#78350f;">PSID کی ادائیگی پر آپ کا بینک یا پیمنٹ ایپ تقریباً 15 روپے سروس چارجز بھی لے سکتی ہے۔</p>
 
         <!-- Action Buttons -->
@@ -2429,7 +2436,7 @@
       ========================================================================== */
       // Short download name: service, category, then expiry date (or download date)
       function pdfFileStem(mode, category) {
-        const services = { renewal: "renewal", fresh: "new", duplicate: "duplicate", international: "international" };
+        const services = { renewal: "renewal", fresh: "new", duplicate: "duplicate", international: "international", newidp: "new-international" };
         const categories = {
           mcycle: "motorcycle", mcycle_car: "motorcycle-car-jeep", car: "car-jeep", ltv: "ltv",
           mcycle_ltv: "motorcycle-ltv", htv: "htv", mcycle_htv: "motorcycle-htv",
@@ -2584,7 +2591,7 @@
 
         // Disclaimer
         y -= 20;
-        pdfText(ops, { text: "Disclaimer: This is an estimate for guidance, not an official challan. The final PSID is generated on Maryam Ki Dastak.", size: 8.2, color: "0.38 0.42 0.45", x: 40, y: y, maxW: 515 });
+        pdfText(ops, { text: r.isNewPermit ? "Disclaimer: This is an estimate for guidance, not an official challan. The final amount is shown on your PSID." : "Disclaimer: This is an estimate for guidance, not an official challan. The final PSID is generated on Maryam Ki Dastak.", size: 8.2, color: "0.38 0.42 0.45", x: 40, y: y, maxW: 515 });
         y -= 11;
         pdfText(ops, { text: "Dastak 90807 is a Registered Citizen Facilitator, not a government department or official portal.", size: 8.2, color: "0.38 0.42 0.45", x: 40, y: y, maxW: 515 });
 
@@ -2800,10 +2807,10 @@
           possessionWrapper.style.display = "none";
           buildValidityOptions(5);
           if (currentVal) validitySelect.value = currentVal;
-        } else if (mode === "international") {
+        } else if (mode === "international" || mode === "newidp") {
           validityWrapper.style.display = "block";
           expiryWrapper.style.display = "none";
-          possessionWrapper.style.display = "block";
+          possessionWrapper.style.display = mode === "newidp" ? "none" : "block";
           buildValidityOptions(3);
           if (["1", "2", "3"].includes(currentVal)) validitySelect.value = currentVal;
         } else {
@@ -2854,7 +2861,7 @@
         if (mode && catKey && cat) {
           if (mode === "duplicate") {
             isReady = true;
-          } else if (mode === "fresh") {
+          } else if (mode === "fresh" || mode === "newidp") {
             isReady = Boolean(validityVal);
           } else if (mode === "international" || mode === "renewal") {
             isReady = Boolean(validityVal && (mode !== "renewal" || (expiryVal && !tooEarly)));
@@ -2886,6 +2893,8 @@
         const courier = COURIER_FEE;
 
         const isFreshMode = (mode === "fresh");
+        const isNewIdp = (mode === "newidp");
+        const isIdpMode = (mode === "international" || isNewIdp);
         const isNonDastakCategory = cat.nonDastak;
         const dupAddon = ((mode === "renewal" || mode === "international") && !inPossession && catKey !== "invalid") ? LOST_ORIGINAL_ADDON : 0;
 
@@ -2917,12 +2926,14 @@
             `Assalam-o-Alaikum Usman Bhai (Dastak Code 90807), I checked the Fresh License Calculator for ${cat.label} and want to avail Maryam Ki Dastak doorstep service for Fresh Learner Permit / Learner Renewal.`
           );
           $("waLearnerBtn").href = `https://wa.me/923455583530?text=${learnerWaMsg}`;
-        } else if (mode === "international") {
+        } else if (isIdpMode) {
           annualRate = cat.idpAnnual;
           baseFee = annualRate * years;
           baseLabel = `Estimated IDP Fee (${yearsWord(years)})`;
           setText("tblYearlyFeeHeader", "Yearly IDP Fee");
-          setText("summarySubLabel", `${cat.label} · International (Renewal / Duplicate · ${yearsWord(years)})`);
+          setText("summarySubLabel", isNewIdp
+            ? `${cat.label} · New International Permit (${yearsWord(years)})`
+            : `${cat.label} · International (Renewal / Duplicate · ${yearsWord(years)})`);
         } else {
           annualRate = cat.newAnnual;
           baseFee = annualRate * years;
@@ -2944,7 +2955,7 @@
         const combinedFine = fine.combined;
 
         const isDastakRestricted = (isNonDastakCategory || isExpiredFiveYearsPlus);
-        const showFacilitatorFee = (!isFreshMode && !isDastakRestricted);
+        const showFacilitatorFee = (!isFreshMode && !isNewIdp && !isDastakRestricted);
         const facilitatorFee = showFacilitatorFee ? FACILITATION_FEE : 0;
 
         const renewalFineSec = $("renewalFineSection");
@@ -2965,7 +2976,7 @@
           freshTestCard.classList.remove("hidden");
           stdCourierCard.classList.add("hidden");
           multiYearSec.style.display = "block";
-        } else if (mode === "international") {
+        } else if (isIdpMode) {
           renewalFineSec.style.display = "none";
           toggleFineBtn.style.display = "none";
           freshTestCard.classList.add("hidden");
@@ -2986,7 +2997,10 @@
         const noticeEng = $("nonDastakEngText");
         let pdfPolicyLines = [];
 
-        if (!isFreshMode && isDastakRestricted) {
+        $("newIdpNoticeBox").classList.toggle("hidden", !isNewIdp);
+        $("newIdpPsidNote").classList.toggle("hidden", !isNewIdp);
+
+        if (!isFreshMode && !isNewIdp && isDastakRestricted) {
           noticeBox.classList.remove("hidden");
           if (isExpiredFiveYearsPlus && !isNonDastakCategory) {
             noticeUrdu.innerHTML =
@@ -3021,7 +3035,13 @@
           }
         } else {
           noticeBox.classList.add("hidden");
-          if (isFreshMode) {
+          if (isNewIdp) {
+            pdfPolicyLines = [
+              "NEW INTERNATIONAL DRIVING PERMIT (ESTIMATE ONLY):",
+              "A first-time permit is not available through Dastak. Visit a Police Khidmat Markaz or Traffic Office.",
+              "All fees are paid through the PSID only. There is nothing extra to pay at the Traffic Office."
+            ];
+          } else if (isFreshMode) {
             pdfPolicyLines = [
               "FRESH LICENSE & LEARNER PERMIT POLICY:",
               "Fresh Learner Permit & Learner Renewal are available at your doorstep via Maryam Ki Dastak (90807).",
@@ -3065,15 +3085,15 @@
         setText("sumCourierVal", fmtRs(courier));
         setText("sumFacilitatorVal", "+ " + fmtRs(FACILITATION_FEE));
 
-        if (mode === "renewal" || mode === "fresh" || mode === "international") {
-          const maxYrs = (mode === "international") ? 3 : 5;
+        if (mode === "renewal" || mode === "fresh" || isIdpMode) {
+          const maxYrs = isIdpMode ? 3 : 5;
           const headerRow = $("multiYearHeaderRow");
           const valuesRow = $("multiYearValuesRow");
           const titleBanner = $("multiYearTitleBanner");
 
           if (mode === "fresh") {
             titleBanner.innerText = "Estimated Total Charges (Test Fee + License Fee + Courier)";
-          } else if (mode === "international") {
+          } else if (isIdpMode) {
             titleBanner.innerText = (dupAddon ? "Estimated Total Charges (IDP Fee + Lost-Card Fee + Courier" : "Estimated Total Charges (IDP Fee + Courier") +
               (showFacilitatorFee ? " + Facilitation)" : ")");
           } else {
@@ -3106,6 +3126,8 @@
 
         if (isFreshMode) {
           setText("sumGrandSubtitle", "(Estimated Official Fee — Visit Driving License Center / PKM)");
+        } else if (isNewIdp) {
+          setText("sumGrandSubtitle", "(Estimated Govt Fee — paid through PSID only)");
         } else if (isExpiredFiveYearsPlus) {
           setText("sumGrandSubtitle", "(Estimated Official Govt Fee Only — 5+ Yrs Expired: Visit Traffic Center / PKM)");
         } else if (isNonDastakCategory) {
@@ -3124,6 +3146,8 @@
 
         const serviceLabel = (mode === "international")
           ? "International Driving Permit (Renewal / Duplicate)"
+          : isNewIdp
+            ? "New International Driving Permit (Estimate Only)"
           : mode === "fresh"
             ? "Fresh Regular License"
             : mode === "duplicate"
@@ -3179,6 +3203,7 @@
             : null,
           hasLateFine: combinedFine > 0 && !isDastakRestricted,
           canBook: showFacilitatorFee,
+          isNewPermit: isNewIdp,
           rows: pdfRows,
           govtTotalStr: fmtRs(govtTotal),
           showFacilitator: showFacilitatorFee,
@@ -3199,8 +3224,12 @@
           (isExpiredFiveYearsPlus
             ? `• Note: License expired 5+ years ago cannot be renewed via Maryam Ki Dastak/online. Please visit Traffic Licensing Center or Police Khidmat Markaz (PKM) in person.\n`
             : "") +
-          `(Estimated cost only — final PSID is generated by the Maryam Ki Dastak system.)\n` +
-          `WhatsApp Booking: +92-345-5583530 | www.dastak90807.com`;
+          (isNewIdp
+            ? `• Note: A first-time permit is not available through Dastak. Visit a Police Khidmat Markaz or Traffic Office.\n` +
+              `(Estimated cost only — all fees are paid through the PSID.)\n` +
+              `www.dastak90807.com`
+            : `(Estimated cost only — final PSID is generated by the Maryam Ki Dastak system.)\n` +
+              `WhatsApp Booking: +92-345-5583530 | www.dastak90807.com`);
 
         if (showFacilitatorFee) {
           const waText = encodeURIComponent(
