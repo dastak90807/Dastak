@@ -27,7 +27,7 @@ Any AI tool (Claude, ChatGPT/Codex, others) must follow these rules. Reply in si
 - Other provinces and areas (for example Islamabad (ICT), AJK, Sindh) may be mentioned for information only. Never offer or advertise services outside the current service areas.
 - No biometric, smart card or duplicate file service.
 - No fixed delivery days. Use "the department usually takes 3-5 working days, sometimes within 24 hours".
-- No static government fee tables. Link to our Fee Calculators.
+- No static government fee tables in articles or guides; link to our Fee Calculators. Exception (owner approved 26 Dec 2026): calculator pages may carry fee and fine tables below the calculator, with figures only from the official Dastak or DLIMS page and a "checked on" date.
 - Every page carries the disclaimer: Dastak 90807 is a Registered Citizen Facilitator, not a government department or portal.
 - Use only our own Dastak 90807 logo. No government emblems or third-party images.
 - Follow Google, Meta and TikTok policies.
