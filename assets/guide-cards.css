@@ -14,8 +14,7 @@
 #guides .popular-card .pp{background:#FFF3D6;color:#7a5200;border:1px solid #f0d58a;font-size:11px;font-weight:800;padding:2px 8px;border-radius:99px;line-height:1.4;white-space:nowrap}
 #guides .popular-card .go{color:#0f7a5f;font-size:18px;font-weight:700;position:relative;top:0;transition:top .25s ease}
 #guides .popular-card:focus-visible{outline:3px solid #0f7a5f;outline-offset:2px}
-#guides .popular-card>*{z-index:1}
-#guides .popular-card>b{position:relative}
+#guides .popular-card>*{position:relative;z-index:1}
 @media (hover:hover) and (min-width:901px){
 #guides .popular-card::before{content:"";position:absolute;inset-inline-end:-135px;top:-125px;width:340px;height:340px;border-radius:50%;background:#e3f3ea;opacity:0;transform:scale(.7);transform-origin:top right;transition:opacity .25s ease,transform .3s ease;pointer-events:none;z-index:0}
 [dir="rtl"] #guides .popular-card::before{transform-origin:top left}
