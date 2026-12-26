@@ -608,7 +608,7 @@ def _rn_top(b):
 PAGES.append(dict(
     path="/guides/punjab-driving-license-renewal-online/", kind="guide", main_class="service-detail page-shell", en_title="Punjab Driving License Renewal Online",
     faq_h2="پنجاب ڈرائیونگ لائسنس کی تجدید: اکثر پوچھے جانے والے سوالات", date="2026-11-30", css=["/assets/guide-extras.css?v=4"],
-    meta="اپ ڈیٹ: 30 نومبر 2026 · تحریر: محمد عثمان، رجسٹرڈ فیسیلیٹیٹر",
+    meta="اپ ڈیٹ: 26 دسمبر 2026 · تحریر: محمد عثمان، رجسٹرڈ فیسیلیٹیٹر",
     title="پنجاب ڈرائیونگ لائسنس کی آن لائن تجدید: دستاویزات اور طریقہ",
     desc="پنجاب میں ڈرائیونگ لائسنس آن لائن رینیو کرنے کا طریقہ: درکار دستاویزات، میڈیکل سرٹیفیکیٹ کب چاہیے، 1 سے 5 سال کی مدت، ختم شدہ اور گمشدہ لائسنس، اور ٹریکنگ۔",
     h1="پنجاب ڈرائیونگ لائسنس کی آن لائن تجدید: طریقہ اور دستاویزات", eyebrow='<p class="eyebrow">پنجاب ڈرائیونگ لائسنس گائیڈ</p>',
@@ -648,6 +648,8 @@ PAGES.append(dict(
              + _RN_IMG_STEPS +
              "<p>آپ <b>سیلف سروس</b> چن کر کوڈ کے بغیر ہر مرحلہ خود بھی کر سکتے ہیں۔ ڈور اسٹیپ ڈیلیوری ان لوگوں کے لیے بہتر ہے جو جمع کروانے سے پہلے دستاویزات چیک کروانا چاہتے ہیں یا والدین کے لیے درخواست دے رہے ہیں۔</p>"
              + _RN_CTA_MID),
+            ("DLIMS، دستک ایپ یا فیسیلیٹیٹر: تجدید کس طریقے سے کریں؟",
+             "<p class=\"answer-block\">پنجاب ڈرائیونگ لائسنس کی آن لائن تجدید سرکاری دستک ایپ سے جمع ہوتی ہے، جس نے تجدید کے پرانے DLIMS فارم کی جگہ مکمل طور پر لے لی ہے۔ آپ سیلف سروس سے خود درخواست دیں یا ڈور اسٹیپ ڈیلیوری چن کر رجسٹرڈ فیسیلیٹیٹر سے مدد لیں۔ DLIMS ویب سائٹ لائسنس ٹریک اور تصدیق کرنے کے لیے ہے۔</p><div class=\"table-wrap\"><table><caption>پنجاب ڈرائیونگ لائسنس کی تجدید کے طریقے</caption><thead><tr><th scope=\"col\">آپ کی ضرورت</th><th scope=\"col\">کہاں جائیں</th><th scope=\"col\">کیا ہوتا ہے</th></tr></thead><tbody><tr><td>آپ خود درخواست دے سکتے ہیں</td><td>دستک ایپ، سیلف سروس</td><td>آپ دستاویزات اپ لوڈ کر کے PSID ادا کرتے ہیں</td></tr><tr><td>آپ کو مدد چاہیے</td><td>دستک ایپ، ڈور اسٹیپ ڈیلیوری</td><td>فیسیلیٹیٹر درخواست چیک کر کے جمع کرواتا ہے؛ فیسیلیٹیٹر چارج لاگو ہوتا ہے</td></tr><tr><td>درخواست دے چکے ہیں</td><td>DLIMS ویب سائٹ</td><td>اسٹیٹس ٹریک کریں اور ای لائسنس حاصل کریں</td></tr><tr><td>لائسنس کو ختم ہوئے 5 سال یا زیادہ</td><td>پولیس خدمت مرکز، ای خدمت مرکز یا ٹریفک لائسنسنگ آفس</td><td>خود جانا ہوتا ہے</td></tr></tbody></table></div>"),
             ("پنجاب میں ڈرائیونگ لائسنس کی تجدید کی فیس: 1 سے 5 سال",
              "<p class=\"answer-block\">پنجاب میں ڈرائیونگ لائسنس کی تجدید کی فیس تین چیزوں پر منحصر ہے: آپ کی چنی ہوئی مدت (1 سے 5 سال)، کارڈ پر موجود لائسنس کی کیٹیگریز، اور لائسنس ختم ہو چکا ہو تو لیٹ جرمانہ۔ حتمی سرکاری رقم سرکاری دستک سسٹم کے بنائے گئے PSID پر لکھی ہوتی ہے۔</p>"
              f"<p>فیس کے نوٹیفکیشن بدلتے رہتے ہیں اور سوشل میڈیا پر شیئر ہونے والی فیس کی فہرستیں اکثر پرانی ہوتی ہیں۔ اس لیے ہم مستقل فہرست کے بجائے <a href=\"{_RN_CALC}\">پنجاب ڈرائیونگ لائسنس فیس کیلکولیٹر</a> رکھتے ہیں، جو سرکاری 1 سے 5 سال کے اصولوں پر بنا ہے اور فیس کی تفصیل PDF میں بھی دیتا ہے۔</p>"
@@ -1174,7 +1176,7 @@ _AB_CTA_MID = (f'<div class="card quick guide-cta"><b>نہ ٹکٹ، نہ قطا�
 
 PAGES.append(dict(
     path="/guides/punjab-driving-license-renewal-from-abroad/", kind="guide", main_class="service-detail page-shell", en_title="Punjab Driving License Renewal from Abroad",
-    faq_h2="بیرون ملک سے تجدید کے بارے میں اکثر پوچھے جانے والے سوالات", date="2026-12-15", published="2026-11-28", css=["/assets/guide-extras.css?v=1"], meta=f"اپ ڈیٹ: 1 دسمبر 2026 · تحریر: محمد عثمان، رجسٹرڈ فیسیلیٹیٹر",
+    faq_h2="بیرون ملک سے تجدید کے بارے میں اکثر پوچھے جانے والے سوالات", date="2026-12-15", published="2026-11-28", css=["/assets/guide-extras.css?v=1"], meta=f"اپ ڈیٹ: 26 دسمبر 2026 · تحریر: محمد عثمان، رجسٹرڈ فیسیلیٹیٹر",
     title="اوورسیز پاکستانیوں کے لیے پنجاب ڈرائیونگ لائسنس کی آن لائن تجدید",
     desc="اوورسیز پاکستانی سعودی عرب، دبئی، برطانیہ، یورپ، امریکہ یا کینیڈا سے پنجاب لائسنس آن لائن رینیو کروائیں۔ دستاویزات، 5 سال کی شرط، میڈیکل اور فیس کیلکولیٹر۔",
     h1="بیرون ملک سے پنجاب ڈرائیونگ لائسنس کی تجدید: مکمل رہنمائی", eyebrow='<p class="eyebrow">اوورسیز پاکستانی · ڈرائیونگ لائسنس گائیڈ</p>',
@@ -1194,7 +1196,7 @@ PAGES.append(dict(
              "<li><b>ایف آئی آر یا گمشدگی رپورٹ:</b> صرف اگر اصل لائسنس گم ہو گیا ہو۔ دیکھیں <a href=\"/ur/services/duplicate-driving-license/\">ڈپلیکیٹ ڈرائیونگ لائسنس</a>۔</li><li><b>پنجاب کا پتہ اور رابطہ نمبر:</b> گھر کا کوئی فرد جو کارڈ وصول کر سکے۔</li></ul>"
              "<p>پہلے واٹس ایپ پر پیغام کریں۔ سروس کی تصدیق کے بعد یہ دستاویزات بھیجیں۔ تیاری کے لیے <a href=\"/ur/document-checklist/\">دستاویزات کی چیک لسٹ</a> بھی دیکھیں۔</p>"),
             ("بیرون ملک سے پنجاب ڈرائیونگ لائسنس آن لائن رینیو کرنے کا طریقہ",
-             f"<p>بیرون ملک سے لائسنس کی تجدید پانچ مراحل میں ہوتی ہے: واٹس ایپ پر دستاویزات کی جانچ، 1 سے 5 سال کی مدت کا انتخاب، رجسٹرڈ فیسیلیٹیٹر کے ذریعے سرکاری دستک سروس سے درخواست، PSID کی ادائیگی، اور پنجاب میں گھر کے پتے پر کارڈ کی ٹریکنگ۔ جون 2026 سے پرانے DLIMS فارم کی جگہ دستک ایپ استعمال ہوتی ہے۔</p>"
+             f"<p>بیرون ملک سے لائسنس کی تجدید پانچ مراحل میں ہوتی ہے: واٹس ایپ پر دستاویزات کی جانچ، 1 سے 5 سال کی مدت کا انتخاب، رجسٹرڈ فیسیلیٹیٹر کے ذریعے سرکاری دستک سروس سے درخواست، PSID کی ادائیگی، اور پنجاب میں گھر کے پتے پر کارڈ کی ٹریکنگ۔ جون 2026 سے پرانے DLIMS فارم کی جگہ دستک ایپ استعمال ہوتی ہے۔</p><p>پاکستان میں رہ کر تجدید کروا رہے ہیں؟ دیکھیں: <a href=\"/ur/guides/punjab-driving-license-renewal-online/\">پنجاب ڈرائیونگ لائسنس کی آن لائن تجدید</a>۔</p>"
              f"<figure class=\"guide-figure\"><img src=\"/assets/punjab-driving-license-renewal-from-abroad-5-steps-dastak-90807.webp\" width=\"1200\" height=\"670\" loading=\"lazy\" decoding=\"async\" alt=\"{esc(_AB_STEPS_ALT)}\"></figure>"
              f"<h3>مرحلہ 1: سروس کی تصدیق کے لیے پیغام کریں</h3><p><a href=\"{WA}\">واٹس ایپ</a> پر اپنا ملک اور لائسنس ختم ہونے کی تاریخ بتائیں۔ اہلیت کی تصدیق کے بعد شناختی کارڈ، پرانا لائسنس اور تصویر بھیجیں۔ ادائیگی سے پہلے ان کی جانچ کی جاتی ہے۔</p>"
              f"<h3>مرحلہ 2: تجدید کی مدت منتخب کریں</h3><p>پنجاب کا لائسنس <b>1، 2، 3، 4 یا 5 سال</b> کے لیے رینیو ہو سکتا ہے۔ اوورسیز پاکستانی عموماً 5 سال چنتے ہیں تاکہ اگلی چھٹی تک لائسنس درست رہے۔ فیس کا اندازہ <a href=\"{_CALC_UR}\">ڈرائیونگ لائسنس فیس کیلکولیٹر</a> سے لگائیں۔</p>"
@@ -1908,16 +1910,32 @@ TOOL_LINKS = ('<div class="home-tool-links"><p class="home-tool-links-label">م�
 _GJ = json.load(open(os.path.join(ROOT, "assets", "guides.json"), encoding="utf-8"))["guides"]
 _GJ = [g for g in _GJ if not g.get("en_only")]  # guides without an Urdu page yet stay off the Urdu home
 _GJ = sorted(_GJ, key=lambda g: g["date"], reverse=True)  # stable: ties keep list order, like build_guides.py
-_missing_ur = [g["slug"] for g in _GJ[:3] if "ur" not in g]
+_POP = sorted((g for g in _GJ if g.get("popular")), key=lambda g: g["popular"])
+_NEW = [g for g in _GJ if not g.get("popular")][:3]
+_missing_ur = [g["slug"] for g in _POP + _NEW if "ur" not in g]
 if _missing_ur:
     raise SystemExit("[build_urdu] assets/guides.json: add a \"ur\" block (eyebrow, title, summary, thumb_alt) for: " + ", ".join(_missing_ur))
-_G = [(g["category"], "/assets/" + g["thumb"], html.escape(g["ur"]["thumb_alt"], quote=True), html.escape(g["ur"]["eyebrow"]),
-       "/ur/guides/%s/" % g["slug"], html.escape(g["ur"]["title"]), html.escape(g["ur"]["summary"])) for g in _GJ[:3]]
-HOME_GUIDES = ('<section class="wrap guides ur-home-guides" id="guides"><p class="eyebrow">تیاری کیسے کریں</p><h2>مقامی دستاویزات کی گائیڈز</h2>'
-    '<p class="sub">گوجرخان، راولپنڈی اور آس پاس کے علاقوں کے لیے عملی معلومات۔</p><div class="guide-grid">'
-    + "".join(f'<article class="card guide-card local-guide" data-guide-category="{c}"><div class="guide-illustration has-thumb"><img src="{img}" width="640" height="357" loading="lazy" decoding="async" alt="{alt}"></div>'
-              f'<div class="guide-body"><span class="eyebrow">{eb}</span><h3><a data-ga-event="home_guide_click" href="{u}">{t}</a></h3><p>{d}</p>'
-              f'<a data-ga-event="home_guide_click" class="btn y" href="{u}">گائیڈ پڑھیں <span aria-hidden="true">↗</span></a></div></article>' for c, img, alt, eb, u, t, d in _G)
+
+
+def _popular_cards(items):
+    return "".join(f'<a class="popular-card" data-ga-event="home_guide_click" href="/ur/guides/{g["slug"]}/"><b>{html.escape(g["popular_title_ur"])}</b>'
+                   '<span class="pp">مقبول</span><span class="go" aria-hidden="true">←</span></a>' for g in items)
+
+
+def _home_cards(items):
+    out = ""
+    for g in items:
+        u, alt = "/ur/guides/%s/" % g["slug"], html.escape(g["ur"]["thumb_alt"], quote=True)
+        eb = g["ur"]["eyebrow"]
+        out += (f'<article class="card guide-card local-guide" data-guide-category="{g["category"]}"><div class="guide-illustration has-thumb"><img src="/assets/{g["thumb"]}" width="640" height="357" loading="lazy" decoding="async" alt="{alt}"></div>'
+                f'<div class="guide-body"><span class="eyebrow">{html.escape(eb)}</span><h3><a data-ga-event="home_guide_click" href="{u}">{html.escape(g["ur"]["title"])}</a></h3><p>{html.escape(g["ur"]["summary"])}</p>'
+                f'<a data-ga-event="home_guide_click" class="btn y" href="{u}">گائیڈ پڑھیں <span aria-hidden="true">↗</span></a></div></article>')
+    return out
+
+
+HOME_GUIDES = ('<section class="wrap guides ur-home-guides" id="guides"><p class="eyebrow">تیاری کیسے کریں</p><h2>مقبول گائیڈز</h2>'
+    '<p class="sub">پورے پنجاب اور اوورسیز پاکستانیوں کے لیے عملی معلومات۔</p><div class="popular-grid">' + _popular_cards(_POP)
+    + '</div><h2>تازہ ترین گائیڈز</h2><div class="guide-grid">' + _home_cards(_NEW)
     + '</div><p><a data-ga-event="home_guide_click" href="/ur/guides/">تمام گائیڈز دیکھیں</a></p></section>')
 
 HOME_BODY = (
@@ -1952,7 +1970,7 @@ HOME_BODY = HOME_BODY.replace("سرٹیفیکیٹ", "سرٹیفیکیٹ").replac
 
 PAGES.append(dict(
     path="/", kind="hub", raw=True, main_class="home home-ur", en_title="Home",
-    css=["/assets/home-wide.css", "/assets/home-refinement.css?v=20261217", "/assets/guide-cards.css?v=1", "/assets/hero-lines.css?v=2"], js=["/assets/home-refinement.js?v=third1"],
+    css=["/assets/home-wide.css", "/assets/home-refinement.css?v=20261217", "/assets/guide-cards.css?v=5", "/assets/hero-lines.css?v=2"], js=["/assets/home-refinement.js?v=third1"],
     title="دستک 90807 | گھر بیٹھے سرکاری دستاویزات، گوجرخان اور پنجاب",
     desc="ڈرائیونگ لائسنس، پولیس کریکٹر سرٹیفیکیٹ، گاڑی کی منتقلی، ٹوکن ٹیکس اور ڈومیسائل میں گھر بیٹھے مدد۔ مریم کی دستک رجسٹرڈ فیسیلیٹیٹر، کوڈ 90807، گوجرخان۔",
     h1="دستک آن لائن ڈاکومنٹ فیسیلیٹیشن", og="/assets/dastak-online-document-facilitation-punjab-og.jpg",

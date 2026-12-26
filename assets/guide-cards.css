@@ -6,3 +6,24 @@
 .home #guides .guide-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media(max-width:900px){.home #guides .guide-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.home #guides .guide-grid{grid-template-columns:1fr}}
+
+/* Homepage: compact Popular Guides cards, matching the services page rows */
+#guides .popular-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;text-align:start}
+#guides .popular-card{position:relative;overflow:hidden;display:flex;align-items:center;gap:12px;min-height:68px;padding:14px 18px;background:#fff;border:1px solid #d8e4de;border-radius:14px;color:#0a3d33;text-decoration:none;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+#guides .popular-card b{flex:1;font-size:16px;line-height:1.4}
+#guides .popular-card .pp{background:#FFF3D6;color:#7a5200;border:1px solid #f0d58a;font-size:11px;font-weight:800;padding:2px 8px;border-radius:99px;line-height:1.4;white-space:nowrap}
+#guides .popular-card .go{color:#0f7a5f;font-size:18px;font-weight:700;position:relative;top:0;transition:top .25s ease}
+#guides .popular-card:focus-visible{outline:3px solid #0f7a5f;outline-offset:2px}
+#guides .popular-card>*{position:relative;z-index:1}
+@media (hover:hover) and (min-width:901px){
+#guides .popular-card::before{content:"";position:absolute;inset-inline-end:-135px;top:-125px;width:340px;height:340px;border-radius:50%;background:#e3f3ea;opacity:0;transform:scale(.7);transform-origin:top right;transition:opacity .25s ease,transform .3s ease;pointer-events:none;z-index:0}
+[dir="rtl"] #guides .popular-card::before{transform-origin:top left}
+#guides .popular-card::after{content:"";position:absolute;inset-inline-end:12px;bottom:4px;width:56px;height:18px;background:url(/assets/dastak-90807-logo-hover.webp) center/contain no-repeat;opacity:0;transition:opacity .25s ease;pointer-events:none;z-index:1}
+#guides .popular-card:hover{border-color:#0f7a5f;transform:translateY(-4px);box-shadow:0 8px 24px rgba(11,61,46,.09)}
+#guides .popular-card:hover::before{opacity:1;transform:scale(1)}
+#guides .popular-card:hover::after{opacity:.95}
+#guides .popular-card:hover .go{top:-6px}
+}
+@media (prefers-reduced-motion:reduce){#guides .popular-card,#guides .popular-card::before,#guides .popular-card::after,#guides .popular-card .go{transition:none}}
+@media (max-width:900px){#guides .popular-grid{grid-template-columns:1fr;gap:10px}}
+#guides .popular-grid + h2{margin-top:48px}

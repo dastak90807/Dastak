@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Rebuild guide cards from assets/guides.json.
-Usage: python3 scripts/build_guides.py          # rewrite home (latest 3) + guides listing
+Usage: python3 scripts/build_guides.py          # rewrite home (popular + latest 3) + guides listing
        python3 scripts/build_guides.py --check  # also verify sitemap, llms.txt, search index, files
 """
 import html, json, os, re, sys
@@ -110,16 +110,23 @@ def rebuild_listing(path, gs):
     s = swap(s, '<!--ld:start-->', '<!--ld:end-->', ld_html(gs))
     s = swap(s, '<!--gfaq:start-->', '<!--gfaq:end-->', ''.join('<details><summary>%s</summary><p>%s</p></details>' % (e(q['q']), e(q['a'])) for q in FAQ))
     open(os.path.join(ROOT, path), 'w', encoding='utf-8').write(s)
-def rebuild(path, items, home):
-    s = rd(path); a, b = '<!--guides:start-->', '<!--guides:end-->'
+def popular_card(g):
+    return ('<a class="popular-card" data-ga-event="home_guide_click" href="guides/%s/"><b>%s</b>'
+            '<span class="pp">Popular</span><span class="go" aria-hidden="true">→</span></a>') % (g['slug'], g['popular_title'])
+
+
+def rebuild(path, items, home, name='guides'):
+    s = rd(path); a, b = '<!--%s:start-->' % name, '<!--%s:end-->' % name
     i, j = s.index(a) + len(a), s.index(b)
-    new = s[:i] + ''.join(card(g, home) for g in items) + s[j:]
+    new = s[:i] + ''.join((popular_card(g) if name == 'popular' else card(g, home)) for g in items) + s[j:]
     if new != s: open(os.path.join(ROOT, path), 'w', encoding='utf-8').write(new)
     return new
 def main():
-    rebuild('en/index.html', guides[:3], True)
+    popular = sorted((g for g in guides if g.get('popular')), key=lambda g: g['popular'])
+    rebuild('en/index.html', popular, True, 'popular')
+    rebuild('en/index.html', [g for g in guides if not g.get('popular')][:3], True)
     rebuild_listing('en/guides/index.html', guides)
-    print('rebuilt: home = latest 3, listing = %d guides' % len(guides))
+    print('rebuilt: home = popular + latest 3, listing = %d guides' % len(guides))
     if '--check' not in sys.argv: return
     sm, ll = rd('sitemap.xml'), rd('llms.txt')
     si = {x['url'] for x in json.loads(rd('assets/search-index.json'))}
