@@ -1323,12 +1323,16 @@
           </label>
           <select id="serviceType" onchange="onServiceTypeChange()" class="form-select" aria-label="Select Service Type: license renewal, fresh license, duplicate license, international driving permit renewal or new international permit estimate">
             <option value="" selected>-- سروس کی قسم منتخب کریں --</option>
-            <option value="renewal">ریگولر لائسنس کی تجدید</option>
-            <option value="fresh">نیا ریگولر لائسنس</option>
-            <option value="duplicate">ڈپلیکیٹ ڈرائیونگ لائسنس</option>
-            <option value="international">انٹرنیشنل پرمٹ کی تجدید</option>
-            <option value="idpdup">ڈپلیکیٹ انٹرنیشنل پرمٹ</option>
-            <option value="newidp">نیا انٹرنیشنل پرمٹ</option>
+            <optgroup label="ڈرائیونگ لائسنس">
+              <option value="renewal">لائسنس کی تجدید</option>
+              <option value="duplicate">ڈپلیکیٹ لائسنس (گمشدہ یا خراب)‏</option>
+              <option value="fresh">نیا ریگولر لائسنس</option>
+            </optgroup>
+            <optgroup label="انٹرنیشنل پرمٹ">
+              <option value="international">پرمٹ کی تجدید</option>
+              <option value="idpdup">ڈپلیکیٹ پرمٹ (گمشدہ یا خراب)‏</option>
+              <option value="newidp">نیا پرمٹ</option>
+            </optgroup>
           </select>
         </div>
 
@@ -1459,8 +1463,8 @@
 
         <!-- Non-Dastak / 5+ Years Expired Policy Notice -->
         <div id="idpDupNoticeBox" class="notice-amber-box hidden">
-          <p lang="ur" dir="rtl" class="urdu-text notice-urdu-inner">ڈپلیکیٹ انٹرنیشنل پرمٹ کے لیے گمشدگی رپورٹ ضروری ہے۔ اس کی الگ PSID ہوتی ہے اور فیس اس کل رقم میں شامل نہیں۔ اگر رپورٹ پہلے سے موجود ہے تو دوبارہ بنوانے کی ضرورت نہیں۔</p>
-          <p class="ur-hide" style="font-size:12px; border-top:1px solid #fcd34d; padding-top:8px;">A loss report is required for a duplicate international permit. It has its own PSID and is not included in this total. If you already have the report, you do not need a new one.</p>
+          <p lang="ur" dir="rtl" class="urdu-text notice-urdu-inner">گمشدگی رپورٹ: پرمٹ گم ہو جائے، یا خراب کارڈ پڑھا نہ جا سکے تو ضروری ہے۔ اس کی الگ PSID ہوتی ہے اور فیس اس کل رقم میں شامل نہیں۔ اگر رپورٹ پہلے سے موجود ہے تو دوبارہ بنوانے کی ضرورت نہیں۔</p>
+          <p class="ur-hide" style="font-size:12px; border-top:1px solid #fcd34d; padding-top:8px;">A loss report is needed if the permit is lost, or if a damaged card cannot be read. It has its own PSID and is not included in this total. If you already have the report, you do not need a new one.</p>
         </div>
 
         <div id="newIdpNoticeBox" class="notice-amber-box hidden">
@@ -3052,7 +3056,8 @@
           if (isIdpDup) {
             pdfPolicyLines = [
               "DUPLICATE INTERNATIONAL DRIVING PERMIT:",
-              "A loss report is required. It has its own PSID and is not included in this total.",
+              "A loss report is needed if the permit is lost, or if a damaged card cannot be read.",
+              "The loss report has its own PSID and is not included in this total.",
               "If you already have the loss report, you do not need a new one."
             ];
           } else if (isNewIdp) {
@@ -3219,7 +3224,7 @@
                 "Damaged license: loss report only if the card cannot be read",
                 "Medical certificate: age 50+, or commercial license (LTV, HTV, PSV, rickshaw)"] }
             : isIdpDup ? { title: "Documents you need for a duplicate international permit", items: [
-                "CNIC (front and back)", "Your photo", "Passport with visa", "Loss report",
+                "CNIC (front and back)", "Your photo", "Passport with visa", "Loss report: lost permit, or damaged card that cannot be read",
                 "Old international permit number and issue date"] }
             : mode === "international" ? { title: "Documents you need for an International Driving Permit", items: [
                 "Original CNIC", "Valid driving license", "Passport valid for at least 6 months, with visa",

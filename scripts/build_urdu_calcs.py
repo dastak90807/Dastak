@@ -260,7 +260,7 @@ def build(slug, p, d, pairs):
     def attr(m):
         u = translate(html.unescape(m.group(3)), d)
         return m.group(1) + m.group(2) + (html.escape(u) if u is not None else m.group(3)) + m.group(2)
-    body = re.sub(r'(\s(?:aria-label|placeholder|title|alt)=)(["\'])(.*?)\2', attr, body)
+    body = re.sub(r'(\s(?:aria-label|placeholder|title|alt|label)=)(["\'])(.*?)\2', attr, body)
     body = re.sub(r'href="/en/(about|calculators|contact|guides|services)?/?"',
                   lambda m: f'href="/ur/{m.group(1) + "/" if m.group(1) else ""}"', body)
     # Keep contact numbers and codes unbroken in RTL text (same rule as build_urdu.fix_bidi).
