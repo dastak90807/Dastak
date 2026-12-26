@@ -2628,6 +2628,28 @@ PAGES.append(dict(
 
 # Hub pages: layout comes from the English page itself (scripts/ur_hub_convert.py).
 from ur_hub_convert import convert as _hub_convert  # noqa: E402
+# Click-to-load videos on the two renewal guides: placed at the end of the steps section.
+GUIDE_VIDEOS = {
+    "/guides/punjab-driving-license-renewal-online/": [
+        "پنجاب میں ڈرائیونگ لائسنس آن لائن رینیو کرنے کا طریقہ",
+        "<figure class=\"guide-video\"><button type=\"button\" class=\"guide-video-play\" data-video=\"sgmKdmcQ9Yc\" aria-label=\"ویڈیو چلائیں: پنجاب ڈرائیونگ لائسنس کی تجدید\"><img src=\"/assets/punjab-driving-license-renewal-guide-dastak-90807-v2-thumb.webp\" width=\"640\" height=\"357\" loading=\"lazy\" decoding=\"async\" alt=\"\"><span class=\"gv-icon\" aria-hidden=\"true\"></span></button><figcaption>ڈرائیونگ لائسنس کی تجدید پر ہماری مختصر ویڈیو دیکھیں۔ <a href=\"https://www.youtube.com/shorts/sgmKdmcQ9Yc\" target=\"_blank\" rel=\"noopener\">یوٹیوب پر دیکھیں</a></figcaption></figure>"
+    ],
+    "/guides/punjab-driving-license-renewal-from-abroad/": [
+        "بیرون ملک سے پنجاب ڈرائیونگ لائسنس آن لائن رینیو کرنے کا طریقہ",
+        "<figure class=\"guide-video\"><button type=\"button\" class=\"guide-video-play\" data-video=\"TYedUFxhU8w\" aria-label=\"ویڈیو چلائیں: بیرون ملک سے لائسنس کی تجدید\"><img src=\"/assets/punjab-driving-license-renewal-from-abroad-overseas-pakistanis-dastak-90807-v2-thumb.webp\" width=\"640\" height=\"357\" loading=\"lazy\" decoding=\"async\" alt=\"\"><span class=\"gv-icon\" aria-hidden=\"true\"></span></button><figcaption>بیرون ملک سے لائسنس کی تجدید پر ہماری مختصر ویڈیو دیکھیں۔ <a href=\"https://www.youtube.com/shorts/TYedUFxhU8w\" target=\"_blank\" rel=\"noopener\">یوٹیوب پر دیکھیں</a></figcaption></figure>"
+    ]
+}
+for _p in PAGES:
+    if _p["path"] in GUIDE_VIDEOS:
+        _head, _fig = GUIDE_VIDEOS[_p["path"]]
+        _i = _p["body"].find(_head + "</h2>")
+        if _i < 0:
+            raise SystemExit("[build_urdu] video: steps heading not found on " + _p["path"])
+        _j = _p["body"].index("</section>", _i)
+        _p["body"] = _p["body"][:_j] + _fig + _p["body"][_j:] + '<script src="/assets/guide-video.js?v=1" defer></script>'
+        _p["css"] = list(_p.get("css", [])) + ["/assets/guide-video.css?v=1"]
+
+
 for _p in PAGES:
     if _p["path"] in ("/services/", "/guides/", "/calculators/", "/contact/") or _p["path"] in PHASE2_SERVICES or _p["path"] in PHASE4_PAGES or _p["path"] in PHASE5_PAGES:
         _h = _hub_convert(_p["path"].strip("/"))
