@@ -1917,11 +1917,16 @@ if _missing_ur:
     raise SystemExit("[build_urdu] assets/guides.json: add a \"ur\" block (eyebrow, title, summary, thumb_alt) for: " + ", ".join(_missing_ur))
 
 
-def _home_cards(items, popular=False):
+def _popular_cards(items):
+    return "".join(f'<a class="popular-card" data-ga-event="home_guide_click" href="/ur/guides/{g["slug"]}/"><b>{html.escape(g["popular_title_ur"])}</b>'
+                   '<span class="pp">مقبول</span><span class="go" aria-hidden="true">←</span></a>' for g in items)
+
+
+def _home_cards(items):
     out = ""
     for g in items:
         u, alt = "/ur/guides/%s/" % g["slug"], html.escape(g["ur"]["thumb_alt"], quote=True)
-        eb = g["ur"]["eyebrow"].replace("نئی · ", "") if popular else g["ur"]["eyebrow"]
+        eb = g["ur"]["eyebrow"]
         out += (f'<article class="card guide-card local-guide" data-guide-category="{g["category"]}"><div class="guide-illustration has-thumb"><img src="/assets/{g["thumb"]}" width="640" height="357" loading="lazy" decoding="async" alt="{alt}"></div>'
                 f'<div class="guide-body"><span class="eyebrow">{html.escape(eb)}</span><h3><a data-ga-event="home_guide_click" href="{u}">{html.escape(g["ur"]["title"])}</a></h3><p>{html.escape(g["ur"]["summary"])}</p>'
                 f'<a data-ga-event="home_guide_click" class="btn y" href="{u}">گائیڈ پڑھیں <span aria-hidden="true">↗</span></a></div></article>')
@@ -1929,7 +1934,7 @@ def _home_cards(items, popular=False):
 
 
 HOME_GUIDES = ('<section class="wrap guides ur-home-guides" id="guides"><p class="eyebrow">تیاری کیسے کریں</p><h2>مقبول گائیڈز</h2>'
-    '<p class="sub">پورے پنجاب اور اوورسیز پاکستانیوں کے لیے عملی معلومات۔</p><div class="guide-grid">' + _home_cards(_POP, True)
+    '<p class="sub">پورے پنجاب اور اوورسیز پاکستانیوں کے لیے عملی معلومات۔</p><div class="popular-grid">' + _popular_cards(_POP)
     + '</div><h2>تازہ ترین گائیڈز</h2><div class="guide-grid">' + _home_cards(_NEW)
     + '</div><p><a data-ga-event="home_guide_click" href="/ur/guides/">تمام گائیڈز دیکھیں</a></p></section>')
 
@@ -1965,7 +1970,7 @@ HOME_BODY = HOME_BODY.replace("سرٹیفیکیٹ", "سرٹیفیکیٹ").replac
 
 PAGES.append(dict(
     path="/", kind="hub", raw=True, main_class="home home-ur", en_title="Home",
-    css=["/assets/home-wide.css", "/assets/home-refinement.css?v=20261217", "/assets/guide-cards.css?v=2", "/assets/hero-lines.css?v=2"], js=["/assets/home-refinement.js?v=third1"],
+    css=["/assets/home-wide.css", "/assets/home-refinement.css?v=20261217", "/assets/guide-cards.css?v=3", "/assets/hero-lines.css?v=2"], js=["/assets/home-refinement.js?v=third1"],
     title="دستک 90807 | گھر بیٹھے سرکاری دستاویزات، گوجرخان اور پنجاب",
     desc="ڈرائیونگ لائسنس، پولیس کریکٹر سرٹیفیکیٹ، گاڑی کی منتقلی، ٹوکن ٹیکس اور ڈومیسائل میں گھر بیٹھے مدد۔ مریم کی دستک رجسٹرڈ فیسیلیٹیٹر، کوڈ 90807، گوجرخان۔",
     h1="دستک آن لائن ڈاکومنٹ فیسیلیٹیشن", og="/assets/dastak-online-document-facilitation-punjab-og.jpg",
