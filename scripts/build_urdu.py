@@ -316,8 +316,8 @@ _HERO_DIMS = {
     "international-driving-permit-renewal-duplicate-punjab-dastak-90807.webp": (1200, 675),
     "domicile-certificate-gujar-khan-dastak-90807.webp": (1200, 670),
     "maryam-ki-dastak-facilitator-code-punjab-dastak-90807.webp": (1200, 670),
-    "punjab-driving-license-renewal-from-abroad-overseas-pakistanis-dastak-90807.webp": (1200, 670),
-    "punjab-driving-license-renewal-guide-dastak-90807.webp": (1200, 670),
+    "punjab-driving-license-renewal-from-abroad-overseas-pakistanis-dastak-90807-v2.webp": (1200, 670),
+    "punjab-driving-license-renewal-guide-dastak-90807-v2.webp": (1200, 670),
     "punjab-tenant-registration-documents-dastak-90807.webp": (1200, 670),
     "verify-police-character-certificate-punjab-dastak-90807.webp": (1200, 675),
     "vehicle-ownership-transfer-online-punjab-dastak-90807.webp": (1200, 670),
@@ -620,7 +620,7 @@ PAGES.append(dict(
     title="پنجاب ڈرائیونگ لائسنس کی آن لائن تجدید: دستاویزات اور طریقہ",
     desc="پنجاب میں ڈرائیونگ لائسنس آن لائن رینیو کرنے کا طریقہ: درکار دستاویزات، میڈیکل سرٹیفیکیٹ کب چاہیے، 1 سے 5 سال کی مدت، ختم شدہ اور گمشدہ لائسنس، اور ٹریکنگ۔",
     h1="پنجاب ڈرائیونگ لائسنس کی آن لائن تجدید: طریقہ اور دستاویزات", eyebrow='<p class="eyebrow">پنجاب ڈرائیونگ لائسنس گائیڈ</p>',
-    og="/assets/punjab-driving-license-renewal-guide-dastak-90807-og.jpg?v=2", og_alt=_RN_HERO_ALT,
+    og="/assets/punjab-driving-license-renewal-guide-dastak-90807-v2-og.jpg?v=2", og_alt=_RN_HERO_ALT,
     crumbs=[("گائیڈز", "/ur/guides/"), ("لائسنس کی تجدید گائیڈ", _RN)],
     body=_rn_top(guide_body(
         "پنجاب کا ڈرائیونگ لائسنس سرکاری دستک ایپ سے آن لائن رینیو ہوتا ہے: ڈرائیونگ لائسنس کی تجدید چنیں، ڈور اسٹیپ ڈیلیوری یا سیلف سروس منتخب کریں، "
@@ -696,7 +696,7 @@ PAGES.append(dict(
              "<li><b>محکمے کا وقت:</b> منظوری کا وقت لائسنسنگ محکمہ طے کرتا ہے۔ ہم بغیر تاخیر درخواست جمع کرواتے ہیں اور آپ کو اپ ڈیٹ دیتے رہتے ہیں۔</li></ul></aside>"
              "<p>تجدید کے بعد بیرون ملک جانا ہے؟ انٹرنیشنل ڈرائیونگ پرمٹ درست پنجاب لائسنس کے مطابق ہونا چاہیے، اس لیے نیا کارڈ آنے کے بعد ہماری <a href=\"/ur/services/renewal-international-driving-license/\">انٹرنیشنل ڈرائیونگ پرمٹ کی تجدید</a> سروس دیکھیں۔</p>"),
         ],
-        hero=("/assets/punjab-driving-license-renewal-guide-dastak-90807.webp", _RN_HERO_ALT),
+        hero=("/assets/punjab-driving-license-renewal-guide-dastak-90807-v2.webp", _RN_HERO_ALT),
         related=(R["renew"], R["abroad_guide"], R["track"], R["elicense_guide"], R["valid_guide"], R["dup_guide"], ("/ur/services/duplicate-driving-license/", "ڈپلیکیٹ ڈرائیونگ لائسنس", "گم یا خراب لائسنس کی جگہ نیا کارڈ"), R["calc"]),
         sources=(("https://dastak.punjab.gov.pk/", "سرکاری دستک پورٹل (مریم کی دستک)"), ("https://dlims.punjab.gov.pk/", "پنجاب DLIMS: لائسنس کی معلومات اور تصدیق (سرکاری)")))),
     faqs=[
@@ -913,7 +913,7 @@ PAGES.append(dict(
     title="پولیس کریکٹر سرٹیفیکیٹ آن لائن اپلائی پنجاب: مکمل طریقہ",
     desc="پنجاب پولیس کریکٹر سرٹیفیکیٹ آن لائن اپلائی کرنے کا طریقہ: دستاویزات، میعاد، بیرون ملک سے اتھارٹی لیٹر، PSID ادائیگی، ٹریکنگ اور آن لائن تصدیق۔",
     h1="پنجاب پولیس کریکٹر سرٹیفیکیٹ آن لائن: اپلائی کرنے کا طریقہ", eyebrow='<p class="eyebrow">پنجاب پولیس گائیڈ</p>',
-    og="/assets/punjab-police-character-certificate-guide-dastak-90807-og.jpg?v=2", og_alt=_PC_HERO_ALT,
+    og="/assets/punjab-police-character-certificate-guide-dastak-90807-v2-og.jpg?v=2", og_alt=_PC_HERO_ALT,
     crumbs=[("گائیڈز", "/ur/guides/"), ("کریکٹر سرٹیفیکیٹ گائیڈ", _PC)],
     body=_pc_top(guide_body(
         "پنجاب پولیس کریکٹر سرٹیفیکیٹ کے لیے سرکاری دستک ایپ میں پولیس کریکٹر سرٹیفیکیٹ چنیں، ڈور اسٹیپ ڈیلیوری یا سیلف سروس منتخب کریں، اور اصل شناختی کارڈ، پاسپورٹ اور سفید بیک گراؤنڈ والی لائیو تصویر اپ لوڈ کریں۔ "
@@ -990,7 +990,7 @@ PAGES.append(dict(
              f"<p>ہمارا دفتر گوجرخان میں ہے اور ہم گوجرخان اور راولپنڈی میں گھر پر بھی مدد کرتے ہیں۔ پنجاب کے دوسرے شہروں کے شہری اور پنجاب سے تعلق رکھنے والے اوورسیز پاکستانی یہی سروس مکمل آن لائن بک کرتے ہیں۔ بکنگ کی تفصیل ہمارے <a href=\"{_PC_SVC}\">کریکٹر سرٹیفیکیٹ سروس</a> کے صفحے پر ہے۔</p>"
              "<p>اپلائی کرنے سے پہلے پاسپورٹ یا شناختی کارڈ گم ہو گیا؟ <a href=\"/ur/services/loss-report/\">گمشدگی رپورٹ</a> بھی دستک سے آن لائن بنتی ہے۔</p>"),
         ],
-        hero=("/assets/punjab-police-character-certificate-guide-dastak-90807.webp", _PC_HERO_ALT),
+        hero=("/assets/punjab-police-character-certificate-guide-dastak-90807-v2.webp", _PC_HERO_ALT),
         related=(R["character"], ("/ur/services/general-police-verification/", "جنرل پولیس ویریفیکیشن", "پاکستان میں نوکری اور داخلے کے لیے"), ("/ur/services/loss-report/", "گمشدگی رپورٹ", "گمشدہ دستاویزات کی آن لائن رپورٹ"), R["abroad_guide"], R["contact"], R["faq"]),
         sources=(("https://dastak.punjab.gov.pk/", "سرکاری دستک پورٹل (مریم کی دستک)"), ("https://pkm.punjab.gov.pk/", "پنجاب پولیس خدمت مرکز (سرکاری)"), ("https://pkm.punjab.gov.pk/public/app/verification", "PKM سرٹیفیکیٹ تصدیق (سرکاری)")))),
     faqs=[
@@ -1170,7 +1170,7 @@ PAGES.append(dict(
 
 # ---------------------------------------------------------------- overseas renewal guide (added 2026-11-28)
 _AB = "/ur/guides/punjab-driving-license-renewal-from-abroad/"
-_AB_IMG = "/assets/punjab-driving-license-renewal-from-abroad-overseas-pakistanis-dastak-90807"
+_AB_IMG = "/assets/punjab-driving-license-renewal-from-abroad-overseas-pakistanis-dastak-90807-v2"
 _AB_STEPS_ALT = "بیرون ملک سے پنجاب ڈرائیونگ لائسنس کی تجدید کے 5 مراحل: واٹس ایپ پر دستاویزات کی جانچ، 1 سے 5 سال کی مدت کا انتخاب، سرکاری دستک ایپ سے درخواست، PSID کے ذریعے فیس کی ادائیگی اور پنجاب میں اہلِ خانہ کو کارڈ کی ترسیل، دستک آن لائن ڈاکومنٹ فیسیلیٹیشن (کوڈ 90807)"
 _AB_HERO_ALT = "بیرون ملک مقیم پاکستانی سرکاری دستک ایپ کے ذریعے پنجاب ڈرائیونگ لائسنس آن لائن رینیو کر رہا ہے، دستک آن لائن ڈاکومنٹ فیسیلیٹیشن (رجسٹرڈ فیسیلیٹیٹر کوڈ 90807)، پنجاب، پاکستان"
 _CALC_UR = "/ur/calculators/tools/punjab-driving-license-fee-calculator"
