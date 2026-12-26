@@ -1910,16 +1910,27 @@ TOOL_LINKS = ('<div class="home-tool-links"><p class="home-tool-links-label">م�
 _GJ = json.load(open(os.path.join(ROOT, "assets", "guides.json"), encoding="utf-8"))["guides"]
 _GJ = [g for g in _GJ if not g.get("en_only")]  # guides without an Urdu page yet stay off the Urdu home
 _GJ = sorted(_GJ, key=lambda g: g["date"], reverse=True)  # stable: ties keep list order, like build_guides.py
-_missing_ur = [g["slug"] for g in _GJ[:3] if "ur" not in g]
+_POP = sorted((g for g in _GJ if g.get("popular")), key=lambda g: g["popular"])
+_NEW = [g for g in _GJ if not g.get("popular")][:3]
+_missing_ur = [g["slug"] for g in _POP + _NEW if "ur" not in g]
 if _missing_ur:
     raise SystemExit("[build_urdu] assets/guides.json: add a \"ur\" block (eyebrow, title, summary, thumb_alt) for: " + ", ".join(_missing_ur))
-_G = [(g["category"], "/assets/" + g["thumb"], html.escape(g["ur"]["thumb_alt"], quote=True), html.escape(g["ur"]["eyebrow"]),
-       "/ur/guides/%s/" % g["slug"], html.escape(g["ur"]["title"]), html.escape(g["ur"]["summary"])) for g in _GJ[:3]]
-HOME_GUIDES = ('<section class="wrap guides ur-home-guides" id="guides"><p class="eyebrow">تیاری کیسے کریں</p><h2>مقامی دستاویزات کی گائیڈز</h2>'
-    '<p class="sub">گوجرخان، راولپنڈی اور آس پاس کے علاقوں کے لیے عملی معلومات۔</p><div class="guide-grid">'
-    + "".join(f'<article class="card guide-card local-guide" data-guide-category="{c}"><div class="guide-illustration has-thumb"><img src="{img}" width="640" height="357" loading="lazy" decoding="async" alt="{alt}"></div>'
-              f'<div class="guide-body"><span class="eyebrow">{eb}</span><h3><a data-ga-event="home_guide_click" href="{u}">{t}</a></h3><p>{d}</p>'
-              f'<a data-ga-event="home_guide_click" class="btn y" href="{u}">گائیڈ پڑھیں <span aria-hidden="true">↗</span></a></div></article>' for c, img, alt, eb, u, t, d in _G)
+
+
+def _home_cards(items, popular=False):
+    out = ""
+    for g in items:
+        u, alt = "/ur/guides/%s/" % g["slug"], html.escape(g["ur"]["thumb_alt"], quote=True)
+        eb = g["ur"]["eyebrow"].replace("نئی · ", "") if popular else g["ur"]["eyebrow"]
+        out += (f'<article class="card guide-card local-guide" data-guide-category="{g["category"]}"><div class="guide-illustration has-thumb"><img src="/assets/{g["thumb"]}" width="640" height="357" loading="lazy" decoding="async" alt="{alt}"></div>'
+                f'<div class="guide-body"><span class="eyebrow">{html.escape(eb)}</span><h3><a data-ga-event="home_guide_click" href="{u}">{html.escape(g["ur"]["title"])}</a></h3><p>{html.escape(g["ur"]["summary"])}</p>'
+                f'<a data-ga-event="home_guide_click" class="btn y" href="{u}">گائیڈ پڑھیں <span aria-hidden="true">↗</span></a></div></article>')
+    return out
+
+
+HOME_GUIDES = ('<section class="wrap guides ur-home-guides" id="guides"><p class="eyebrow">تیاری کیسے کریں</p><h2>مقبول گائیڈز</h2>'
+    '<p class="sub">پورے پنجاب اور اوورسیز پاکستانیوں کے لیے عملی معلومات۔</p><div class="guide-grid">' + _home_cards(_POP, True)
+    + '</div><h2>تازہ ترین گائیڈز</h2><div class="guide-grid">' + _home_cards(_NEW)
     + '</div><p><a data-ga-event="home_guide_click" href="/ur/guides/">تمام گائیڈز دیکھیں</a></p></section>')
 
 HOME_BODY = (
@@ -1937,8 +1948,7 @@ HOME_BODY = (
     + STRIP +
     '<section class="wrap home-services" id="services" aria-labelledby="home-services-title"><p class="eyebrow">پورے پنجاب میں آن لائن · گوجرخان اور راولپنڈی میں گھر کی دہلیز پر</p>'
     '<h2 id="home-services-title">پنجاب میں کہیں سے بھی آن لائن اپلائی کریں</h2><p class="sub">دستک 90807 پنجاب میں کہیں سے بھی اور بیرون ملک سے ڈرائیونگ لائسنس، پولیس، گاڑی اور دیگر دستک خدمات کے لیے آن لائن اپلائی کرنے میں مدد دیتی ہے۔ نیچے اپنی خدمت منتخب کر کے دستاویزات اور اگلے قدم دیکھیں۔ <a href="/ur/gujar-khan/">گوجرخان</a> اور <a href="/ur/rawalpindi/">راولپنڈی</a> میں گھر پر وزٹ کی سہولت موجود ہے۔</p>'
-    f'<div class="home-category-grid">{CARDS_SVC}</div>'
-    '<p class="home-section-action">گائیڈ پڑھیں: <a href="/ur/guides/punjab-driving-license-renewal-online/">پنجاب ڈرائیونگ لائسنس کی آن لائن تجدید</a></p></section>'
+    f'<div class="home-category-grid">{CARDS_SVC}</div></section>'
     '<section class="wrap home-tools" id="citizen-tools"><p class="eyebrow">مفت فیس کیلکولیٹر</p><h2 id="fee-calculators">اپنی فیس کا اندازہ لگائیں</h2>'
     '<p class="sub">دستک 90807 ڈرائیونگ لائسنس کی تجدید، کار اور موٹر سائیکل کی ملکیت کی منتقلی اور ٹوکن ٹیکس کے مفت پنجاب فیس کیلکولیٹر دیتی ہے۔ ہر کیلکولیٹر اندازہ دکھاتا ہے جو آپ دستک 90807 کے واٹر مارک کے ساتھ PDF میں ڈاؤن لوڈ کر سکتے ہیں۔ یہ صرف اندازہ ہے، حتمی سرکاری فیس PSID چالان پر ہوتی ہے۔</p>'
     f'<div class="home-category-grid">{CARDS_TOOLS}</div>' + form_f_pair(form_b_strip('ur'), 'ur') + TOOL_LINKS + '</section>'
