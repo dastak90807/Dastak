@@ -1153,7 +1153,7 @@ PAGES.append(dict(
     path="/services/", kind="hub", en_title="All services",
     title="پنجاب دستاویزی خدمات: آن لائن اپلائی | دستک 90807",
     desc="پنجاب بھر میں ڈرائیونگ لائسنس، پولیس اور گاڑی کی خدمات آن لائن۔ ڈومیسائل اور سول دستاویزات گوجرخان اور قریبی علاقوں میں۔ رجسٹرڈ فیسیلیٹیٹر کوڈ 90807۔",
-    h1="دستک خدمات: سرکاری خدمات گھر کی دہلیز پر", og="/assets/og/general.jpg",
+    h1="دستک خدمات: سرکاری خدمات گھر کی دہلیز پر", og="/assets/assets/punjab-services-and-guidance-gujar-khan-rawalpindi-dastak-90807-og.jpg?v=1",
     crumbs=[("خدمات", "/ur/services/")],
     body=f'''<div class="card quick"><b>مختصر تعارف</b><p>میں محمد عثمان ہوں، مریم کی دستک پروگرام کا رجسٹرڈ فیسیلیٹیٹر (کوڈ {CODE})۔ پورے پنجاب میں واٹس ایپ پر رہنمائی کرتا ہوں اور {AREAS} میں گھر آ کر سرکاری دستاویزات کا کام کرواتا ہوں۔ ہر سروس پر دستک فیسیلیٹیٹر چارجز 950 روپے ہیں، اور سرکاری فیس PSID پر لکھی ہوتی ہے۔</p></div>
 <section class="service-module"><h2>ڈرائیونگ لائسنس</h2>{cards((R["renew"], R["learner"], R["track"]))}</section>
@@ -1669,7 +1669,7 @@ PAGES.append(dict(
     path="/guides/", kind="hub", en_title="Guides & Updates",
     title="پنجاب لائسنس، پولیس اور گاڑی گائیڈز | دستک 90807",
     desc="پنجاب میں ڈرائیونگ لائسنس، پولیس کریکٹر سرٹیفیکیٹ، ڈومیسائل، ٹوکن ٹیکس اور گاڑی کی منتقلی کی مرحلہ وار اردو گائیڈز۔ گوجرخان، راولپنڈی اور آن لائن۔",
-    h1="اردو گائیڈز: سرکاری دستاویزات آسان زبان میں", og="/assets/og/general.jpg",
+    h1="اردو گائیڈز: سرکاری دستاویزات آسان زبان میں", og="/assets/assets/punjab-services-and-guidance-gujar-khan-rawalpindi-dastak-90807-og.jpg?v=1",
     crumbs=[("گائیڈز", "/ur/guides/")],
     body=f'''<div class="card quick"><b>ان گائیڈز میں کیا ہے؟</b><p>ہر گائیڈ میں دستاویزات کی فہرست، قدم بہ قدم طریقہ، فیس کی معلومات اور عام سوالات آسان اردو میں ہیں۔ فیس کی معلومات صرف سرکاری دستک تربیتی مینول اور سرکاری پورٹل سے لی گئی ہیں۔</p></div>
 {cards((R["abroad_guide"], R["renew_guide"], R["track"], R["character_guide"], R["vehicle_guide"]))}
@@ -1680,7 +1680,7 @@ PAGES.append(dict(
     path="/calculators/", kind="hub", en_title="Fee Calculators",
     title="پنجاب فیس کیلکولیٹر: لائسنس، کار، بائیک | دستک 90807",
     desc="پنجاب ڈرائیونگ لائسنس، کار اور موٹر سائیکل کے ٹوکن ٹیکس اور منتقلی کی مفت فیس کا اندازہ لگائیں۔ سرکاری اور گھر پر سروس فیس الگ الگ۔ صرف اندازہ۔",
-    h1="فیس کیلکولیٹر: لائسنس، کار اور موٹر سائیکل", og="/assets/og/general.jpg",
+    h1="فیس کیلکولیٹر: لائسنس، کار اور موٹر سائیکل", og="/assets/assets/punjab-services-and-guidance-gujar-khan-rawalpindi-dastak-90807-og.jpg?v=1",
     crumbs=[("فیس کیلکولیٹر", "/ur/calculators/")],
     body=f'''<div class="card quick"><b>اہم بات</b><p>یہ کیلکولیٹر صرف <b>اندازہ</b> دیتے ہیں۔ سرکاری فیس حکومت کے فیصلوں کے مطابق بدل سکتی ہے، اور حتمی رقم ہمیشہ سرکاری سسٹم کے PSID پر لکھی ہوتی ہے۔ گاڑی اور موٹر سائیکل کیلکولیٹر میں دستک فیسیلیٹیٹر چارجز 950 روپے شامل ہیں۔ کیلکولیٹرز میں اردو اور انگریزی دونوں زبانیں ہیں۔</p></div>
 {cards((("/ur/calculators/tools/punjab-driving-license-fee-calculator", "ڈرائیونگ لائسنس فیس کیلکولیٹر", "تجدید کی فیس، 1 سے 5 سال کی مدت کے مطابق"), ("/ur/calculators/tools/punjab-car-token-tax-transfer-fee-calculator", "کار کی ملکیت کی منتقلی اور ٹوکن ٹیکس کیلکولیٹر", "کار کی ملکیت کی منتقلی کی فیس اور ٹوکن ٹیکس کا اندازہ"), ("/ur/calculators/tools/punjab-bike-registration-transfer-fee-calculator", "موٹر سائیکل رجسٹریشن اور ملکیت کی منتقلی کیلکولیٹر", "بائیک اور ای بائیک کی فیس کا اندازہ")))}
@@ -1718,7 +1718,7 @@ PAGES.append(dict(
     path="/gujar-khan/", kind="service", en_title="Gujar Khan", areas=("Gujar Khan", "Kallar Syedan", "Bewal", "Jabbar", "Qazian", "Jatli", "Daultala", "Sukho", "Mandra", "Kahuta", "Rawalpindi"),
     title="گوجرخان میں سرکاری دستاویزات: گھر پر مدد | دستک 90807",
     desc="گوجرخان اور قریبی علاقوں میں ڈومیسائل، ڈرائیونگ لائسنس، پولیس، گاڑی اور سول دستاویزات میں گھر پر مدد۔ رجسٹرڈ فیسیلیٹیٹر محمد عثمان، کوڈ 90807۔",
-    h1="گوجرخان میں دستاویزات کی خدمات: گھر بیٹھے مدد", og="/assets/og/general.jpg", date="2026-12-02",
+    h1="گوجرخان میں دستاویزات کی خدمات: گھر بیٹھے مدد", og="/assets/assets/punjab-services-and-guidance-gujar-khan-rawalpindi-dastak-90807-og.jpg?v=1", date="2026-12-02",
     meta="آخری اپ ڈیٹ: 2 دسمبر 2026 · تحریر: محمد عثمان، رجسٹرڈ فیسیلیٹیٹر", faq_h2="گوجرخان کی سروس کے بارے میں عام سوالات",
     og_alt="گوجرخان میں دستاویزات کی خدمات، دستک آن لائن ڈاکومنٹ فیسیلیٹیشن (رجسٹرڈ فیسیلیٹیٹر کوڈ 90807)، صندل روڈ، گوجرخان",
     crumbs=[("گوجرخان", "/ur/gujar-khan/")],
@@ -1770,7 +1770,7 @@ PAGES.append(dict(
     path="/contact/", kind="hub", en_title="Contact",
     title="رابطہ: واٹس ایپ اور کال، گوجرخان | دستک 90807",
     desc="دستک آن لائن ڈاکومنٹ فیسیلیٹیشن سے واٹس ایپ، کال یا ای میل پر رابطہ کریں۔ پتہ صندل روڈ، گوجرخان۔ رجسٹرڈ فیسیلیٹیٹر محمد عثمان، کوڈ 90807۔",
-    h1="رابطہ کریں", og="/assets/og/general.jpg",
+    h1="رابطہ کریں", og="/assets/assets/punjab-services-and-guidance-gujar-khan-rawalpindi-dastak-90807-og.jpg?v=1",
     crumbs=[("رابطہ", "/ur/contact/")],
     body=f'''<div class="card quick"><b>سب سے تیز رابطہ</b><p>واٹس ایپ پر اپنی سروس اور شہر لکھ کر بھیجیں: {PHONE}۔ آن لائن رابطہ کسی بھی وقت، گھر پر وزٹ پہلے سے وقت طے کر کے۔</p></div>
 <div class="sd-actions"><a class="btn g" data-ga-event="contact_whatsapp_click" href="{WA}">واٹس ایپ {PHONE}</a><a class="btn y" data-ga-event="contact_call_click" href="tel:+923455583530">کال کریں</a></div>
@@ -2176,14 +2176,14 @@ PAGES.append(dict(
     path="/services/general-inquiry-and-guide/", kind="service", en_title="General Inquiry and Guide",
     title="مریم کی دستک: رہنمائی اور انکوائری | دستک 90807",
     desc="مریم کی دستک کیسے کام کرتی ہے اور دستک ایپ کیسے استعمال کریں۔ گوجرخان اور پنجاب میں رجسٹرڈ فیسیلیٹیٹر سے رہنمائی لیں۔ کوڈ 90807۔",
-    h1="مریم کی دستک: رہنمائی اور عام معلومات میں مدد", og="/assets/og/general.jpg",
+    h1="مریم کی دستک: رہنمائی اور عام معلومات میں مدد", og="/assets/assets/punjab-services-and-guidance-gujar-khan-rawalpindi-dastak-90807-og.jpg?v=1",
     crumbs=[("خدمات", "/ur/services/"), ("مریم کی دستک: رہنمائی اور عام معلومات", "/ur/services/general-inquiry-and-guide/")], faqs=[]))
 PHASE2_SERVICES.append("/services/general-inquiry-and-guide/")
 PAGES.append(dict(
     path="/services/other-punjab-dastak-services/", kind="service", en_title="Other Punjab Dastak Services",
     title="دیگر دستک خدمات پنجاب: پہلے مجھ سے پوچھیں | دستک 90807",
     desc="کیا آپ کی پنجاب کی سروس فہرست میں نہیں؟ واٹس ایپ پر سروس کا صحیح نام اور ضلع بھیجیں، میں بتا دوں گا کہ مدد کر سکتا ہوں یا نہیں۔ کوڈ 90807۔",
-    h1="پنجاب کی دیگر دستک خدمات: بکنگ سے پہلے پوچھیں", og="/assets/og/general.jpg",
+    h1="پنجاب کی دیگر دستک خدمات: بکنگ سے پہلے پوچھیں", og="/assets/assets/punjab-services-and-guidance-gujar-khan-rawalpindi-dastak-90807-og.jpg?v=1",
     crumbs=[("خدمات", "/ur/services/"), ("پنجاب دستک کی دیگر خدمات", "/ur/services/other-punjab-dastak-services/")], faqs=[]))
 PHASE2_SERVICES.append("/services/other-punjab-dastak-services/")
 PAGES.append(dict(
@@ -2211,7 +2211,7 @@ PAGES.append(dict(
     path="/services/ebiz-punjab-services/", kind="service", en_title="eBiz Punjab Services", areas=("Gujar Khan",),
     title="eBiz پنجاب سروسز گوجرخان میں | دستک 90807",
     desc="گوجرخان میں رجسٹرڈ فیسیلیٹیٹر کے ذریعے eBiz پنجاب سروسز کی درخواست دیں۔ دستک پر بکنگ کریں، ہم آپ کی eBiz درخواست درج اور جمع کراتے ہیں۔ کوڈ 90807۔",
-    h1="گوجرخان میں eBiz پنجاب سروسز: دستک کے ذریعے درخواست کیسے دیں", og="/assets/og/general.jpg",
+    h1="گوجرخان میں eBiz پنجاب سروسز: دستک کے ذریعے درخواست کیسے دیں", og="/assets/assets/punjab-services-and-guidance-gujar-khan-rawalpindi-dastak-90807-og.jpg?v=1",
     crumbs=[("خدمات", "/ur/services/"), ("eBiz پنجاب سروسز", "/ur/services/ebiz-punjab-services/")], faqs=[]))
 PHASE2_SERVICES.append("/services/ebiz-punjab-services/")
 
