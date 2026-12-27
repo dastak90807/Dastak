@@ -395,7 +395,7 @@ PAGES.append(dict(
     path="/services/renewal-of-regular-license/", kind="service", en_title="Renewal of Regular License",
     title="ڈرائیونگ لائسنس رینیول پنجاب: گھر بیٹھے درخواست | دستک 90807",
     desc="پنجاب میں ڈرائیونگ لائسنس رینیول کی درخواست رجسٹرڈ فیسیلیٹیٹر کے ذریعے دیں۔ درخواست آن لائن جمع ہوتی ہے، گوجرخان اور راولپنڈی میں گھر پر مدد۔ کوڈ 90807۔",
-    h1="ڈرائیونگ لائسنس کی تجدید (رینیول) پنجاب: آن لائن درخواست", og="/assets/og/driving-license.jpg",
+    h1="ڈرائیونگ لائسنس کی تجدید (رینیول) پنجاب: آن لائن درخواست", og="/assets/assets/driving-license-services-online-punjab-gujar-khan-rawalpindi-dastak-90807-og.jpg?v=1",
     crumbs=[("خدمات", "/ur/services/"), ("ڈرائیونگ لائسنس کی تجدید", "/ur/services/renewal-of-regular-license/")],
     body=overseas_box(service_body(
         "ڈرائیونگ لائسنس کی تجدید",
@@ -429,7 +429,7 @@ PAGES.append(dict(
     path="/services/learner-driving-license/", kind="service", en_title="Learner Driving License",
     title="لرنر پرمٹ پنجاب: آن لائن درخواست میں مدد | دستک 90807",
     desc="پنجاب میں لرنر پرمٹ کی درخواست رجسٹرڈ فیسیلیٹیٹر کے ذریعے دیں۔ دستاویزات، طریقہ اور بکنگ میں مدد، پورے پنجاب میں آن لائن اور گوجرخان میں گھر پر۔ کوڈ 90807۔",
-    h1="لرنر پرمٹ (لرنر لائسنس) پنجاب: آن لائن درخواست", og="/assets/og/driving-license.jpg",
+    h1="لرنر پرمٹ (لرنر لائسنس) پنجاب: آن لائن درخواست", og="/assets/assets/driving-license-services-online-punjab-gujar-khan-rawalpindi-dastak-90807-og.jpg?v=1",
     crumbs=[("خدمات", "/ur/services/"), ("لرنر پرمٹ", "/ur/services/learner-driving-license/")],
     body=service_body(
         "لرنر پرمٹ",
@@ -2034,7 +2034,7 @@ PAGES.append(dict(
     path="/services/renewal-of-learners-driving-license/", kind="service", en_title="Renewal of Learners Driving License",
     title="لرنر پرمٹ کی تجدید پنجاب: آن لائن درخواست | دستک 90807",
     desc="پنجاب بھر میں لرنر پرمٹ کی تجدید رجسٹرڈ فیسیلیٹیٹر کے ذریعے آن لائن کروائیں۔ ڈیجیٹل دستاویز اسی وقت، گوجرخان میں مدد۔ کوڈ 90807۔",
-    h1="پنجاب میں لرنر پرمٹ کی تجدید: گھر بیٹھے آن لائن درخواست", og="/assets/og/driving-license.jpg",
+    h1="پنجاب میں لرنر پرمٹ کی تجدید: گھر بیٹھے آن لائن درخواست", og="/assets/assets/driving-license-services-online-punjab-gujar-khan-rawalpindi-dastak-90807-og.jpg?v=1",
     crumbs=[("خدمات", "/ur/services/"), ("لرنر پرمٹ کی تجدید", "/ur/services/renewal-of-learners-driving-license/")], faqs=[]))
 PHASE2_SERVICES.append("/services/renewal-of-learners-driving-license/")
 PAGES.append(dict(
@@ -2048,14 +2048,14 @@ PAGES.append(dict(
     path="/services/renewal-international-driving-license/", kind="service", en_title="Renewal International Driving License",
     title="انٹرنیشنل ڈرائیونگ پرمٹ (IDP) رینیول پنجاب | دستک 90807",
     desc="انٹرنیشنل ڈرائیونگ پرمٹ (آئی ڈی پی) کی تجدید پنجاب میں رجسٹرڈ فیسیلیٹیٹر کے ذریعے کروائیں۔ پنجاب یا بیرون ملک سے آن لائن درخواست۔ کوڈ 90807۔",
-    h1="انٹرنیشنل ڈرائیونگ لائسنس کی تجدید", og="/assets/og/driving-license.jpg",
+    h1="انٹرنیشنل ڈرائیونگ لائسنس کی تجدید", og="/assets/assets/driving-license-services-online-punjab-gujar-khan-rawalpindi-dastak-90807-og.jpg?v=1",
     crumbs=[("خدمات", "/ur/services/"), ("انٹرنیشنل ڈرائیونگ لائسنس کی تجدید", "/ur/services/renewal-international-driving-license/")], faqs=[]))
 PHASE2_SERVICES.append("/services/renewal-international-driving-license/")
 PAGES.append(dict(
     path="/services/duplicate-international-driving-license/", kind="service", en_title="Duplicate International Driving License",
     title="ڈپلیکیٹ انٹرنیشنل ڈرائیونگ پرمٹ (IDP) پنجاب | دستک 90807",
     desc="انٹرنیشنل ڈرائیونگ پرمٹ (آئی ڈی پی) گم ہو گیا؟ پنجاب میں ڈپلیکیٹ کی درخواست رجسٹرڈ فیسیلیٹیٹر کے ذریعے آن لائن دیں، پنجاب یا بیرون ملک سے۔ کوڈ 90807۔",
-    h1="ڈپلیکیٹ انٹرنیشنل ڈرائیونگ لائسنس", og="/assets/og/driving-license.jpg",
+    h1="ڈپلیکیٹ انٹرنیشنل ڈرائیونگ لائسنس", og="/assets/assets/driving-license-services-online-punjab-gujar-khan-rawalpindi-dastak-90807-og.jpg?v=1",
     crumbs=[("خدمات", "/ur/services/"), ("ڈپلیکیٹ انٹرنیشنل ڈرائیونگ لائسنس", "/ur/services/duplicate-international-driving-license/")], faqs=[]))
 PHASE2_SERVICES.append("/services/duplicate-international-driving-license/")
 PAGES.append(dict(
