@@ -45,4 +45,4 @@ Any AI tool (Claude, ChatGPT/Codex, others) must follow these rules. Reply in si
 - Files written to the repo must be 100% complete, with no placeholders.
 
 ## After every change, check
-Navigation, responsive layout, bilingual match, watermark, PKR 950, formulas, canonical, schema, sitemap, internal links.
+Navigation, responsive layout, bilingual match, watermark, PKR 950, formulas, canonical, schema, sitemap, internal links. Share images: run `python3 scripts/check_share_images.py` (read-only). It must say OK: every page needs its own banner (1200x630, under 300 KB) and alt text, never a placeholder from `assets/og/` or the old generic banner. A new page or guide gets its own banner before it is merged.
