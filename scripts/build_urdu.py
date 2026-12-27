@@ -498,7 +498,7 @@ PAGES.append(dict(
     path="/services/transfer-of-motor-vehicle/", kind="service", en_title="Transfer of Motor Vehicle",
     title="گاڑی اور بائیک ٹرانسفر پنجاب: ملکیت کی منتقلی | دستک 90807",
     desc="پنجاب میں گاڑی یا موٹر سائیکل اپنے نام کروائیں۔ دستاویزات، طریقہ اور فیس کا اندازہ۔ نادرا بائیومیٹرک آپ خود مکمل کرتے ہیں۔ رجسٹرڈ فیسیلیٹیٹر، کوڈ 90807۔",
-    h1="گاڑی اور موٹر سائیکل کی ملکیت کی منتقلی (ٹرانسفر)، پنجاب", og="/assets/og/vehicles.jpg",
+    h1="گاڑی اور موٹر سائیکل کی ملکیت کی منتقلی (ٹرانسفر)، پنجاب", og="/assets/assets/vehicle-services-online-punjab-gujar-khan-rawalpindi-dastak-90807-og.jpg?v=1",
     crumbs=[("خدمات", "/ur/services/"), ("گاڑی کی ملکیت کی منتقلی", "/ur/services/transfer-of-motor-vehicle/")],
     body=service_body(
         "گاڑی کی ملکیت کی منتقلی",
@@ -532,7 +532,7 @@ PAGES.append(dict(
     path="/services/token-tax/", kind="service", en_title="Token Tax",
     title="ٹوکن ٹیکس پنجاب: آن لائن ادائیگی میں مدد | دستک 90807",
     desc="پنجاب میں ٹوکن ٹیکس رجسٹرڈ فیسیلیٹیٹر کے ذریعے آن لائن جمع کروائیں۔ صرف گاڑی کا نمبر چاہیے، PSID سے ادائیگی، کام موقع پر مکمل۔ کوڈ 90807۔",
-    h1="ٹوکن ٹیکس، پنجاب: فیسیلیٹیٹر کے ساتھ آن لائن ادائیگی", og="/assets/og/vehicles.jpg",
+    h1="ٹوکن ٹیکس، پنجاب: فیسیلیٹیٹر کے ساتھ آن لائن ادائیگی", og="/assets/assets/vehicle-services-online-punjab-gujar-khan-rawalpindi-dastak-90807-og.jpg?v=1",
     crumbs=[("خدمات", "/ur/services/"), ("ٹوکن ٹیکس", "/ur/services/token-tax/")],
     body=service_body(
         "ٹوکن ٹیکس",
@@ -2113,7 +2113,7 @@ PAGES.append(dict(
     path="/services/motor-vehicle-registration/", kind="service", en_title="Motor Vehicle Registration",
     title="نئی گاڑی کی رجسٹریشن گوجرخان، راولپنڈی | دستک 90807",
     desc="گوجرخان اور راولپنڈی میں نئی گاڑی یا موٹر سائیکل کی رجسٹریشن کروائیں۔ دستاویزات، طریقہ اور فیس کا اندازہ۔ کارڈ کورئیر سے۔ کوڈ 90807۔",
-    h1="گوجرخان اور راولپنڈی میں نئی گاڑی اور بائیک رجسٹریشن", og="/assets/og/vehicles.jpg",
+    h1="گوجرخان اور راولپنڈی میں نئی گاڑی اور بائیک رجسٹریشن", og="/assets/assets/vehicle-services-online-punjab-gujar-khan-rawalpindi-dastak-90807-og.jpg?v=1",
     crumbs=[("خدمات", "/ur/services/"), ("نئی گاڑی کی رجسٹریشن", "/ur/services/motor-vehicle-registration/")], faqs=[]))
 PHASE2_SERVICES.append("/services/motor-vehicle-registration/")
 PAGES.append(dict(
