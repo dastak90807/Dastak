@@ -7,3 +7,4 @@
 .guide-video-play:focus-visible{outline:3px solid #0f7a5f;outline-offset:3px}
 .guide-video iframe{display:block;width:100%;max-width:360px;aspect-ratio:9/16;height:auto;margin:0 auto;border:0;border-radius:14px;background:#000}
 .guide-video figcaption{margin-top:10px;font-size:15px}
+.guide-video-notes{margin-top:28px}
