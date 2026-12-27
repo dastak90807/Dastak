@@ -1745,7 +1745,7 @@ PAGES.append(dict(
     path="/rawalpindi/", kind="service", en_title="Rawalpindi", areas=("Rawalpindi", "Gujar Khan", "Punjab"),
     title="راولپنڈی میں سرکاری دستاویزات: آن لائن مدد | دستک 90807",
     desc="راولپنڈی میں ڈرائیونگ لائسنس، پولیس، گاڑی اور ڈومیسائل دستاویزات کے لیے آن لائن درخواست۔ رجسٹرڈ فیسیلیٹیٹر محمد عثمان، کوڈ 90807، گوجرخان۔",
-    h1="راولپنڈی میں دستاویزات کی خدمات: آن لائن مدد", og="/assets/dastak-online-document-facilitation-punjab-og.jpg?v=1", date="2026-12-02",
+    h1="راولپنڈی میں دستاویزات کی خدمات: آن لائن مدد", og="/assets/punjab-document-services-online-gujar-khan-rawalpindi-dastak-90807-og.jpg?v=1", date="2026-12-02",
     meta="آخری اپ ڈیٹ: 2 دسمبر 2026 · تحریر: محمد عثمان، رجسٹرڈ فیسیلیٹیٹر", faq_h2="راولپنڈی کی سروس کے بارے میں عام سوالات",
     crumbs=[("راولپنڈی", "/ur/rawalpindi/")],
     body=local_body(
@@ -1981,7 +1981,7 @@ PAGES.append(dict(
     css=["/assets/home-wide.css", "/assets/home-refinement.css?v=20261217", "/assets/guide-cards.css?v=5", "/assets/hero-lines.css?v=2"], js=["/assets/home-refinement.js?v=third1"],
     title="دستک 90807 | گھر بیٹھے سرکاری دستاویزات، گوجرخان اور پنجاب",
     desc="ڈرائیونگ لائسنس، پولیس کریکٹر سرٹیفیکیٹ، گاڑی کی منتقلی، ٹوکن ٹیکس اور ڈومیسائل میں گھر بیٹھے مدد۔ مریم کی دستک رجسٹرڈ فیسیلیٹیٹر، کوڈ 90807، گوجرخان۔",
-    h1="دستک آن لائن ڈاکومنٹ فیسیلیٹیشن", og="/assets/dastak-online-document-facilitation-punjab-og.jpg",
+    h1="دستک آن لائن ڈاکومنٹ فیسیلیٹیشن", og="/assets/punjab-document-services-online-gujar-khan-rawalpindi-dastak-90807-og.jpg?v=1",
     og_alt="دستک آن لائن ڈاکومنٹ فیسیلیٹیشن (رجسٹرڈ فیسیلیٹیٹر کوڈ 90807)، گوجرخان، راولپنڈی اور پنجاب میں گھر بیٹھے سرکاری دستاویزات",
     crumbs=[],
     body=HOME_BODY,
@@ -2233,35 +2233,35 @@ PAGES.append(dict(
     path="/citizen-tools/", kind="page", en_title="Citizen Tools",
     title="پنجاب سرکاری پورٹلز: لائسنس، گاڑی، ای چالان | دستک 90807",
     desc="پنجاب کے سرکاری پورٹلز کے لنکس: DLIMS پر لائسنس ٹریک کریں، MTMIS پر گاڑی، ای چالان، پولیس، ڈومیسائل اور ای اسٹامپ کی تصدیق کریں۔ آزاد لنکس صفحہ۔",
-    h1="پنجاب حکومت کے پورٹلز ایک جگہ", og="/assets/dastak-online-document-facilitation-punjab-og.jpg?v=1",
+    h1="پنجاب حکومت کے پورٹلز ایک جگہ", og="/assets/punjab-document-services-online-gujar-khan-rawalpindi-dastak-90807-og.jpg?v=1",
     crumbs=[('پنجاب حکومت کے پورٹلز ایک جگہ', '/ur/citizen-tools/')], faqs=[]))
 PHASE4_PAGES.append("/citizen-tools/")
 PAGES.append(dict(
     path="/document-checklist/", kind="page", en_title="Document Checklist",
     title="پنجاب دستاویزات کی چیک لسٹ: لائسنس، پولیس | دستک 90807",
     desc="پنجاب کی مفت دستاویزی چیک لسٹ۔ اپنی سروس چنیں، موجود دستاویزات پر نشان لگائیں اور فہرست واٹس ایپ پر بھیجیں۔ گوجرخان، راولپنڈی اور پنجاب کے لیے۔",
-    h1="پنجاب کی خدمات کے لیے دستاویزات کی چیک لسٹ", og="/assets/dastak-online-document-facilitation-punjab-og.jpg?v=1",
+    h1="پنجاب کی خدمات کے لیے دستاویزات کی چیک لسٹ", og="/assets/punjab-document-services-online-gujar-khan-rawalpindi-dastak-90807-og.jpg?v=1",
     crumbs=[('پنجاب کی خدمات کے لیے دستاویزات کی چیک لسٹ', '/ur/document-checklist/')], faqs=[]))
 PHASE4_PAGES.append("/document-checklist/")
 PAGES.append(dict(
     path="/downloads/", kind="page", en_title="Downloads",
     title="پنجاب درخواست فارمز PDF: فارم F، ڈومیسائل | دستک 90807",
     desc="پنجاب کے درخواست فارمز PDF میں ڈاؤن لوڈ کریں: گاڑی رجسٹریشن فارم F، ڈرائیونگ لائسنس میڈیکل، ڈومیسائل اور سول ریکارڈ فارمز۔ ہر فارم کا ذریعہ درج۔",
-    h1="پنجاب کے درخواست فارمز (PDF)", og="/assets/dastak-online-document-facilitation-punjab-og.jpg?v=1",
+    h1="پنجاب کے درخواست فارمز (PDF)", og="/assets/punjab-document-services-online-gujar-khan-rawalpindi-dastak-90807-og.jpg?v=1",
     crumbs=[('پنجاب کے درخواست فارمز (PDF)', '/ur/downloads/')], faqs=[]))
 PHASE4_PAGES.append("/downloads/")
 PAGES.append(dict(
     path="/how-it-works/", kind="page", en_title="How it works",
     title="مریم کی دستک ڈور سٹیپ سروس بک کریں | کوڈ 90807",
     desc="کوڈ 90807 کے ساتھ دستک ڈور سٹیپ سروس کیسے بک کریں: Doorstep Delivery چنیں، درخواست مکمل کریں، PSID سے ادائیگی کریں اور اپنی دستاویز ٹریک کریں۔",
-    h1="طریقہ کار", og="/assets/dastak-online-document-facilitation-punjab-og.jpg?v=1",
+    h1="طریقہ کار", og="/assets/punjab-document-services-online-gujar-khan-rawalpindi-dastak-90807-og.jpg?v=1",
     crumbs=[('طریقہ کار', '/ur/how-it-works/')], faqs=[]))
 PHASE4_PAGES.append("/how-it-works/")
 PAGES.append(dict(
     path="/reviews/", kind="page", en_title="Reviews",
     title="دستک 90807 ریویوز | گوجرخان فیسیلیٹیٹر",
     desc="دستک 90807 کے اصل گوگل ریویوز پڑھیں، گوجرخان میں محمد عثمان کی مریم کی دستک رجسٹرڈ فیسیلیٹیٹر سروس۔ 115 گوگل ریویوز میں ریٹنگ 4.9۔",
-    h1="کسٹمر ریویوز", og="/assets/dastak-online-document-facilitation-punjab-og.jpg?v=1",
+    h1="کسٹمر ریویوز", og="/assets/punjab-document-services-online-gujar-khan-rawalpindi-dastak-90807-og.jpg?v=1",
     crumbs=[('کسٹمر ریویوز', '/ur/reviews/')], faqs=[]))
 PHASE4_PAGES.append("/reviews/")
 
@@ -2271,35 +2271,35 @@ PAGES.append(dict(
     path="/about/", kind="page", en_title="About",
     title="ہمارے بارے میں: محمد عثمان، کوڈ 90807 | دستک 90807",
     desc="محمد عثمان، مریم کی دستک کے رجسٹرڈ فیسیلیٹیٹر (کوڈ 90807)، گوجرخان۔ 800 سے زیادہ خدمات مکمل، گوگل پر بہترین ریٹنگ، بیرونِ ملک پاکستانیوں کے لیے آن لائن مدد۔",
-    h1="محمد عثمان، گوجرخان میں آپ کے مریم کی دستک فیسیلیٹیٹر", og="/assets/dastak-online-document-facilitation-punjab-og.jpg?v=1",
+    h1="محمد عثمان، گوجرخان میں آپ کے مریم کی دستک فیسیلیٹیٹر", og="/assets/punjab-document-services-online-gujar-khan-rawalpindi-dastak-90807-og.jpg?v=1",
     crumbs=[("محمد عثمان، گوجرخان میں آپ کے مریم کی دستک فیسیلیٹیٹر", "/ur/about/")], faqs=[]))
 PHASE5_PAGES.append("/about/")
 PAGES.append(dict(
     path="/faqs/", kind="page", en_title="FAQs",
     title="پنجاب دستاویزی خدمات کے سوالات | دستک 90807",
     desc="ڈرائیونگ لائسنس، گاڑی، پولیس، ڈومیسائل اور سول دستاویزات کی بکنگ، فیس اور ادائیگی کے بارے میں عام سوالات کے جواب، اور فیسیلیٹیٹر کوڈ 90807 کی تصدیق۔",
-    h1="عام سوالات", og="/assets/dastak-online-document-facilitation-punjab-og.jpg?v=1",
+    h1="عام سوالات", og="/assets/punjab-document-services-online-gujar-khan-rawalpindi-dastak-90807-og.jpg?v=1",
     crumbs=[("عام سوالات", "/ur/faqs/")], faqs=[]))
 PHASE5_PAGES.append("/faqs/")
 PAGES.append(dict(
     path="/disclaimer/", kind="page", en_title="Disclaimer",
     title="ڈسکلیمر | دستک 90807",
     desc="دستک 90807 ایک آزاد رجسٹرڈ سٹیزن فیسیلیٹیٹر (کوڈ 90807) ہے، کوئی سرکاری محکمہ یا سرکاری پورٹل نہیں۔ فیس کے اندازے اور گائیڈز صرف رہنمائی ہیں۔",
-    h1="ڈسکلیمر", og="/assets/dastak-online-document-facilitation-punjab-og.jpg?v=1",
+    h1="ڈسکلیمر", og="/assets/punjab-document-services-online-gujar-khan-rawalpindi-dastak-90807-og.jpg?v=1",
     crumbs=[("ڈسکلیمر", "/ur/disclaimer/")], faqs=[], date="2026-11-29"))
 PHASE5_PAGES.append("/disclaimer/")
 PAGES.append(dict(
     path="/privacy/", kind="page", en_title="Privacy Policy",
     title="پرائیویسی پالیسی | دستک 90807",
     desc="دستک 90807 آپ کی دستاویزات اور رابطے کی معلومات کیسے استعمال کرتا ہے، انہیں کب تک رکھتا ہے، اور یہ ویب سائٹ کون سے اینالیٹکس ٹولز اور کوکیز استعمال کرتی ہے۔",
-    h1="پرائیویسی پالیسی", og="/assets/dastak-online-document-facilitation-punjab-og.jpg?v=1",
+    h1="پرائیویسی پالیسی", og="/assets/punjab-document-services-online-gujar-khan-rawalpindi-dastak-90807-og.jpg?v=1",
     crumbs=[("پرائیویسی پالیسی", "/ur/privacy/")], faqs=[], date="2026-11-29"))
 PHASE5_PAGES.append("/privacy/")
 PAGES.append(dict(
     path="/terms/", kind="page", en_title="Terms & Conditions",
     title="شرائط و ضوابط | دستک 90807",
     desc="دستک 90807 کی شرائط و ضوابط: بکنگ کا طریقہ، PSID کے ذریعے فیس کی ادائیگی، رقم کی واپسی اور منسوخی، پراسیسنگ کا وقت اور آپ کی ذمہ داری۔",
-    h1="شرائط و ضوابط", og="/assets/dastak-online-document-facilitation-punjab-og.jpg?v=1",
+    h1="شرائط و ضوابط", og="/assets/punjab-document-services-online-gujar-khan-rawalpindi-dastak-90807-og.jpg?v=1",
     crumbs=[("شرائط و ضوابط", "/ur/terms/")], faqs=[], date="2026-11-29"))
 PHASE5_PAGES.append("/terms/")
 
