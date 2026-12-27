@@ -2628,6 +2628,24 @@ PAGES.append(dict(
 
 # Hub pages: layout comes from the English page itself (scripts/ur_hub_convert.py).
 from ur_hub_convert import convert as _hub_convert  # noqa: E402
+# Click-to-load videos on the renewal-from-abroad guide: placed at the end of the steps section.
+GUIDE_VIDEOS = {
+    "/guides/punjab-driving-license-renewal-from-abroad/": [
+        "بیرون ملک سے پنجاب ڈرائیونگ لائسنس آن لائن رینیو کرنے کا طریقہ",
+        "<div class=\"guide-video-notes\"><h3>ویڈیو: بیرون ملک سے پنجاب لائسنس کی تجدید</h3><p>یہ مختصر اردو ویڈیو اوورسیز پاکستانیوں کو بیرون ملک سے لائسنس تجدید کا طریقہ بتاتی ہے:</p><ol><li>اگر لائسنس ختم ہوئے 5 سال سے کم ہوئے ہیں تو آن لائن تجدید ہو سکتی ہے۔ 5 سال یا اس سے زیادہ ہونے پر بیرون ملک سے تجدید ممکن نہیں۔</li><li>پہلے ہمیں واٹس ایپ کریں اور اپنی مطلوبہ سروس بتائیں۔</li><li>ہم تصدیق کر کے درخواست بک کرتے ہیں، پھر آپ دستاویزات بھیجتے ہیں، مثلاً شناختی کارڈ، لائسنس اور تصویر۔</li><li>تجدید شدہ کارڈ پنجاب میں آپ کے گھر والوں کے پتے پر پہنچایا جاتا ہے۔</li></ol></div><figure class=\"guide-video\"><button type=\"button\" class=\"guide-video-play\" data-video=\"TYedUFxhU8w\" aria-label=\"ویڈیو چلائیں: بیرون ملک سے لائسنس کی تجدید\"><img src=\"/assets/punjab-driving-license-renewal-from-abroad-overseas-pakistanis-dastak-90807-v2-thumb.webp\" width=\"640\" height=\"357\" loading=\"lazy\" decoding=\"async\" alt=\"\"><span class=\"gv-icon\" aria-hidden=\"true\"></span></button><figcaption>بیرون ملک سے لائسنس کی تجدید پر ہماری مختصر ویڈیو دیکھیں۔ <a href=\"https://www.youtube.com/shorts/TYedUFxhU8w\" target=\"_blank\" rel=\"noopener\">یوٹیوب پر دیکھیں</a></figcaption></figure><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"VideoObject\", \"name\": \"ویڈیو: بیرون ملک سے پنجاب لائسنس کی تجدید\", \"description\": \"یہ مختصر اردو ویڈیو اوورسیز پاکستانیوں کو بیرون ملک سے لائسنس تجدید کا طریقہ بتاتی ہے: اگر لائسنس ختم ہوئے 5 سال سے کم ہوئے ہیں تو آن لائن تجدید ہو سکتی ہے۔ 5 سال یا اس سے زیادہ ہونے پر بیرون ملک سے تجدید ممکن نہیں۔\", \"thumbnailUrl\": \"https://www.dastak\\u00390807.com/assets/punjab-driving-license-renewal-from-abroad-overseas-pakistanis-dastak-\\u00390807-v2-thumb.webp\", \"uploadDate\": \"2026-12-25T16:00:00+05:00\", \"duration\": \"PT23S\", \"embedUrl\": \"https://www.youtube-nocookie.com/embed/TYedUFxhU8w\", \"inLanguage\": \"ur\"}</script>"
+    ]
+}
+for _p in PAGES:
+    if _p["path"] in GUIDE_VIDEOS:
+        _head, _fig = GUIDE_VIDEOS[_p["path"]]
+        _i = _p["body"].find(_head + "</h2>")
+        if _i < 0:
+            raise SystemExit("[build_urdu] video: steps heading not found on " + _p["path"])
+        _j = _p["body"].index("</section>", _i)
+        _p["body"] = _p["body"][:_j] + _fig + _p["body"][_j:] + '<script src="/assets/guide-video.js?v=1" defer></script>'
+        _p["css"] = list(_p.get("css", [])) + ["/assets/guide-video.css?v=1"]
+
+
 for _p in PAGES:
     if _p["path"] in ("/services/", "/guides/", "/calculators/", "/contact/") or _p["path"] in PHASE2_SERVICES or _p["path"] in PHASE4_PAGES or _p["path"] in PHASE5_PAGES:
         _h = _hub_convert(_p["path"].strip("/"))
