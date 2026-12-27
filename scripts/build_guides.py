@@ -55,7 +55,7 @@ ORG = {
     "alternateName": "Dastak 90807",
     "url": "https://www.dastak90807.com/",
     "logo": "https://www.dastak90807.com/assets/dastak-90807-transparent.png",
-    "image": "https://www.dastak90807.com/assets/dastak-online-document-facilitation-punjab-og.jpg?v=1",
+    "image": "https://www.dastak90807.com/assets/punjab-document-services-online-gujar-khan-rawalpindi-dastak-90807-og.jpg?v=1",
     "description": "Independent document facilitation service run by a registered Maryam Ki Dastak facilitator (Code 90807) in Gujar Khan. Online services across Punjab, with doorstep help in Gujar Khan and nearby areas.",
     "contactPoint": {
         "@type": "ContactPoint",
