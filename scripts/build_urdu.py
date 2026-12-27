@@ -2629,6 +2629,21 @@ PAGES.append(dict(
 # Hub pages: layout comes from the English page itself (scripts/ur_hub_convert.py).
 from ur_hub_convert import convert as _hub_convert  # noqa: E402
 # Click-to-load videos on the renewal-from-abroad guide: placed at the end of the steps section.
+# Fee calculator video: player on the renewal guide, text link only on the renewal service page.
+for _p in PAGES:
+    if _p["path"] == "/guides/punjab-driving-license-renewal-online/":
+        _i = _p["body"].find('پنجاب میں ڈرائیونگ لائسنس کی تجدید کی فیس: 1 سے 5 سال' + "</h2>")
+        if _i < 0:
+            raise SystemExit("[build_urdu] fee video: fee heading not found")
+        _j = _p["body"].index("</section>", _i)
+        _p["body"] = _p["body"][:_j] + '<h3>ویڈیو: اپنی تجدید فیس کا اندازہ دیکھیں</h3><p>یہ مختصر اردو ویڈیو بتاتی ہے کہ ہمارے <a href="/ur/calculators/tools/punjab-driving-license-fee-calculator">ڈرائیونگ لائسنس فیس کیلکولیٹر</a> سے اندازہ کیسے لگائیں۔</p><figure class="guide-video"><button type="button" class="guide-video-play" data-video="Bb73EZ5Lycg" aria-label="ویڈیو چلائیں: لائسنس تجدید فیس کا اندازہ"><img src="/assets/punjab-driving-license-renewal-fee-calculator-video-dastak-90807-thumb.webp" width="640" height="360" loading="lazy" decoding="async" alt=""><span class="gv-icon" aria-hidden="true"></span></button><figcaption>فیس کیلکولیٹر پر ہماری مختصر ویڈیو دیکھیں۔ <a href="https://www.youtube.com/shorts/Bb73EZ5Lycg" target="_blank" rel="noopener">یوٹیوب پر دیکھیں</a></figcaption></figure>' + _p["body"][_j:] + '<script src="/assets/guide-video.js?v=1" defer></script>'
+        _p["css"] = list(_p.get("css", [])) + ['/assets/guide-video.css?v=1']
+    elif _p["path"] == "/services/renewal-of-regular-license/":
+        _i = _p["body"].index('class="service-module fee-module"')
+        _j = _p["body"].index("</section>", _i)
+        _p["body"] = _p["body"][:_j] + '<p><a href="https://www.youtube.com/shorts/Bb73EZ5Lycg" target="_blank" rel="noopener">فیس کیلکولیٹر استعمال کرنے کی مختصر ویڈیو دیکھیں</a></p>' + _p["body"][_j:]
+
+
 GUIDE_VIDEOS = {
     "/guides/punjab-driving-license-renewal-from-abroad/": [
         "بیرون ملک سے پنجاب ڈرائیونگ لائسنس آن لائن رینیو کرنے کا طریقہ",

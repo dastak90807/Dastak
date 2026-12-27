@@ -44,7 +44,8 @@ PAGES = {
         name="پنجاب ڈرائیونگ لائسنس فیس کیلکولیٹر (DLIMS 2.0)",
         guide="calc-dl-guide-ur.html",
         answer="calc-dl-answer-ur.html",
-        modified="2026-12-26",
+        video="dl-video.html",
+        modified="2026-12-27T15:00:00+05:00",
         app_desc="پنجاب ڈرائیونگ لائسنس کی تجدید، نئے لائسنس، ڈپلیکیٹ لائسنس اور انٹرنیشنل ڈرائیونگ پرمٹ کی تجدید کی تخمینی فیس کا مفت آن لائن کیلکولیٹر، 1 سے 5 سال کی میعاد کے ساتھ۔ یہ صرف اندازہ ہے؛ حتمی سرکاری فیس (PSID) مریم کی دستک پورٹل پر بنتی ہے۔",
         crumb="ڈرائیونگ لائسنس فیس کیلکولیٹر",
     ),
@@ -298,6 +299,12 @@ def build(slug, p, d, pairs):
         blk = open(os.path.join(ROOT, "scripts", "ur_hubs", p["answer"]), encoding="utf-8").read()
         pat = re.compile(r"    <!-- DL-ANSWER:START.*?<!-- DL-ANSWER:END -->\n", re.S)
         assert len(pat.findall(body)) == 1, "answer block"
+        body = pat.sub(lambda m: blk, body)
+
+    if p.get("video"):
+        blk = open(os.path.join(ROOT, "scripts", "ur_hubs", p["video"]), encoding="utf-8").read()
+        pat = re.compile(r"    <!-- DL-VIDEO:START.*?<!-- DL-VIDEO:END -->\n", re.S)
+        assert len(pat.findall(body)) == 1, "video block"
         body = pat.sub(lambda m: blk, body)
 
     built = apply_exact(slug, head + body, pairs)
