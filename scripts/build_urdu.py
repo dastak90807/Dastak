@@ -561,7 +561,7 @@ PAGES.append(dict(
     path="/services/domicile-certificate/", kind="service", en_title="Domicile Certificate", areas=("Gujar Khan", "Rawalpindi"),
     title="ڈومیسائل سرٹیفیکیٹ گوجرخان اور راولپنڈی | دستک 90807",
     desc="گوجرخان اور راولپنڈی میں ڈومیسائل سرٹیفیکیٹ کی درخواست میں مدد لیں۔ دستاویزات، طریقہ اور گھر پر سہولت، رجسٹرڈ فیسیلیٹیٹر کے ذریعے۔ کوڈ 90807۔",
-    h1="ڈومیسائل سرٹیفیکیٹ، گوجرخان اور راولپنڈی", og="/assets/og/civil.jpg",
+    h1="ڈومیسائل سرٹیفیکیٹ، گوجرخان اور راولپنڈی", og="/assets/assets/domicile-civil-certificates-gujar-khan-rawalpindi-dastak-90807-og.jpg?v=1",
     crumbs=[("خدمات", "/ur/services/"), ("ڈومیسائل سرٹیفیکیٹ", "/ur/services/domicile-certificate/")],
     body=service_body(
         "ڈومیسائل سرٹیفیکیٹ",
@@ -2120,56 +2120,56 @@ PAGES.append(dict(
     path="/services/duplicate-domicile/", kind="service", en_title="Duplicate Domicile",
     title="ڈپلیکیٹ ڈومیسائل گوجرخان اور راولپنڈی | دستک 90807",
     desc="ڈومیسائل گم ہو گیا؟ گوجرخان یا راولپنڈی میں ڈپلیکیٹ رجسٹرڈ فیسیلیٹیٹر کے ذریعے بنوائیں۔ دستاویزات، طریقہ اور واٹس ایپ پر مدد۔ کوڈ 90807۔",
-    h1="گوجرخان اور راولپنڈی میں ڈپلیکیٹ ڈومیسائل سرٹیفیکیٹ", og="/assets/og/civil.jpg",
+    h1="گوجرخان اور راولپنڈی میں ڈپلیکیٹ ڈومیسائل سرٹیفیکیٹ", og="/assets/assets/domicile-civil-certificates-gujar-khan-rawalpindi-dastak-90807-og.jpg?v=1",
     crumbs=[("خدمات", "/ur/services/"), ("ڈپلیکیٹ ڈومیسائل", "/ur/services/duplicate-domicile/")], faqs=[]))
 PHASE2_SERVICES.append("/services/duplicate-domicile/")
 PAGES.append(dict(
     path="/services/modification-domicile/", kind="service", en_title="Modification Domicile",
     title="ڈومیسائل میں ترمیم گوجرخان، راولپنڈی | دستک 90807",
     desc="گوجرخان یا راولپنڈی میں ڈومیسائل کی درستگی یا ترمیم رجسٹرڈ فیسیلیٹیٹر کے ذریعے کروائیں۔ دستاویزات، طریقہ اور واٹس ایپ پر مدد۔ کوڈ 90807۔",
-    h1="گوجرخان اور راولپنڈی میں ڈومیسائل سرٹیفیکیٹ میں ترمیم", og="/assets/og/civil.jpg",
+    h1="گوجرخان اور راولپنڈی میں ڈومیسائل سرٹیفیکیٹ میں ترمیم", og="/assets/assets/domicile-civil-certificates-gujar-khan-rawalpindi-dastak-90807-og.jpg?v=1",
     crumbs=[("خدمات", "/ur/services/"), ("ڈومیسائل میں ترمیم", "/ur/services/modification-domicile/")], faqs=[]))
 PHASE2_SERVICES.append("/services/modification-domicile/")
 PAGES.append(dict(
     path="/services/noc-for-domicile-transfer/", kind="service", en_title="NOC for Domicile Transfer",
     title="ڈومیسائل منتقلی کا NOC، گوجرخان | دستک 90807",
     desc="دوسرے ضلع جا رہے ہیں؟ گوجرخان میں ڈومیسائل منتقلی کا NOC رجسٹرڈ فیسیلیٹیٹر کے ذریعے لیں۔ دستاویزات، طریقہ اور واٹس ایپ مدد۔ کوڈ 90807۔",
-    h1="گوجرخان میں ڈومیسائل منتقلی کا NOC: درخواست میں مدد", og="/assets/og/civil.jpg",
+    h1="گوجرخان میں ڈومیسائل منتقلی کا NOC: درخواست میں مدد", og="/assets/assets/domicile-civil-certificates-gujar-khan-rawalpindi-dastak-90807-og.jpg?v=1",
     crumbs=[("خدمات", "/ur/services/"), ("ڈومیسائل کی منتقلی کا NOC", "/ur/services/noc-for-domicile-transfer/")], faqs=[]))
 PHASE2_SERVICES.append("/services/noc-for-domicile-transfer/")
 PAGES.append(dict(
     path="/services/e-stamping/", kind="service", en_title="E-Stamping",
     title="ای اسٹامپ پیپر پنجاب: آن لائن درخواست | دستک 90807",
     desc="پنجاب میں ای اسٹامپ پیپر رجسٹرڈ فیسیلیٹیٹر کے ذریعے حاصل کریں۔ صرف شناختی کارڈ، ادائیگی PSID سے، بینک آف پنجاب سے لے کر آپ تک۔ کوڈ 90807۔",
-    h1="ای اسٹامپ پیپر، پنجاب: فیسیلیٹیٹر کے ساتھ آن لائن درخواست", og="/assets/og/civil.jpg",
+    h1="ای اسٹامپ پیپر، پنجاب: فیسیلیٹیٹر کے ساتھ آن لائن درخواست", og="/assets/assets/domicile-civil-certificates-gujar-khan-rawalpindi-dastak-90807-og.jpg?v=1",
     crumbs=[("خدمات", "/ur/services/"), ("ای اسٹامپ پیپر", "/ur/services/e-stamping/")], faqs=[]))
 PHASE2_SERVICES.append("/services/e-stamping/")
 PAGES.append(dict(
     path="/services/birth-certificate/", kind="service", en_title="Birth Certificate",
     title="پیدائش سرٹیفیکیٹ گوجرخان: آن لائن درخواست | دستک 90807",
     desc="گوجرخان میں پیدائش سرٹیفیکیٹ رجسٹرڈ فیسیلیٹیٹر کے ذریعے بنوائیں۔ دستاویزات کی فہرست، طریقہ اور واٹس ایپ پر گھر پر مدد۔ کوڈ 90807۔",
-    h1="گوجرخان میں پیدائش سرٹیفیکیٹ: آن لائن درخواست میں مدد", og="/assets/og/civil.jpg",
+    h1="گوجرخان میں پیدائش سرٹیفیکیٹ: آن لائن درخواست میں مدد", og="/assets/assets/domicile-civil-certificates-gujar-khan-rawalpindi-dastak-90807-og.jpg?v=1",
     crumbs=[("خدمات", "/ur/services/"), ("پیدائش سرٹیفیکیٹ", "/ur/services/birth-certificate/")], faqs=[]))
 PHASE2_SERVICES.append("/services/birth-certificate/")
 PAGES.append(dict(
     path="/services/death-certificate/", kind="service", en_title="Death Certificate",
     title="وفات سرٹیفیکیٹ گوجرخان: آن لائن درخواست | دستک 90807",
     desc="گوجرخان میں وفات سرٹیفیکیٹ رجسٹرڈ فیسیلیٹیٹر کے ذریعے بنوائیں۔ دستاویزات کی فہرست، طریقہ اور واٹس ایپ پر گھر پر مدد۔ کوڈ 90807۔",
-    h1="گوجرخان میں وفات سرٹیفیکیٹ: آن لائن درخواست میں مدد", og="/assets/og/civil.jpg",
+    h1="گوجرخان میں وفات سرٹیفیکیٹ: آن لائن درخواست میں مدد", og="/assets/assets/domicile-civil-certificates-gujar-khan-rawalpindi-dastak-90807-og.jpg?v=1",
     crumbs=[("خدمات", "/ur/services/"), ("وفات سرٹیفیکیٹ", "/ur/services/death-certificate/")], faqs=[]))
 PHASE2_SERVICES.append("/services/death-certificate/")
 PAGES.append(dict(
     path="/services/marriage-certificate/", kind="service", en_title="Marriage Certificate",
     title="میرج سرٹیفیکیٹ گوجرخان: آن لائن درخواست | دستک 90807",
     desc="گوجرخان میں میرج سرٹیفیکیٹ رجسٹرڈ فیسیلیٹیٹر کے ذریعے بنوائیں۔ نکاح نامے پر مبنی دستاویزات کی فہرست اور واٹس ایپ پر مدد۔ کوڈ 90807۔",
-    h1="گوجرخان میں میرج سرٹیفیکیٹ: آن لائن درخواست میں مدد", og="/assets/og/civil.jpg",
+    h1="گوجرخان میں میرج سرٹیفیکیٹ: آن لائن درخواست میں مدد", og="/assets/assets/domicile-civil-certificates-gujar-khan-rawalpindi-dastak-90807-og.jpg?v=1",
     crumbs=[("خدمات", "/ur/services/"), ("نکاح (میرج) سرٹیفیکیٹ", "/ur/services/marriage-certificate/")], faqs=[]))
 PHASE2_SERVICES.append("/services/marriage-certificate/")
 PAGES.append(dict(
     path="/services/divorce-certificate/", kind="service", en_title="Divorce Certificate",
     title="طلاق سرٹیفیکیٹ گوجرخان: آن لائن درخواست | دستک 90807",
     desc="گوجرخان میں طلاق سرٹیفیکیٹ رجسٹرڈ فیسیلیٹیٹر کے ذریعے بنوائیں۔ دستاویزات، یونین کونسل نوٹس کا طریقہ اور واٹس ایپ پر مدد۔ کوڈ 90807۔",
-    h1="گوجرخان میں طلاق سرٹیفیکیٹ: آن لائن درخواست میں مدد", og="/assets/og/civil.jpg",
+    h1="گوجرخان میں طلاق سرٹیفیکیٹ: آن لائن درخواست میں مدد", og="/assets/assets/domicile-civil-certificates-gujar-khan-rawalpindi-dastak-90807-og.jpg?v=1",
     crumbs=[("خدمات", "/ur/services/"), ("طلاق سرٹیفیکیٹ", "/ur/services/divorce-certificate/")], faqs=[]))
 PHASE2_SERVICES.append("/services/divorce-certificate/")
 PAGES.append(dict(
