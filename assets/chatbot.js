@@ -100,7 +100,7 @@ var S=UR?{ask:'ہم سے پوچھیں',close:'✕ بند کریں',title:'دست
  :{ask:'Ask us',close:'✕ Close chat',title:'Ask Dastak 90807',sub:'Automated help · instant',wa:'WhatsApp',closeA:'Close chat',note:'Automated helper, not a government service. ',noteB:'Never type your CNIC, passwords or OTPs.',lab:'Your question',ph:'Type your question…',send:'Send',ft:'Registered Facilitator Code 90807 · Independent service',hi:'Assalam o Alaikum! What do you need help with? Tap a button or type your question.',hiEn:'',waMsg:'Assalam o Alaikum. I have a question.'};
 function init(){
  if(document.getElementById('cbp'))return;
- var css=document.createElement('link');css.rel='stylesheet';css.href='/assets/chatbot.css?v=5';document.head.appendChild(css);
+ var css=document.createElement('link');css.rel='stylesheet';css.href='/assets/chatbot.css?v=5';
  var ASK='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-3.6-.8L3 21l1.9-5.1A8.4 8.4 0 1 1 21 11.5z"/></svg>';
  var btn=el('button','cb-btn');btn.innerHTML=ASK;btn.appendChild(document.createTextNode(S.ask));btn.type='button';btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-controls','cbp');
  var p=el('div','cb-p cb2');p.id='cbp';p.setAttribute('role','dialog');p.setAttribute('aria-label',S.title);p.hidden=true;
@@ -124,7 +124,9 @@ function init(){
  var go=el('button','cb-go');go.type='submit';go.innerHTML=SEND;go.setAttribute('aria-label',S.send);
  f.appendChild(lab);f.appendChild(i);f.appendChild(go);p.appendChild(f);
  p.appendChild(el('p','cb-ft',S.ft));
- document.body.appendChild(p);document.body.appendChild(btn);
+ document.body.appendChild(p);
+ // Add the button only once its stylesheet is ready, so it never appears unstyled and then jumps
+ css.onload=css.onerror=function(){document.body.appendChild(btn);};document.head.appendChild(css);
  function add(cls,t,links){var m=el('div','cb-m '+cls);var tx=el('div','cb-tx',t);m.appendChild(tx);
   if(links&&links.length){var lk=el('div','cb-lk');links.forEach(function(l){var a=el('a','cb-a'+(l.k?' '+l.k:''),l.t);a.href=l.h;if(/^https?:/.test(l.h))a.rel='noopener';
    a.addEventListener('click',function(){ga(/wa\.me/.test(l.h)?'chat_whatsapp_handoff':'chat_link_click',{tool_name:l.t});});lk.appendChild(a);});m.appendChild(lk);}
