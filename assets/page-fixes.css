@@ -1,0 +1,19 @@
+/* Shared fixes from the 28 Dec 2026 page check. Linked from both footers; calculators are not affected. */
+/* Readable links inside the dark booking boxes. */
+.service-detail .card.book p a:not(.btn){color:#ffd36b;text-decoration:underline}
+/* Buttons never touch each other. */
+.sd-actions{display:flex;flex-wrap:wrap;gap:10px}
+/* Small labels and disclaimer. */
+.service-detail .sd-glance small{font-size:12px}
+html body main .page-intro>p.eyebrow{font-size:12px}
+main .disc,main p.disc{font-size:12.5px}
+html[lang="ur"] main p.disc{font-size:13px}
+main p.disc .ltr{font-size:inherit}
+@media(max-width:1024px){
+  /* Larger tap area for text links. Padding on inline links does not move the text. */
+  main :where(p,li,td)>a:not([class]){padding-block:5px}
+  /* Taller question rows. */
+  main .questions-module summary{padding-block:12px}
+}
+/* About page on phones: smaller photo so the heading starts higher. */
+@media(max-width:600px){.about-v2 .ab-hero img{width:150px;height:150px}}
