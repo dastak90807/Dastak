@@ -100,7 +100,7 @@ var S=UR?{ask:'ہم سے پوچھیں',close:'✕ بند کریں',title:'دست
  :{ask:'Ask us',close:'✕ Close chat',title:'Ask Dastak 90807',sub:'Automated help · instant',wa:'WhatsApp',closeA:'Close chat',note:'Automated helper, not a government service. ',noteB:'Never type your CNIC, passwords or OTPs.',lab:'Your question',ph:'Type your question…',send:'Send',ft:'Registered Facilitator Code 90807 · Independent service',hi:'Assalam o Alaikum! What do you need help with? Tap a button or type your question.',hiEn:'',waMsg:'Assalam o Alaikum. I have a question.'};
 function init(){
  if(document.getElementById('cbp'))return;
- var css=document.createElement('link');css.rel='stylesheet';css.href='/assets/chatbot.css?v=4';document.head.appendChild(css);
+ var css=document.createElement('link');css.rel='stylesheet';css.href='/assets/chatbot.css?v=5';document.head.appendChild(css);
  var ASK='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-3.6-.8L3 21l1.9-5.1A8.4 8.4 0 1 1 21 11.5z"/></svg>';
  var btn=el('button','cb-btn');btn.innerHTML=ASK;btn.appendChild(document.createTextNode(S.ask));btn.type='button';btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-controls','cbp');
  var p=el('div','cb-p cb2');p.id='cbp';p.setAttribute('role','dialog');p.setAttribute('aria-label',S.title);p.hidden=true;

@@ -18,7 +18,8 @@
     css.setAttribute('blocking', 'render');
     document.head.appendChild(css);
   };
-  addCss('/assets/shared-header.css?v=' + version);
+  // The server may already have added this stylesheet (functions/_middleware.js); don't load it twice.
+  if (!document.querySelector('link[href^="/assets/shared-header.css"]')) addCss('/assets/shared-header.css?v=' + version);
   addCss('/assets/lang-switch.css?v=4');
 
   if (!window.__dastakAnalytics) {

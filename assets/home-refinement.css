@@ -226,3 +226,5 @@ body:has(.home) .ft{padding-inline:max(20px,calc((100% - 1280px)/2))}
 /* Small labels: at least 12px in English and 13px in Urdu. */
 html .home .hero .chip,html .home .home-category .home-popular,html .home .eyebrow,html body .fb-strip-tag,html body #guides .popular-card .pp{font-size:12px}
 html[lang="ur"] .home .hero .chip,html[lang="ur"] .home .home-category .home-popular,html[lang="ur"] .home .eyebrow,html[lang="ur"] body .fb-strip-tag,html[lang="ur"] body #guides .popular-card .pp{font-size:13px}
+html .home .review-source{font-size:12px}
+html[lang="ur"] .home .review-source{font-size:13px}
