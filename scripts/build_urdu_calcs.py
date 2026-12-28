@@ -212,6 +212,12 @@ def build(slug, p, d, pairs):
                         f'  <link rel="alternate" hreflang="ur" href="{ur_url}" />\n'
                         f'  <link rel="alternate" hreflang="x-default" href="{en_url}" />', 1)
     assert ur_url in head, "canonical"
+    # Load the Urdu fonts early so the header does not grow (and push the page) when they arrive.
+    preload = "".join(
+        f'<link rel="preload" href="/assets/fonts/noto-sans-arabic-arabic-{w}-normal.woff2" as="font" type="font/woff2" crossorigin>\n'
+        for w in (400, 700))
+    assert '<link rel="stylesheet"' in head, "stylesheet"
+    head = head.replace('<link rel="stylesheet"', preload + '<link rel="stylesheet"', 1)
     # Replace the English WebApplication JSON-LD with the Urdu one + breadcrumbs.
     blocks = re.findall(r'<script type="application/ld\+json">.*?</script>', head, re.S)
     web = [b for b in blocks if '"WebApplication"' in b]
