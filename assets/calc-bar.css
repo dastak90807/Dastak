@@ -9,3 +9,8 @@
 }
 html[lang="ur"] .calc-bar a{font-family:'Noto Sans Arabic',system-ui,sans-serif;font-weight:700}
 @media print{.calc-bar{display:none!important}}
+/* Total box: label and note on top, amount on its own line, so nothing is squeezed. */
+html body .grand-total-banner{display:block}
+html body .grand-total-banner>div:first-child>span:first-child{font-size:12px!important}
+html body #sumGrandSubtitle{font-size:12px!important;line-height:1.6}
+html body .grand-total-banner .grand-amount{display:block;margin-top:8px;font-size:30px;line-height:1.2}
