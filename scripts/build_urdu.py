@@ -402,7 +402,7 @@ PAGES.append(dict(
     path="/services/renewal-of-regular-license/", kind="service", en_title="Renewal of Regular License",
     title="ڈرائیونگ لائسنس رینیول پنجاب: گھر بیٹھے درخواست | دستک 90807",
     desc="پنجاب میں ڈرائیونگ لائسنس رینیول کی درخواست رجسٹرڈ فیسیلیٹیٹر کے ذریعے دیں۔ درخواست آن لائن جمع ہوتی ہے، گوجرخان اور راولپنڈی میں گھر پر مدد۔ کوڈ 90807۔",
-    h1="ڈرائیونگ لائسنس کی تجدید (رینیول) پنجاب: آن لائن درخواست", og="/assets/assets/driving-license-services-online-punjab-gujar-khan-rawalpindi-dastak-90807-og.jpg?v=1",
+    h1="ڈرائیونگ لائسنس کی تجدید (رینیول) پنجاب: آن لائن درخواست", og="/assets/driving-license-services-online-punjab-gujar-khan-rawalpindi-dastak-90807-og.jpg?v=1",
     crumbs=[("خدمات", "/ur/services/"), ("ڈرائیونگ لائسنس کی تجدید", "/ur/services/renewal-of-regular-license/")],
     body=overseas_box(service_body(
         "ڈرائیونگ لائسنس کی تجدید",
@@ -437,7 +437,7 @@ PAGES.append(dict(
     path="/services/learner-driving-license/", kind="service", en_title="Learner Driving License",
     title="لرنر پرمٹ پنجاب: آن لائن درخواست میں مدد | دستک 90807",
     desc="پنجاب میں لرنر پرمٹ کی درخواست رجسٹرڈ فیسیلیٹیٹر کے ذریعے دیں۔ دستاویزات، طریقہ اور بکنگ میں مدد، پورے پنجاب میں آن لائن اور گوجرخان میں گھر پر۔ کوڈ 90807۔",
-    h1="لرنر پرمٹ (لرنر لائسنس) پنجاب: آن لائن درخواست", og="/assets/assets/driving-license-services-online-punjab-gujar-khan-rawalpindi-dastak-90807-og.jpg?v=1",
+    h1="لرنر پرمٹ (لرنر لائسنس) پنجاب: آن لائن درخواست", og="/assets/driving-license-services-online-punjab-gujar-khan-rawalpindi-dastak-90807-og.jpg?v=1",
     crumbs=[("خدمات", "/ur/services/"), ("لرنر پرمٹ", "/ur/services/learner-driving-license/")],
     body=service_body(
         "لرنر پرمٹ",
@@ -507,7 +507,7 @@ PAGES.append(dict(
     path="/services/transfer-of-motor-vehicle/", kind="service", en_title="Transfer of Motor Vehicle",
     title="گاڑی اور بائیک ٹرانسفر پنجاب: ملکیت کی منتقلی | دستک 90807",
     desc="پنجاب میں گاڑی یا موٹر سائیکل اپنے نام کروائیں۔ دستاویزات، طریقہ اور فیس کا اندازہ۔ نادرا بائیومیٹرک آپ خود مکمل کرتے ہیں۔ رجسٹرڈ فیسیلیٹیٹر، کوڈ 90807۔",
-    h1="گاڑی اور موٹر سائیکل کی ملکیت کی منتقلی (ٹرانسفر)، پنجاب", og="/assets/assets/vehicle-services-online-punjab-gujar-khan-rawalpindi-dastak-90807-og.jpg?v=1",
+    h1="گاڑی اور موٹر سائیکل کی ملکیت کی منتقلی (ٹرانسفر)، پنجاب", og="/assets/vehicle-services-online-punjab-gujar-khan-rawalpindi-dastak-90807-og.jpg?v=1",
     crumbs=[("خدمات", "/ur/services/"), ("گاڑی کی ملکیت کی منتقلی", "/ur/services/transfer-of-motor-vehicle/")],
     body=service_body(
         "گاڑی کی ملکیت کی منتقلی",
@@ -541,7 +541,7 @@ PAGES.append(dict(
     path="/services/token-tax/", kind="service", en_title="Token Tax",
     title="ٹوکن ٹیکس پنجاب: آن لائن ادائیگی میں مدد | دستک 90807",
     desc="پنجاب میں ٹوکن ٹیکس رجسٹرڈ فیسیلیٹیٹر کے ذریعے آن لائن جمع کروائیں۔ صرف گاڑی کا نمبر چاہیے، PSID سے ادائیگی، کام موقع پر مکمل۔ کوڈ 90807۔",
-    h1="ٹوکن ٹیکس، پنجاب: فیسیلیٹیٹر کے ساتھ آن لائن ادائیگی", og="/assets/assets/vehicle-services-online-punjab-gujar-khan-rawalpindi-dastak-90807-og.jpg?v=1",
+    h1="ٹوکن ٹیکس، پنجاب: فیسیلیٹیٹر کے ساتھ آن لائن ادائیگی", og="/assets/vehicle-services-online-punjab-gujar-khan-rawalpindi-dastak-90807-og.jpg?v=1",
     crumbs=[("خدمات", "/ur/services/"), ("ٹوکن ٹیکس", "/ur/services/token-tax/")],
     body=service_body(
         "ٹوکن ٹیکس",
@@ -570,7 +570,7 @@ PAGES.append(dict(
     path="/services/domicile-certificate/", kind="service", en_title="Domicile Certificate", areas=("Gujar Khan", "Rawalpindi"),
     title="ڈومیسائل سرٹیفیکیٹ گوجرخان اور راولپنڈی | دستک 90807",
     desc="گوجرخان اور راولپنڈی میں ڈومیسائل سرٹیفیکیٹ کی درخواست میں مدد لیں۔ دستاویزات، طریقہ اور گھر پر سہولت، رجسٹرڈ فیسیلیٹیٹر کے ذریعے۔ کوڈ 90807۔",
-    h1="ڈومیسائل سرٹیفیکیٹ، گوجرخان اور راولپنڈی", og="/assets/assets/domicile-civil-certificates-gujar-khan-rawalpindi-dastak-90807-og.jpg?v=1",
+    h1="ڈومیسائل سرٹیفیکیٹ، گوجرخان اور راولپنڈی", og="/assets/domicile-civil-certificates-gujar-khan-rawalpindi-dastak-90807-og.jpg?v=1",
     crumbs=[("خدمات", "/ur/services/"), ("ڈومیسائل سرٹیفیکیٹ", "/ur/services/domicile-certificate/")],
     body=service_body(
         "ڈومیسائل سرٹیفیکیٹ",
@@ -1163,7 +1163,7 @@ PAGES.append(dict(
     path="/services/", kind="hub", en_title="All services",
     title="پنجاب دستاویزی خدمات: آن لائن اپلائی | دستک 90807",
     desc="پنجاب بھر میں ڈرائیونگ لائسنس، پولیس اور گاڑی کی خدمات آن لائن۔ ڈومیسائل اور سول دستاویزات گوجرخان اور قریبی علاقوں میں۔ رجسٹرڈ فیسیلیٹیٹر کوڈ 90807۔",
-    h1="دستک خدمات: سرکاری خدمات گھر کی دہلیز پر", og="/assets/assets/punjab-services-and-guidance-gujar-khan-rawalpindi-dastak-90807-og.jpg?v=1",
+    h1="دستک خدمات: سرکاری خدمات گھر کی دہلیز پر", og="/assets/punjab-services-and-guidance-gujar-khan-rawalpindi-dastak-90807-og.jpg?v=1",
     crumbs=[("خدمات", "/ur/services/")],
     body=f'''<div class="card quick"><b>مختصر تعارف</b><p>میں محمد عثمان ہوں، مریم کی دستک پروگرام کا رجسٹرڈ فیسیلیٹیٹر (کوڈ {CODE})۔ پورے پنجاب میں واٹس ایپ پر رہنمائی کرتا ہوں اور {AREAS} میں گھر آ کر سرکاری دستاویزات کا کام کرواتا ہوں۔ ہر سروس پر دستک فیسیلیٹیٹر چارجز 950 روپے ہیں، اور سرکاری فیس PSID پر لکھی ہوتی ہے۔</p></div>
 <section class="service-module"><h2>ڈرائیونگ لائسنس</h2>{cards((R["renew"], R["learner"], R["track"]))}</section>
@@ -1679,7 +1679,7 @@ PAGES.append(dict(
     path="/guides/", kind="hub", en_title="Guides & Updates",
     title="پنجاب لائسنس، پولیس اور گاڑی گائیڈز | دستک 90807",
     desc="پنجاب میں ڈرائیونگ لائسنس، پولیس کریکٹر سرٹیفیکیٹ، ڈومیسائل، ٹوکن ٹیکس اور گاڑی کی منتقلی کی مرحلہ وار اردو گائیڈز۔ گوجرخان، راولپنڈی اور آن لائن۔",
-    h1="اردو گائیڈز: سرکاری دستاویزات آسان زبان میں", og="/assets/assets/punjab-services-and-guidance-gujar-khan-rawalpindi-dastak-90807-og.jpg?v=1",
+    h1="اردو گائیڈز: سرکاری دستاویزات آسان زبان میں", og="/assets/punjab-services-and-guidance-gujar-khan-rawalpindi-dastak-90807-og.jpg?v=1",
     crumbs=[("گائیڈز", "/ur/guides/")],
     body=f'''<div class="card quick"><b>ان گائیڈز میں کیا ہے؟</b><p>ہر گائیڈ میں دستاویزات کی فہرست، قدم بہ قدم طریقہ، فیس کی معلومات اور عام سوالات آسان اردو میں ہیں۔ فیس کی معلومات صرف سرکاری دستک تربیتی مینول اور سرکاری پورٹل سے لی گئی ہیں۔</p></div>
 {cards((R["abroad_guide"], R["renew_guide"], R["track"], R["character_guide"], R["vehicle_guide"]))}
@@ -1690,7 +1690,7 @@ PAGES.append(dict(
     path="/calculators/", kind="hub", en_title="Fee Calculators",
     title="پنجاب فیس کیلکولیٹر: لائسنس، کار، بائیک | دستک 90807",
     desc="پنجاب ڈرائیونگ لائسنس، کار اور موٹر سائیکل کے ٹوکن ٹیکس اور منتقلی کی مفت فیس کا اندازہ لگائیں۔ سرکاری اور گھر پر سروس فیس الگ الگ۔ صرف اندازہ۔",
-    h1="فیس کیلکولیٹر: لائسنس، کار اور موٹر سائیکل", og="/assets/assets/punjab-services-and-guidance-gujar-khan-rawalpindi-dastak-90807-og.jpg?v=1",
+    h1="فیس کیلکولیٹر: لائسنس، کار اور موٹر سائیکل", og="/assets/punjab-services-and-guidance-gujar-khan-rawalpindi-dastak-90807-og.jpg?v=1",
     crumbs=[("فیس کیلکولیٹر", "/ur/calculators/")],
     body=f'''<div class="card quick"><b>اہم بات</b><p>یہ کیلکولیٹر صرف <b>اندازہ</b> دیتے ہیں۔ سرکاری فیس حکومت کے فیصلوں کے مطابق بدل سکتی ہے، اور حتمی رقم ہمیشہ سرکاری سسٹم کے PSID پر لکھی ہوتی ہے۔ گاڑی اور موٹر سائیکل کیلکولیٹر میں دستک فیسیلیٹیٹر چارجز 950 روپے شامل ہیں۔ کیلکولیٹرز میں اردو اور انگریزی دونوں زبانیں ہیں۔</p></div>
 {cards((("/ur/calculators/tools/punjab-driving-license-fee-calculator", "ڈرائیونگ لائسنس فیس کیلکولیٹر", "تجدید کی فیس، 1 سے 5 سال کی مدت کے مطابق"), ("/ur/calculators/tools/punjab-car-token-tax-transfer-fee-calculator", "کار کی ملکیت کی منتقلی اور ٹوکن ٹیکس کیلکولیٹر", "کار کی ملکیت کی منتقلی کی فیس اور ٹوکن ٹیکس کا اندازہ"), ("/ur/calculators/tools/punjab-bike-registration-transfer-fee-calculator", "موٹر سائیکل رجسٹریشن اور ملکیت کی منتقلی کیلکولیٹر", "بائیک اور ای بائیک کی فیس کا اندازہ")))}
@@ -1728,7 +1728,7 @@ PAGES.append(dict(
     path="/gujar-khan/", kind="service", en_title="Gujar Khan", areas=("Gujar Khan", "Kallar Syedan", "Bewal", "Jabbar", "Qazian", "Jatli", "Daultala", "Sukho", "Mandra", "Kahuta", "Rawalpindi"),
     title="گوجرخان میں سرکاری دستاویزات: گھر پر مدد | دستک 90807",
     desc="گوجرخان اور قریبی علاقوں میں ڈومیسائل، ڈرائیونگ لائسنس، پولیس، گاڑی اور سول دستاویزات میں گھر پر مدد۔ رجسٹرڈ فیسیلیٹیٹر محمد عثمان، کوڈ 90807۔",
-    h1="گوجرخان میں دستاویزات کی خدمات: گھر بیٹھے مدد", og="/assets/assets/punjab-services-and-guidance-gujar-khan-rawalpindi-dastak-90807-og.jpg?v=1", date="2026-12-02",
+    h1="گوجرخان میں دستاویزات کی خدمات: گھر بیٹھے مدد", og="/assets/punjab-services-and-guidance-gujar-khan-rawalpindi-dastak-90807-og.jpg?v=1", date="2026-12-02",
     meta="آخری اپ ڈیٹ: 2 دسمبر 2026 · تحریر: محمد عثمان، رجسٹرڈ فیسیلیٹیٹر", faq_h2="گوجرخان کی سروس کے بارے میں عام سوالات",
     og_alt="گوجرخان میں دستاویزات کی خدمات، دستک آن لائن ڈاکومنٹ فیسیلیٹیشن (رجسٹرڈ فیسیلیٹیٹر کوڈ 90807)، صندل روڈ، گوجرخان",
     crumbs=[("گوجرخان", "/ur/gujar-khan/")],
@@ -1780,7 +1780,7 @@ PAGES.append(dict(
     path="/contact/", kind="hub", en_title="Contact",
     title="رابطہ: واٹس ایپ اور کال، گوجرخان | دستک 90807",
     desc="دستک آن لائن ڈاکومنٹ فیسیلیٹیشن سے واٹس ایپ، کال یا ای میل پر رابطہ کریں۔ پتہ صندل روڈ، گوجرخان۔ رجسٹرڈ فیسیلیٹیٹر محمد عثمان، کوڈ 90807۔",
-    h1="رابطہ کریں", og="/assets/assets/punjab-services-and-guidance-gujar-khan-rawalpindi-dastak-90807-og.jpg?v=1",
+    h1="رابطہ کریں", og="/assets/punjab-services-and-guidance-gujar-khan-rawalpindi-dastak-90807-og.jpg?v=1",
     crumbs=[("رابطہ", "/ur/contact/")],
     body=f'''<div class="card quick"><b>سب سے تیز رابطہ</b><p>واٹس ایپ پر اپنی سروس اور شہر لکھ کر بھیجیں: {PHONE}۔ آن لائن رابطہ کسی بھی وقت، گھر پر وزٹ پہلے سے وقت طے کر کے۔</p></div>
 <div class="sd-actions"><a class="btn g" data-ga-event="contact_whatsapp_click" href="{WA}">واٹس ایپ {PHONE}</a><a class="btn y" data-ga-event="contact_call_click" href="tel:+923455583530">کال کریں</a></div>
@@ -2044,7 +2044,7 @@ PAGES.append(dict(
     path="/services/renewal-of-learners-driving-license/", kind="service", en_title="Renewal of Learners Driving License",
     title="لرنر پرمٹ کی تجدید پنجاب: آن لائن درخواست | دستک 90807",
     desc="پنجاب بھر میں لرنر پرمٹ کی تجدید رجسٹرڈ فیسیلیٹیٹر کے ذریعے آن لائن کروائیں۔ ڈیجیٹل دستاویز اسی وقت، گوجرخان میں مدد۔ کوڈ 90807۔",
-    h1="پنجاب میں لرنر پرمٹ کی تجدید: گھر بیٹھے آن لائن درخواست", og="/assets/assets/driving-license-services-online-punjab-gujar-khan-rawalpindi-dastak-90807-og.jpg?v=1",
+    h1="پنجاب میں لرنر پرمٹ کی تجدید: گھر بیٹھے آن لائن درخواست", og="/assets/driving-license-services-online-punjab-gujar-khan-rawalpindi-dastak-90807-og.jpg?v=1",
     crumbs=[("خدمات", "/ur/services/"), ("لرنر پرمٹ کی تجدید", "/ur/services/renewal-of-learners-driving-license/")], faqs=[]))
 PHASE2_SERVICES.append("/services/renewal-of-learners-driving-license/")
 PAGES.append(dict(
@@ -2058,14 +2058,14 @@ PAGES.append(dict(
     path="/services/renewal-international-driving-license/", kind="service", en_title="Renewal International Driving License",
     title="انٹرنیشنل ڈرائیونگ پرمٹ (IDP) رینیول پنجاب | دستک 90807",
     desc="انٹرنیشنل ڈرائیونگ پرمٹ (آئی ڈی پی) کی تجدید پنجاب میں رجسٹرڈ فیسیلیٹیٹر کے ذریعے کروائیں۔ پنجاب یا بیرون ملک سے آن لائن درخواست۔ کوڈ 90807۔",
-    h1="انٹرنیشنل ڈرائیونگ لائسنس کی تجدید", og="/assets/assets/driving-license-services-online-punjab-gujar-khan-rawalpindi-dastak-90807-og.jpg?v=1",
+    h1="انٹرنیشنل ڈرائیونگ لائسنس کی تجدید", og="/assets/driving-license-services-online-punjab-gujar-khan-rawalpindi-dastak-90807-og.jpg?v=1",
     crumbs=[("خدمات", "/ur/services/"), ("انٹرنیشنل ڈرائیونگ لائسنس کی تجدید", "/ur/services/renewal-international-driving-license/")], faqs=[]))
 PHASE2_SERVICES.append("/services/renewal-international-driving-license/")
 PAGES.append(dict(
     path="/services/duplicate-international-driving-license/", kind="service", en_title="Duplicate International Driving License",
     title="ڈپلیکیٹ انٹرنیشنل ڈرائیونگ پرمٹ (IDP) پنجاب | دستک 90807",
     desc="انٹرنیشنل ڈرائیونگ پرمٹ (آئی ڈی پی) گم ہو گیا؟ پنجاب میں ڈپلیکیٹ کی درخواست رجسٹرڈ فیسیلیٹیٹر کے ذریعے آن لائن دیں، پنجاب یا بیرون ملک سے۔ کوڈ 90807۔",
-    h1="ڈپلیکیٹ انٹرنیشنل ڈرائیونگ لائسنس", og="/assets/assets/driving-license-services-online-punjab-gujar-khan-rawalpindi-dastak-90807-og.jpg?v=1",
+    h1="ڈپلیکیٹ انٹرنیشنل ڈرائیونگ لائسنس", og="/assets/driving-license-services-online-punjab-gujar-khan-rawalpindi-dastak-90807-og.jpg?v=1",
     crumbs=[("خدمات", "/ur/services/"), ("ڈپلیکیٹ انٹرنیشنل ڈرائیونگ لائسنس", "/ur/services/duplicate-international-driving-license/")], faqs=[]))
 PHASE2_SERVICES.append("/services/duplicate-international-driving-license/")
 PAGES.append(dict(
@@ -2123,77 +2123,77 @@ PAGES.append(dict(
     path="/services/motor-vehicle-registration/", kind="service", en_title="Motor Vehicle Registration",
     title="نئی گاڑی کی رجسٹریشن گوجرخان، راولپنڈی | دستک 90807",
     desc="گوجرخان اور راولپنڈی میں نئی گاڑی یا موٹر سائیکل کی رجسٹریشن کروائیں۔ دستاویزات، طریقہ اور فیس کا اندازہ۔ کارڈ کورئیر سے۔ کوڈ 90807۔",
-    h1="گوجرخان اور راولپنڈی میں نئی گاڑی اور بائیک رجسٹریشن", og="/assets/assets/vehicle-services-online-punjab-gujar-khan-rawalpindi-dastak-90807-og.jpg?v=1",
+    h1="گوجرخان اور راولپنڈی میں نئی گاڑی اور بائیک رجسٹریشن", og="/assets/vehicle-services-online-punjab-gujar-khan-rawalpindi-dastak-90807-og.jpg?v=1",
     crumbs=[("خدمات", "/ur/services/"), ("نئی گاڑی کی رجسٹریشن", "/ur/services/motor-vehicle-registration/")], faqs=[]))
 PHASE2_SERVICES.append("/services/motor-vehicle-registration/")
 PAGES.append(dict(
     path="/services/duplicate-domicile/", kind="service", en_title="Duplicate Domicile",
     title="ڈپلیکیٹ ڈومیسائل گوجرخان اور راولپنڈی | دستک 90807",
     desc="ڈومیسائل گم ہو گیا؟ گوجرخان یا راولپنڈی میں ڈپلیکیٹ رجسٹرڈ فیسیلیٹیٹر کے ذریعے بنوائیں۔ دستاویزات، طریقہ اور واٹس ایپ پر مدد۔ کوڈ 90807۔",
-    h1="گوجرخان اور راولپنڈی میں ڈپلیکیٹ ڈومیسائل سرٹیفیکیٹ", og="/assets/assets/domicile-civil-certificates-gujar-khan-rawalpindi-dastak-90807-og.jpg?v=1",
+    h1="گوجرخان اور راولپنڈی میں ڈپلیکیٹ ڈومیسائل سرٹیفیکیٹ", og="/assets/domicile-civil-certificates-gujar-khan-rawalpindi-dastak-90807-og.jpg?v=1",
     crumbs=[("خدمات", "/ur/services/"), ("ڈپلیکیٹ ڈومیسائل", "/ur/services/duplicate-domicile/")], faqs=[]))
 PHASE2_SERVICES.append("/services/duplicate-domicile/")
 PAGES.append(dict(
     path="/services/modification-domicile/", kind="service", en_title="Modification Domicile",
     title="ڈومیسائل میں ترمیم گوجرخان، راولپنڈی | دستک 90807",
     desc="گوجرخان یا راولپنڈی میں ڈومیسائل کی درستگی یا ترمیم رجسٹرڈ فیسیلیٹیٹر کے ذریعے کروائیں۔ دستاویزات، طریقہ اور واٹس ایپ پر مدد۔ کوڈ 90807۔",
-    h1="گوجرخان اور راولپنڈی میں ڈومیسائل سرٹیفیکیٹ میں ترمیم", og="/assets/assets/domicile-civil-certificates-gujar-khan-rawalpindi-dastak-90807-og.jpg?v=1",
+    h1="گوجرخان اور راولپنڈی میں ڈومیسائل سرٹیفیکیٹ میں ترمیم", og="/assets/domicile-civil-certificates-gujar-khan-rawalpindi-dastak-90807-og.jpg?v=1",
     crumbs=[("خدمات", "/ur/services/"), ("ڈومیسائل میں ترمیم", "/ur/services/modification-domicile/")], faqs=[]))
 PHASE2_SERVICES.append("/services/modification-domicile/")
 PAGES.append(dict(
     path="/services/noc-for-domicile-transfer/", kind="service", en_title="NOC for Domicile Transfer",
     title="ڈومیسائل منتقلی کا NOC، گوجرخان | دستک 90807",
     desc="دوسرے ضلع جا رہے ہیں؟ گوجرخان میں ڈومیسائل منتقلی کا NOC رجسٹرڈ فیسیلیٹیٹر کے ذریعے لیں۔ دستاویزات، طریقہ اور واٹس ایپ مدد۔ کوڈ 90807۔",
-    h1="گوجرخان میں ڈومیسائل منتقلی کا NOC: درخواست میں مدد", og="/assets/assets/domicile-civil-certificates-gujar-khan-rawalpindi-dastak-90807-og.jpg?v=1",
+    h1="گوجرخان میں ڈومیسائل منتقلی کا NOC: درخواست میں مدد", og="/assets/domicile-civil-certificates-gujar-khan-rawalpindi-dastak-90807-og.jpg?v=1",
     crumbs=[("خدمات", "/ur/services/"), ("ڈومیسائل کی منتقلی کا NOC", "/ur/services/noc-for-domicile-transfer/")], faqs=[]))
 PHASE2_SERVICES.append("/services/noc-for-domicile-transfer/")
 PAGES.append(dict(
     path="/services/e-stamping/", kind="service", en_title="E-Stamping",
     title="ای اسٹامپ پیپر پنجاب: آن لائن درخواست | دستک 90807",
     desc="پنجاب میں ای اسٹامپ پیپر رجسٹرڈ فیسیلیٹیٹر کے ذریعے حاصل کریں۔ صرف شناختی کارڈ، ادائیگی PSID سے، بینک آف پنجاب سے لے کر آپ تک۔ کوڈ 90807۔",
-    h1="ای اسٹامپ پیپر، پنجاب: فیسیلیٹیٹر کے ساتھ آن لائن درخواست", og="/assets/assets/domicile-civil-certificates-gujar-khan-rawalpindi-dastak-90807-og.jpg?v=1",
+    h1="ای اسٹامپ پیپر، پنجاب: فیسیلیٹیٹر کے ساتھ آن لائن درخواست", og="/assets/domicile-civil-certificates-gujar-khan-rawalpindi-dastak-90807-og.jpg?v=1",
     crumbs=[("خدمات", "/ur/services/"), ("ای اسٹامپ پیپر", "/ur/services/e-stamping/")], faqs=[]))
 PHASE2_SERVICES.append("/services/e-stamping/")
 PAGES.append(dict(
     path="/services/birth-certificate/", kind="service", en_title="Birth Certificate",
     title="پیدائش سرٹیفیکیٹ گوجرخان: آن لائن درخواست | دستک 90807",
     desc="گوجرخان میں پیدائش سرٹیفیکیٹ رجسٹرڈ فیسیلیٹیٹر کے ذریعے بنوائیں۔ دستاویزات کی فہرست، طریقہ اور واٹس ایپ پر گھر پر مدد۔ کوڈ 90807۔",
-    h1="گوجرخان میں پیدائش سرٹیفیکیٹ: آن لائن درخواست میں مدد", og="/assets/assets/domicile-civil-certificates-gujar-khan-rawalpindi-dastak-90807-og.jpg?v=1",
+    h1="گوجرخان میں پیدائش سرٹیفیکیٹ: آن لائن درخواست میں مدد", og="/assets/domicile-civil-certificates-gujar-khan-rawalpindi-dastak-90807-og.jpg?v=1",
     crumbs=[("خدمات", "/ur/services/"), ("پیدائش سرٹیفیکیٹ", "/ur/services/birth-certificate/")], faqs=[]))
 PHASE2_SERVICES.append("/services/birth-certificate/")
 PAGES.append(dict(
     path="/services/death-certificate/", kind="service", en_title="Death Certificate",
     title="وفات سرٹیفیکیٹ گوجرخان: آن لائن درخواست | دستک 90807",
     desc="گوجرخان میں وفات سرٹیفیکیٹ رجسٹرڈ فیسیلیٹیٹر کے ذریعے بنوائیں۔ دستاویزات کی فہرست، طریقہ اور واٹس ایپ پر گھر پر مدد۔ کوڈ 90807۔",
-    h1="گوجرخان میں وفات سرٹیفیکیٹ: آن لائن درخواست میں مدد", og="/assets/assets/domicile-civil-certificates-gujar-khan-rawalpindi-dastak-90807-og.jpg?v=1",
+    h1="گوجرخان میں وفات سرٹیفیکیٹ: آن لائن درخواست میں مدد", og="/assets/domicile-civil-certificates-gujar-khan-rawalpindi-dastak-90807-og.jpg?v=1",
     crumbs=[("خدمات", "/ur/services/"), ("وفات سرٹیفیکیٹ", "/ur/services/death-certificate/")], faqs=[]))
 PHASE2_SERVICES.append("/services/death-certificate/")
 PAGES.append(dict(
     path="/services/marriage-certificate/", kind="service", en_title="Marriage Certificate",
     title="میرج سرٹیفیکیٹ گوجرخان: آن لائن درخواست | دستک 90807",
     desc="گوجرخان میں میرج سرٹیفیکیٹ رجسٹرڈ فیسیلیٹیٹر کے ذریعے بنوائیں۔ نکاح نامے پر مبنی دستاویزات کی فہرست اور واٹس ایپ پر مدد۔ کوڈ 90807۔",
-    h1="گوجرخان میں میرج سرٹیفیکیٹ: آن لائن درخواست میں مدد", og="/assets/assets/domicile-civil-certificates-gujar-khan-rawalpindi-dastak-90807-og.jpg?v=1",
+    h1="گوجرخان میں میرج سرٹیفیکیٹ: آن لائن درخواست میں مدد", og="/assets/domicile-civil-certificates-gujar-khan-rawalpindi-dastak-90807-og.jpg?v=1",
     crumbs=[("خدمات", "/ur/services/"), ("نکاح (میرج) سرٹیفیکیٹ", "/ur/services/marriage-certificate/")], faqs=[]))
 PHASE2_SERVICES.append("/services/marriage-certificate/")
 PAGES.append(dict(
     path="/services/divorce-certificate/", kind="service", en_title="Divorce Certificate",
     title="طلاق سرٹیفیکیٹ گوجرخان: آن لائن درخواست | دستک 90807",
     desc="گوجرخان میں طلاق سرٹیفیکیٹ رجسٹرڈ فیسیلیٹیٹر کے ذریعے بنوائیں۔ دستاویزات، یونین کونسل نوٹس کا طریقہ اور واٹس ایپ پر مدد۔ کوڈ 90807۔",
-    h1="گوجرخان میں طلاق سرٹیفیکیٹ: آن لائن درخواست میں مدد", og="/assets/assets/domicile-civil-certificates-gujar-khan-rawalpindi-dastak-90807-og.jpg?v=1",
+    h1="گوجرخان میں طلاق سرٹیفیکیٹ: آن لائن درخواست میں مدد", og="/assets/domicile-civil-certificates-gujar-khan-rawalpindi-dastak-90807-og.jpg?v=1",
     crumbs=[("خدمات", "/ur/services/"), ("طلاق سرٹیفیکیٹ", "/ur/services/divorce-certificate/")], faqs=[]))
 PHASE2_SERVICES.append("/services/divorce-certificate/")
 PAGES.append(dict(
     path="/services/general-inquiry-and-guide/", kind="service", en_title="General Inquiry and Guide",
     title="مریم کی دستک: رہنمائی اور انکوائری | دستک 90807",
     desc="مریم کی دستک کیسے کام کرتی ہے اور دستک ایپ کیسے استعمال کریں۔ گوجرخان اور پنجاب میں رجسٹرڈ فیسیلیٹیٹر سے رہنمائی لیں۔ کوڈ 90807۔",
-    h1="مریم کی دستک: رہنمائی اور عام معلومات میں مدد", og="/assets/assets/punjab-services-and-guidance-gujar-khan-rawalpindi-dastak-90807-og.jpg?v=1",
+    h1="مریم کی دستک: رہنمائی اور عام معلومات میں مدد", og="/assets/punjab-services-and-guidance-gujar-khan-rawalpindi-dastak-90807-og.jpg?v=1",
     crumbs=[("خدمات", "/ur/services/"), ("مریم کی دستک: رہنمائی اور عام معلومات", "/ur/services/general-inquiry-and-guide/")], faqs=[]))
 PHASE2_SERVICES.append("/services/general-inquiry-and-guide/")
 PAGES.append(dict(
     path="/services/other-punjab-dastak-services/", kind="service", en_title="Other Punjab Dastak Services",
     title="دیگر دستک خدمات پنجاب: پہلے مجھ سے پوچھیں | دستک 90807",
     desc="کیا آپ کی پنجاب کی سروس فہرست میں نہیں؟ واٹس ایپ پر سروس کا صحیح نام اور ضلع بھیجیں، میں بتا دوں گا کہ مدد کر سکتا ہوں یا نہیں۔ کوڈ 90807۔",
-    h1="پنجاب کی دیگر دستک خدمات: بکنگ سے پہلے پوچھیں", og="/assets/assets/punjab-services-and-guidance-gujar-khan-rawalpindi-dastak-90807-og.jpg?v=1",
+    h1="پنجاب کی دیگر دستک خدمات: بکنگ سے پہلے پوچھیں", og="/assets/punjab-services-and-guidance-gujar-khan-rawalpindi-dastak-90807-og.jpg?v=1",
     crumbs=[("خدمات", "/ur/services/"), ("پنجاب دستک کی دیگر خدمات", "/ur/services/other-punjab-dastak-services/")], faqs=[]))
 PHASE2_SERVICES.append("/services/other-punjab-dastak-services/")
 PAGES.append(dict(
@@ -2221,7 +2221,7 @@ PAGES.append(dict(
     path="/services/ebiz-punjab-services/", kind="service", en_title="eBiz Punjab Services", areas=("Gujar Khan",),
     title="eBiz پنجاب سروسز گوجرخان میں | دستک 90807",
     desc="گوجرخان میں رجسٹرڈ فیسیلیٹیٹر کے ذریعے eBiz پنجاب سروسز کی درخواست دیں۔ دستک پر بکنگ کریں، ہم آپ کی eBiz درخواست درج اور جمع کراتے ہیں۔ کوڈ 90807۔",
-    h1="گوجرخان میں eBiz پنجاب سروسز: دستک کے ذریعے درخواست کیسے دیں", og="/assets/assets/punjab-services-and-guidance-gujar-khan-rawalpindi-dastak-90807-og.jpg?v=1",
+    h1="گوجرخان میں eBiz پنجاب سروسز: دستک کے ذریعے درخواست کیسے دیں", og="/assets/punjab-services-and-guidance-gujar-khan-rawalpindi-dastak-90807-og.jpg?v=1",
     crumbs=[("خدمات", "/ur/services/"), ("eBiz پنجاب سروسز", "/ur/services/ebiz-punjab-services/")], faqs=[]))
 PHASE2_SERVICES.append("/services/ebiz-punjab-services/")
 
