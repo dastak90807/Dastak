@@ -5,3 +5,5 @@ html body .ft.clean-footer .footer-fineprint p{font-size:12px}
 html[lang="ur"] body .ft.clean-footer .footer-fineprint p{font-size:13px}
 /* Phones and tablets: taller tap area for the official portal and contact links. */
 @media(max-width:1024px){html body .ft.clean-footer .footer-grid a.footer-verify,html body .ft.clean-footer .footer-grid .footer-contact>a{display:block;padding-block:6px;margin-block:0}}
+/* Phones and tablets: taller tap area for Privacy, Terms, Disclaimer and Sitemap. */
+@media(max-width:1024px){html body .ft.clean-footer .footer-policies a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px}}
