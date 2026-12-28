@@ -1,0 +1,10 @@
+/* Phone-only WhatsApp + Call bar for calculator pages (used with calc-bar.js). */
+.calc-bar{display:none}
+@media(max-width:800px){
+  .calc-bar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #dbe7e3}
+  .calc-bar a{display:flex;align-items:center;justify-content:center;min-height:48px;border:2px solid #0e7c66;border-radius:12px;font:800 14.5px/1.2 Inter,system-ui,sans-serif;text-align:center;text-decoration:none}
+  .calc-bar .calc-bar-wa{flex:2.4;background:#0e7c66;color:#fff}
+  .calc-bar .calc-bar-call{flex:1;color:#0e7c66;background:#fff}
+  .calc-bar.is-away{visibility:hidden;pointer-events:none}
+}
+@media print{.calc-bar{display:none!important}}
