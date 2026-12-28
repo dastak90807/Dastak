@@ -21,3 +21,5 @@ main p.disc .ltr{font-size:inherit}
 @media(max-width:800px){html{scroll-padding-bottom:96px}}
 /* Readable count on the selected Citizen Tools tab. */
 html .portals-v2 .tp-chips button.active .pt-n{background:rgba(0,0,0,.28)}
+/* Headings read by screen readers only; nothing changes on screen. */
+.a11y-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
