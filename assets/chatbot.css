@@ -48,3 +48,4 @@ html[dir="rtl"] .cb2 .cb-t{overflow:hidden}html[dir="rtl"] .cb2 .cb-t b{white-sp
 .bar .btn.y[href^="tel:"]:hover{background:var(--mint)}
 /* Very small phones: keep the WhatsApp and Call bar on one line, below the chat button */
 @media(max-width:340px){.bar .btn{padding-left:8px;padding-right:8px}}
+.cb-btn svg{vertical-align:-3px;margin-inline-end:8px}

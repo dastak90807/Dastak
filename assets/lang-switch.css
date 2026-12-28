@@ -18,3 +18,5 @@
 @media(max-width:980px){.hd .lang-switch{order:1;margin-inline-start:auto;padding:4px 6px;gap:6px}.hd .menu-toggle,.hd>.btn{order:2}.hd .site-search.hd-search{order:3}}
 /* Small phones: a slightly smaller switch so logo, switch and Menu fit on one row */
 @media(max-width:480px){.hd .lang-switch{padding:2px 0;gap:4px;font-size:12px}.hd .lang-switch .ls-ur{font-size:13px}.hd .lang-switch .ls-track{width:30px;height:16px}.hd .lang-switch .ls-knob{width:12px;height:12px}.hd .lang-switch[aria-checked="true"] .ls-knob{left:16px}.hd{column-gap:8px}}
+/* Phones: keep logo, language switch and Menu on one row */
+@media(max-width:480px){html body header.hd{column-gap:8px;padding-inline:12px}html body header.hd .brand{margin:0}html body header.hd .brand-logo{width:128px;height:auto}html body header.hd .menu-toggle{margin:0;padding-inline:10px}}
