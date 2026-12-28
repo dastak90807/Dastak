@@ -160,6 +160,16 @@ def jsonld(slug, p):
                      for x in (app, crumbs))
 
 
+# The green WhatsApp button: whole tags, so the breadcrumb arrows stay as they are.
+ARROW = '<span class="wa-cta-arrow" aria-hidden="true">{}</span>'
+WA_BUTTON = [
+    ("<strong>Book on WhatsApp</strong>", "<strong>واٹس ایپ پر بک کریں</strong>"),
+    ("<small>Your estimate is included</small>", "<small>آپ کا اندازہ شامل ہے</small>"),
+    ("<small>For your learner permit</small>", "<small>آپ کے لرنر پرمٹ کے لیے</small>"),
+    (ARROW.format("›"), ARROW.format("‹")),
+]
+
+
 def apply_exact(slug, built, pairs):
     """Apply the hand-kept Urdu wording. Each generated block must occur exactly once."""
     for wrong, right in pairs:
@@ -310,6 +320,8 @@ def build(slug, p, d, pairs):
         body = pat.sub(lambda m: blk, body)
 
     built = apply_exact(slug, head + body, pairs)
+    for english, urdu in WA_BUTTON:
+        built = built.replace(english, urdu)
     check_brand_lock(slug, built)
     return built
 
