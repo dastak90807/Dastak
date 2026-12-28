@@ -36,7 +36,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = "https://www.dastak90807.com"
 DICT_FILE = os.path.join(ROOT, "scripts", "ur_hubs", "calculator-tools.json")
 JS_VER = "2"
-CSS_VER = "2"
+CSS_VER = "3"
 EXACT_FILE = os.path.join(ROOT, "scripts", "ur_hubs", "calculator-exact.json")
 
 PAGES = {

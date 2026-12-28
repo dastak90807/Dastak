@@ -10,3 +10,5 @@ html[lang="ur"] body{line-height:1.7}
 html[lang="ur"] #dastakOfficialFooter .footer-links a,html[lang="ur"] a[href^="tel:"],html[lang="ur"] [id$="Val"],html[lang="ur"] .summary-item>span:last-child{direction:ltr;unicode-bidi:isolate}
 /* Phones: the header uses the device's own Urdu font, so it cannot grow when the web font arrives. */
 @media(max-width:800px){html[lang="ur"] .header-shell,html[lang="ur"] .header-shell *:not(svg),html[lang="ur"] .dm,html[lang="ur"] .dm .dm-tg,html[lang="ur"] .dm .dm-lang{font-family:Tahoma,system-ui,sans-serif!important}}
+/* Phones: the licence calculator's intro line is its largest first-screen text, so it must not wait for the web font. */
+@media(max-width:800px){html[lang="ur"] p.card-sub{font-family:Tahoma,system-ui,sans-serif!important}}
