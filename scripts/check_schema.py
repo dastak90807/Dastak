@@ -8,7 +8,8 @@ Fails (exit 1) when a page has:
   * an Organization sameAs list that is missing one of the verified profile URLs
     or uses a different spelling of one (for example a capital letter in the Facebook name),
   * AggregateRating or Review markup about our own business (Google self-serving review policy),
-  * JSON-LD that does not parse.
+  * JSON-LD that does not parse,
+  * business or author details that differ from scripts/business_schema.json.
 
 Notes (not failures): sameAs URLs that are not in the verified list.
 """
@@ -16,6 +17,8 @@ import json
 import re
 import subprocess
 import sys
+
+from sync_schema import differences
 
 VERIFIED = [
     "https://www.facebook.com/dastak90807",
@@ -63,7 +66,7 @@ def main():
                     v = n.get(k)
                     if isinstance(v, str) and not TZ.search(v):
                         errors.append(f"{f}: {k} '{v}' has no time zone (use ...T00:00:00+05:00)")
-                if "Organization" in types and "sameAs" in n:
+                if ("Organization" in types or "LocalBusiness" in types) and "sameAs" in n:
                     same = n["sameAs"] if isinstance(n["sameAs"], list) else [n["sameAs"]]
                     for v in VERIFIED:
                         if v not in same:
@@ -71,6 +74,9 @@ def main():
                     for v in same:
                         if v not in VERIFIED:
                             notes.setdefault(v, []).append(f)
+    for page, _ in differences():
+        errors.append(f"{page}: business or author details differ from scripts/business_schema.json "
+                      "(run python3 scripts/sync_schema.py --apply)")
     for v, fs in notes.items():
         print(f"NOTE: sameAs not in verified list: {v} ({len(fs)} pages)")
     if errors:

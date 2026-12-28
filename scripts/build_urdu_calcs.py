@@ -29,6 +29,8 @@ import json
 import os
 import re
 import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from sync_schema import apply as sync_schema  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = "https://www.dastak90807.com"
@@ -348,7 +350,7 @@ def main():
         sys.exit("Urdu values with more numbers than the English key: " + repr(bad[:5]))
     exact = json.load(open(EXACT_FILE, encoding="utf-8"))
     # Build everything first, so a failure on one page leaves all files untouched.
-    out = {os.path.join(ROOT, "ur", "calculators", "tools", slug + ".html"): build(slug, p, d, exact.get(slug, []))
+    out = {os.path.join(ROOT, "ur", "calculators", "tools", slug + ".html"): sync_schema(build(slug, p, d, exact.get(slug, [])))
            for slug, p in PAGES.items()}
     out[os.path.join(ROOT, "assets", "calculator-ur.js")] = runtime_js(d)
     if "--check" in sys.argv:

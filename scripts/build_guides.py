@@ -4,6 +4,8 @@ Usage: python3 scripts/build_guides.py          # rewrite home (popular + latest
        python3 scripts/build_guides.py --check  # also verify sitemap, llms.txt, search index, files
 """
 import html, json, os, re, sys
+
+from sync_schema import apply as sync_schema
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = 'https://www.dastak90807.com'
 def rd(p): return open(os.path.join(ROOT, p), encoding='utf-8').read()
@@ -109,7 +111,7 @@ def rebuild_listing(path, gs):
     s = swap(s, '<!--feat:start-->', '<!--feat:end-->', listing_html(gs))
     s = swap(s, '<!--ld:start-->', '<!--ld:end-->', ld_html(gs))
     s = swap(s, '<!--gfaq:start-->', '<!--gfaq:end-->', ''.join('<details><summary>%s</summary><p>%s</p></details>' % (e(q['q']), e(q['a'])) for q in FAQ))
-    open(os.path.join(ROOT, path), 'w', encoding='utf-8').write(s)
+    open(os.path.join(ROOT, path), 'w', encoding='utf-8').write(sync_schema(s))
 def popular_card(g):
     return ('<a class="popular-card" data-ga-event="home_guide_click" href="guides/%s/"><b>%s</b>'
             '<span class="pp">Popular</span><span class="go" aria-hidden="true">→</span></a>') % (g['slug'], g['popular_title'])

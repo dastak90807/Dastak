@@ -1,0 +1,86 @@
+{
+  "business": {
+    "@type": "LocalBusiness",
+    "@id": "https://www.dastak90807.com/#org",
+    "name": "Dastak Online Document Facilitation",
+    "url": "https://www.dastak90807.com/",
+    "logo": "https://www.dastak90807.com/assets/dastak-90807-transparent.png",
+    "image": "https://www.dastak90807.com/assets/punjab-document-services-online-gujar-khan-rawalpindi-dastak-90807-og.jpg?v=1",
+    "telephone": "+92-345-5583530",
+    "email": "support@dastak90807.com",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Sandal Road, Ward No. 14",
+      "addressLocality": "Gujar Khan",
+      "addressRegion": "Punjab",
+      "postalCode": "47850",
+      "addressCountry": "PK"
+    },
+    "areaServed": [
+      {
+        "@type": "AdministrativeArea",
+        "name": "Gujar Khan"
+      },
+      {
+        "@type": "AdministrativeArea",
+        "name": "Rawalpindi"
+      },
+      {
+        "@type": "AdministrativeArea",
+        "name": "Mandra"
+      },
+      {
+        "@type": "AdministrativeArea",
+        "name": "Bewal"
+      },
+      {
+        "@type": "AdministrativeArea",
+        "name": "Daultala"
+      },
+      {
+        "@type": "AdministrativeArea",
+        "name": "Sukho"
+      },
+      {
+        "@type": "AdministrativeArea",
+        "name": "Jatli"
+      },
+      {
+        "@type": "AdministrativeArea",
+        "name": "Kallar Syedan"
+      },
+      {
+        "@type": "AdministrativeArea",
+        "name": "Qazian"
+      },
+      {
+        "@type": "AdministrativeArea",
+        "name": "Jabbar"
+      },
+      {
+        "@type": "AdministrativeArea",
+        "name": "Kahuta"
+      },
+      {
+        "@type": "AdministrativeArea",
+        "name": "Punjab"
+      }
+    ],
+    "sameAs": [
+      "https://www.facebook.com/dastak90807",
+      "https://www.instagram.com/dastak90807",
+      "https://www.tiktok.com/@dastak90807",
+      "https://x.com/dastak90807",
+      "https://www.linkedin.com/in/dastak90807",
+      "https://www.youtube.com/@Dastak90807",
+      "https://www.snapchat.com/@dastak90807",
+      "https://www.pinterest.com/dastak90807/",
+      "https://share.google/nmpsQYND7NTAnZzqI",
+      "https://whatsapp.com/channel/0029VbEdgGRAu3aLblsW5g0Y"
+    ]
+  },
+  "person": {
+    "@id": "https://www.dastak90807.com/#person",
+    "jobTitle": "Registered Citizen Facilitator (Code 90807)"
+  }
+}
