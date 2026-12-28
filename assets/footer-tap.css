@@ -1,0 +1,2 @@
+/* Phones: easier-to-tap links in the two footer link columns (English and Urdu footer). */
+@media(max-width:800px){html body .ft.clean-footer .footer-grid>div:not([class])>a{display:flex;align-items:center;min-height:40px;margin:0}}

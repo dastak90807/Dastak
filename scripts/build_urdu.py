@@ -1989,7 +1989,7 @@ HOME_BODY = HOME_BODY.replace("سرٹیفیکیٹ", "سرٹیفیکیٹ").replac
 
 PAGES.append(dict(
     path="/", kind="hub", raw=True, main_class="home home-ur", en_title="Home",
-    css=["/assets/home-wide.css", "/assets/home-refinement.css?v=20261217", "/assets/guide-cards.css?v=5", "/assets/hero-lines.css?v=2"], js=["/assets/home-refinement.js?v=third1"],
+    css=["/assets/home-wide.css", "/assets/home-refinement.css?v=20261228", "/assets/guide-cards.css?v=5", "/assets/hero-lines.css?v=2"], js=["/assets/home-refinement.js?v=third1"],
     title="دستک 90807 | گھر بیٹھے سرکاری دستاویزات، گوجرخان اور پنجاب",
     desc="ڈرائیونگ لائسنس، پولیس کریکٹر سرٹیفیکیٹ، گاڑی کی منتقلی، ٹوکن ٹیکس اور ڈومیسائل میں گھر بیٹھے مدد۔ مریم کی دستک رجسٹرڈ فیسیلیٹیٹر، کوڈ 90807، گوجرخان۔",
     h1="دستک آن لائن ڈاکومنٹ فیسیلیٹیشن", og="/assets/punjab-document-services-online-gujar-khan-rawalpindi-dastak-90807-og.jpg?v=1",

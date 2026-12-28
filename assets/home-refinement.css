@@ -36,7 +36,7 @@
 .home-review-heading{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:24px}
 .home-review-heading h2{margin:0}
 .review-controls{display:flex;gap:8px}
-.review-controls button{width:42px;height:42px;border:1px solid #aac9bd;background:#fff;border-radius:50%;color:var(--g);font-size:22px;cursor:pointer}
+.review-controls button{width:44px;height:44px;border:1px solid #aac9bd;background:#fff;border-radius:50%;color:var(--g);font-size:22px;cursor:pointer}
 .review-controls button:hover{background:var(--mint)}
 .home-review-track{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:8px}
 .home-review-track::-webkit-scrollbar{display:none}
@@ -223,3 +223,6 @@ body:has(.home) .ft{padding-inline:max(20px,calc((100% - 1280px)/2))}
 .fc-contact .btn{flex-wrap:wrap;max-width:100%}
 /* Phones: taller service links, easier to tap */
 @media(max-width:800px){.home .home-category li{margin:0}.home .home-category li a{display:flex;align-items:center;min-height:40px}}
+/* Small labels: at least 12px in English and 13px in Urdu. */
+html .home .hero .chip,html .home .home-category .home-popular,html .home .eyebrow,html body .fb-strip-tag,html body #guides .popular-card .pp{font-size:12px}
+html[lang="ur"] .home .hero .chip,html[lang="ur"] .home .home-category .home-popular,html[lang="ur"] .home .eyebrow,html[lang="ur"] body .fb-strip-tag,html[lang="ur"] body #guides .popular-card .pp{font-size:13px}
