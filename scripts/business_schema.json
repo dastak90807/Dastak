@@ -83,7 +83,8 @@
   "person": {
     "@id": "https://www.dastak90807.com/#person",
     "name": "Muhammad Usman",
-    "jobTitle": "Registered Citizen Facilitator (Code 90807)"
+    "jobTitle": "Registered Citizen Facilitator (Code 90807)",
+    "image": "https://www.dastak90807.com/assets/muhammad-usman-registered-facilitator-90807-gujar-khan.webp"
   },
   "contactPoint": {
     "@type": "ContactPoint",
@@ -99,14 +100,16 @@
   "defaults": {
     "en": {
       "alternateName": "Dastak 90807",
-      "description": "Independent document facilitation service run by a registered Maryam Ki Dastak facilitator (Code 90807) in Gujar Khan. Online services across Punjab, with doorstep help in Gujar Khan and nearby areas."
+      "description": "Independent document facilitation service run by a registered Maryam Ki Dastak facilitator (Code 90807) in Gujar Khan. Online services across Punjab, with doorstep help in Gujar Khan and nearby areas.",
+      "aboutPage": "https://www.dastak90807.com/en/about/"
     },
     "ur": {
       "alternateName": [
         "Dastak 90807",
         "دستک آن لائن ڈاکومنٹ فیسیلیٹیشن"
       ],
-      "description": "مریم کی دستک کے رجسٹرڈ فیسیلیٹیٹر (کوڈ 90807) کی آزاد ڈاکومنٹ فیسیلیٹیشن سروس، گوجرخان، راولپنڈی اور پنجاب۔"
+      "description": "مریم کی دستک کے رجسٹرڈ فیسیلیٹیٹر (کوڈ 90807) کی آزاد ڈاکومنٹ فیسیلیٹیشن سروس، گوجرخان، راولپنڈی اور پنجاب۔",
+      "aboutPage": "https://www.dastak90807.com/ur/about/"
     }
   }
 }
