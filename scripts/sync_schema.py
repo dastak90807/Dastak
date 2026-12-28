@@ -48,8 +48,11 @@ def _is_main(node):
 
 
 def _full(node):
-    out = dict(node)
+    # One fixed field order, so a rebuilt page and a synced page are identical.
+    out = {"@context": node["@context"]} if "@context" in node else {}
     out.update(BUSINESS)
+    for key, value in node.items():
+        out.setdefault(key, value)
     return out
 
 
