@@ -8,3 +8,5 @@ html[lang="ur"] body{line-height:1.7}
 .ur-hide{display:none!important}
 /* Phone numbers and amounts are left-to-right inside Urdu text ("+92-345-5583530", "+ Rs. 950") */
 html[lang="ur"] #dastakOfficialFooter .footer-links a,html[lang="ur"] a[href^="tel:"],html[lang="ur"] [id$="Val"],html[lang="ur"] .summary-item>span:last-child{direction:ltr;unicode-bidi:isolate}
+/* Phones: the header uses the device's own Urdu font, so it cannot grow when the web font arrives. */
+@media(max-width:800px){html[lang="ur"] .header-shell,html[lang="ur"] .header-shell *:not(svg),html[lang="ur"] .dm,html[lang="ur"] .dm .dm-tg,html[lang="ur"] .dm .dm-lang{font-family:Tahoma,system-ui,sans-serif!important}}
