@@ -87,7 +87,7 @@ Each page explains one service, who can use it, the documents needed, and how to
 - [Terms & Conditions](https://www.dastak90807.com/en/terms/): Terms for using Dastak 90807: how booking works, PSID fee payments, refunds and cancellations, processing times and your responsibilities.
 
 ## Urdu version (اردو)
-Urdu pages mirror the English URLs under /ur/ (same slugs). Fees on Urdu pages follow the official Dastak training manual (V-5, 26 June 2025) and the official Dastak portal; the PSID shows the final amount. Facilitator charge: Rs 950 per service. Domicile via Dastak: Rs 1,200 total by PSID (Rs 300 e-stamp affidavit separate).
+Urdu pages mirror the English URLs under /ur/ (same slugs). Fees on Urdu pages follow the official Dastak training manual (V-5, 26 June 2025) and the official Dastak portal; the PSID shows the final amount. Facilitator charge: Rs 950 per service.
 - [اردو ہوم پیج](https://www.dastak90807.com/ur/): گھر بیٹھے سرکاری دستاویزات، گوجرخان اور پنجاب
 - [سروسز](https://www.dastak90807.com/ur/services/)
 - [ڈرائیونگ لائسنس کی تجدید](https://www.dastak90807.com/ur/services/renewal-of-regular-license/)
