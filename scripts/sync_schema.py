@@ -70,6 +70,8 @@ def _walk(value, has_main, top):
     if "Person" in _types(node) and node.get("name") == "Muhammad Usman":
         node["@id"] = PERSON["@id"]
         node["jobTitle"] = PERSON["jobTitle"]
+    if "Service" in _types(node):
+        node.pop("inLanguage", None)  # not a Service property; pages keep their own language tags
     if "WebApplication" in _types(node) and "provider" not in node:
         node["provider"] = {"@id": ORG_ID}
     return node
