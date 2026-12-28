@@ -47,26 +47,41 @@ def _is_main(node):
     return _is_business(node) and node.get("@id") == ORG_ID and bool(set(node) - {"@type", "@id", "name", "url"})
 
 
-def _full(node):
+def _contacts(value):
+    """Keep a page's own contact points; only fill in the missing languages."""
+    if value is None:
+        return dict(DATA["contactPoint"])
+    points = [dict(p) for p in (value if isinstance(value, list) else [value])]
+    for point in points:
+        point.setdefault("availableLanguage", DATA["contactPoint"]["availableLanguage"])
+    return points if isinstance(value, list) else points[0]
+
+
+def _full(node, lang):
     # One fixed field order, so a rebuilt page and a synced page are identical.
     out = {"@context": node["@context"]} if "@context" in node else {}
     out.update(BUSINESS)
+    # A page's own wording wins; the default only fills a gap.
+    for key, value in DATA["defaults"][lang].items():
+        out[key] = node.get(key, value)
+    out["founder"] = {"@type": "Person", **PERSON}
+    out["contactPoint"] = _contacts(node.get("contactPoint"))
     for key, value in node.items():
         out.setdefault(key, value)
     return out
 
 
-def _walk(value, has_main, top):
+def _walk(value, has_main, top, lang):
     if isinstance(value, list):
-        return [_walk(v, has_main, top) for v in value]
+        return [_walk(v, has_main, top, lang) for v in value]
     if not isinstance(value, dict):
         return value
     if _is_business(value):
         mention = not _is_main(value)
         if mention and (has_main or not top):
             return {"@id": ORG_ID}
-        value = _full(value)
-    node = {k: _walk(v, has_main, k == "@graph") for k, v in value.items()}
+        value = _full(value, lang)
+    node = {k: _walk(v, has_main, k == "@graph", lang) for k, v in value.items()}
     if "Person" in _types(node) and node.get("name") == "Muhammad Usman":
         node["@id"] = PERSON["@id"]
         node["jobTitle"] = PERSON["jobTitle"]
@@ -89,17 +104,18 @@ def apply(html):
     # A page that only mentions the business gets one full node, so every reference resolves.
     needs_node = mentions_business and not has_main and not any(_is_business(n) for n in tops)
     index = {"i": 0}
+    lang = "ur" if re.search(r'<html[^>]*\blang="ur', html) else "en"
 
     def rewrite(match):
         i = index["i"]
         index["i"] += 1
         raw = match.group(2)
         data = json.loads(raw)
-        new = _walk(data, has_main, True)
+        new = _walk(data, has_main, True, lang)
         if i == 0 and needs_node:
             graph = new["@graph"] if "@graph" in new else [{k: v for k, v in new.items() if k != "@context"}]
-            new = {"@context": new.get("@context", "https://schema.org"), "@graph": graph + [dict(BUSINESS)]}
-        if new == data:
+            new = {"@context": new.get("@context", "https://schema.org"), "@graph": graph + [_full({}, lang)]}
+        if json.dumps(new) == json.dumps(data):  # field order counts too
             return match.group(0)
         text = json.dumps(new, ensure_ascii=False, indent=2 if "\n" in raw.strip() else None)
         if "\n" in raw.strip():
