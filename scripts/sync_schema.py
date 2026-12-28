@@ -57,14 +57,24 @@ def _contacts(value):
     return points if isinstance(value, list) else points[0]
 
 
+def _person(node, lang):
+    """The facilitator: same name, title, photo and About link wherever he is described."""
+    head = {"@type": "Person", **PERSON, "url": DATA["defaults"][lang]["aboutPage"]}
+    out = {"@context": node["@context"]} if "@context" in node else {}
+    out.update(head)
+    for key, value in node.items():
+        out.setdefault(key, value)
+    return out
+
+
 def _full(node, lang):
     # One fixed field order, so a rebuilt page and a synced page are identical.
     out = {"@context": node["@context"]} if "@context" in node else {}
     out.update(BUSINESS)
     # A page's own wording wins; the default only fills a gap.
-    for key, value in DATA["defaults"][lang].items():
-        out[key] = node.get(key, value)
-    out["founder"] = {"@type": "Person", **PERSON}
+    for key in ("alternateName", "description"):
+        out[key] = node.get(key, DATA["defaults"][lang][key])
+    out["founder"] = _person({}, lang)
     out["contactPoint"] = _contacts(node.get("contactPoint"))
     for key, value in node.items():
         out.setdefault(key, value)
@@ -83,8 +93,7 @@ def _walk(value, has_main, top, lang):
         value = _full(value, lang)
     node = {k: _walk(v, has_main, k == "@graph", lang) for k, v in value.items()}
     if "Person" in _types(node) and node.get("name") == "Muhammad Usman":
-        node["@id"] = PERSON["@id"]
-        node["jobTitle"] = PERSON["jobTitle"]
+        node = _person(node, lang)
     if "Service" in _types(node):
         node.pop("inLanguage", None)  # not a Service property; pages keep their own language tags
     if "WebApplication" in _types(node) and "provider" not in node:
