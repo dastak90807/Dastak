@@ -14,3 +14,14 @@
   window.addEventListener('load',update);
   if(document.readyState!=='loading')update();else document.addEventListener('DOMContentLoaded',update);
 })();
+
+/* A side box inside the main content, footer or a named section is announced as a note, not as a separate side area. */
+(function(){
+  function fix(){
+    document.querySelectorAll('main aside,footer aside,section[aria-label] aside,section[aria-labelledby] aside').forEach(function(el){
+      if(!el.hasAttribute('role'))el.setAttribute('role','note');
+    });
+  }
+  window.addEventListener('load',fix);
+  if(document.readyState!=='loading')fix();else document.addEventListener('DOMContentLoaded',fix);
+})();
