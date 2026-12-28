@@ -30,3 +30,24 @@
   var t=bar.querySelector('.dm-tg');
   t.addEventListener('click',function(){var o=bar.classList.toggle('open');t.setAttribute('aria-expanded',o?'true':'false');});
 })();
+/* Accessibility for the calculator pages: one main landmark, a "Skip to content" link and one page footer.
+   Only moves and labels page blocks; it never touches fees, formulas or footer text. */
+(function(){
+  var box=document.getElementById('dastakCalcContainer');
+  var head=box&&box.querySelector(':scope > .header-shell');
+  var foot=document.getElementById('dastakOfficialFooter');
+  if(!head||!foot||foot.parentNode!==box||document.querySelector('main'))return;
+  var ur=(document.documentElement.getAttribute('lang')||'')==='ur';
+  var main=document.createElement('main');
+  main.id='main';
+  main.tabIndex=-1;
+  while(head.nextSibling&&head.nextSibling!==foot)main.appendChild(head.nextSibling);
+  box.insertBefore(main,foot);
+  foot.setAttribute('role','group');
+  foot.setAttribute('aria-label',ur?'کیلکولیٹر کی معلومات':'Calculator information');
+  var skip=document.createElement('a');
+  skip.className='dm-skip';
+  skip.href='#main';
+  skip.textContent=ur?'مواد پر جائیں':'Skip to content';
+  document.body.insertBefore(skip,document.body.firstChild);
+})();

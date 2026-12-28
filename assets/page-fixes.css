@@ -17,3 +17,7 @@ main p.disc .ltr{font-size:inherit}
 }
 /* About page on phones: smaller photo so the heading starts higher. */
 @media(max-width:600px){.about-v2 .ab-hero img{width:150px;height:150px}}
+/* Keyboard users: keep the focused item above the bottom WhatsApp/Call bar. */
+@media(max-width:800px){html{scroll-padding-bottom:96px}}
+/* Readable count on the selected Citizen Tools tab. */
+html .portals-v2 .tp-chips button.active .pt-n{background:rgba(0,0,0,.28)}
