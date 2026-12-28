@@ -221,3 +221,5 @@ body:has(.home) .ft{padding-inline:max(20px,calc((100% - 1280px)/2))}
 /* Small phones: let the contact card shrink so the Urdu page is not wider than the screen */
 .fc-grid>*{min-width:0}
 .fc-contact .btn{flex-wrap:wrap;max-width:100%}
+/* Phones: taller service links, easier to tap */
+@media(max-width:800px){.home .home-category li{margin:0}.home .home-category li a{display:flex;align-items:center;min-height:40px}}
