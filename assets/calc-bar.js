@@ -5,11 +5,14 @@
   if (window.self !== window.top) return;
 
   const PLAIN = 'https://wa.me/923455583530';
+  const T = document.documentElement.lang === 'ur'
+    ? { plain: 'واٹس ایپ کریں', ready: 'اندازہ واٹس ایپ پر بھیجیں', call: 'کال کریں' }
+    : { plain: 'WhatsApp us', ready: 'Send estimate on WhatsApp', call: 'Call' };
   const bar = document.createElement('div');
   bar.className = 'calc-bar';
   bar.innerHTML =
-    '<a class="calc-bar-wa" href="' + PLAIN + '" target="_blank" rel="noopener noreferrer">WhatsApp us</a>' +
-    '<a class="calc-bar-call" href="tel:+923455583530">Call</a>';
+    '<a class="calc-bar-wa" href="' + PLAIN + '" target="_blank" rel="noopener noreferrer">' + T.plain + '</a>' +
+    '<a class="calc-bar-call" href="tel:+923455583530">' + T.call + '</a>';
   document.body.appendChild(bar);
 
   const wa = bar.firstChild;
@@ -19,7 +22,7 @@
   const sync = () => {
     const ready = buttons.find(b => b.getClientRects().length && b.href.includes('text='));
     const href = ready ? ready.href : PLAIN;
-    const label = ready ? 'Send estimate on WhatsApp' : 'WhatsApp us';
+    const label = ready ? T.ready : T.plain;
     if (wa.getAttribute('href') !== href) wa.setAttribute('href', href);
     if (wa.textContent !== label) wa.textContent = label;
   };

@@ -7,4 +7,5 @@
   .calc-bar .calc-bar-call{flex:1;color:#0e7c66;background:#fff}
   .calc-bar.is-away{visibility:hidden;pointer-events:none}
 }
+html[lang="ur"] .calc-bar a{font-family:'Noto Sans Arabic',system-ui,sans-serif;font-weight:700}
 @media print{.calc-bar{display:none!important}}
