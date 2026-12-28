@@ -14,3 +14,10 @@ html body .grand-total-banner{display:block}
 html body .grand-total-banner>div:first-child>span:first-child{font-size:12px!important}
 html body #sumGrandSubtitle{font-size:12px!important;line-height:1.6}
 html body .grand-total-banner .grand-amount{display:block;margin-top:8px;font-size:30px;line-height:1.2}
+/* Keyboard users: keep the focused item above the bottom bar. */
+@media(max-width:800px){html{scroll-padding-bottom:96px}}
+/* Slightly darker expiry-date hint (the selected date keeps its own colour). */
+#expiryDisplayText[style*="64748b"],#expiryDisplayText[style*="100, 116, 139"]{color:#475569!important}
+/* "Skip to content" link: shown only when reached with the keyboard. */
+.dm-skip{position:absolute;left:12px;top:-100px;z-index:100;padding:10px 16px;border-radius:0 0 10px 10px;background:#0a3f35;color:#fff;font-weight:800}
+.dm-skip:focus{top:0}
