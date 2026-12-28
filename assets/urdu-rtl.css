@@ -225,3 +225,6 @@ html[lang="ur"] summary bdi[dir="ltr"],html[lang="ur"] h2 bdi[dir="ltr"],html[la
 
 /* Phones: keep the top line in the preloaded regular weight so it does not re-wrap when the bold font arrives */
 @media(max-width:800px){html[lang="ur"] .ur-top b{font-weight:400}}
+
+/* Links inside the dark booking box need a light colour to be readable. */
+html[lang="ur"] .card.book p a:not(.btn){color:#bfe8d8}
