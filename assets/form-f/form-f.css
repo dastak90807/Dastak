@@ -46,3 +46,6 @@
   #ff-print{display:block!important}
   #ff-print .ff-sheet{width:210mm;height:296.5mm;aspect-ratio:auto;box-shadow:none;overflow:hidden}
 }
+
+.fft .ff-note{margin:18px 0 0;padding:10px 14px;border:1px solid var(--bd);border-radius:10px;background:#fff;font-size:14px;line-height:1.7}
+.fft .ff-nw{white-space:nowrap}

@@ -18,6 +18,7 @@ import os
 import re
 import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from sync_schema import apply as sync_schema  # noqa: E402
 from form_b_link import strip as form_b_strip  # noqa: E402
 from form_f_link import pair as form_f_pair  # noqa: E402
 
@@ -2698,7 +2699,7 @@ def main(out_root=None):
         out_dir = os.path.join(out_root or ROOT, "ur", p["path"].strip("/"))
         os.makedirs(out_dir, exist_ok=True)
         with open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8") as f:
-            f.write(form_f_link(form_b_link(fix_bidi(page(p)), "ur", p["path"]), "ur", p["path"]))
+            f.write(sync_schema(form_f_link(form_b_link(fix_bidi(page(p)), "ur", p["path"]), "ur", p["path"])))
     print(f"Built {len(PAGES)} Urdu pages")
 
 
