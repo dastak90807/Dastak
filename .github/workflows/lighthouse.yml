@@ -1,0 +1,58 @@
+name: Lighthouse check
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lighthouse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out the site
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install Lighthouse CI
+        run: npm install --global --ignore-scripts @lhci/cli@0.18.0
+
+      # Reports stay in GitHub. The "lhci upload" step is deliberately not used.
+      - name: Test pages (warning only)
+        run: |
+          lhci collect --config=.github/lighthouserc.json
+          lhci assert --config=.github/lighthouserc.json
+
+      - name: Show scores
+        if: always()
+        run: |
+          python3 -I - <<'PY' | tee -a "$GITHUB_STEP_SUMMARY"
+          import collections, glob, json, statistics
+          pages = collections.defaultdict(list)
+          for name in glob.glob(".lighthouseci/lhr-*.json"):
+              with open(name, encoding="utf-8") as handle:
+                  report = json.load(handle)
+              pages[report["requestedUrl"]].append(report["categories"])
+          print("| Page | Performance | Accessibility | Best practices | SEO |")
+          print("|---|---|---|---|---|")
+          for url, runs in sorted(pages.items()):
+              scores = [round(statistics.median(r[k]["score"] or 0 for r in runs) * 100)
+                        for k in ("performance", "accessibility", "best-practices", "seo")]
+              print("| /" + url.split("/", 3)[3] + " | " + " | ".join(map(str, scores)) + " |")
+          PY
+
+      - name: Save reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse-reports
+          path: .lighthouseci/
+          include-hidden-files: true
+          retention-days: 14
