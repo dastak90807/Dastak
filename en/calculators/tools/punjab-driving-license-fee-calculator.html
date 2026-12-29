@@ -1495,6 +1495,12 @@
             <option value="4">4 Years</option>
             <option value="5">5 Years</option>
           </select>
+          <script>
+            /* Remember an early tap until the calculator script below is ready. */
+            window.__dlTaps = [];
+            window.setValidityFromPill = function (yr) { window.__dlTaps.push(["setValidityFromPill", yr]); };
+            window.openCalendarModal = function () { window.__dlTaps.push(["openCalendarModal"]); };
+          </script>
           <div id="validityQuickPills" class="pills-grid-5" role="group" aria-labelledby="validityLabel">
             <button type="button" data-yr="1" onclick="setValidityFromPill('1')" class="year-pill-btn" aria-label="1 Year validity">1 Yr</button>
             <button type="button" data-yr="2" onclick="setValidityFromPill('2')" class="year-pill-btn" aria-label="2 Years validity">2 Yrs</button>
@@ -3498,6 +3504,9 @@
           });
         }
         setInterval(verifyBrandIntegrity, 5000);
+
+        // Run any tap made before the script was ready
+        (_w.__dlTaps || []).splice(0).forEach(function (t) { _w[t[0]](t[1]); });
       }
 
       if (_d.readyState === "loading") {
