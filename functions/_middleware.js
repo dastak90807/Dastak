@@ -2,7 +2,19 @@
 // and the shared header (assets/header-en.html / header-ur.html, generated from shared-header.js) on pages that
 // draw it with shared-header.js and have no header yet. If anything fails, the page is served as before
 // (shared-header.js still draws the header in the browser).
+// Repository files that are not part of the website (notes for coding tools, build scripts, workflow files).
+const INTERNAL = /^\/+(agents\.md|claude\.md|readme\.md|\.gitignore|scripts(\/|$)|\.github(\/|$))/i;
+
 export async function onRequest(context) {
+  let path = new URL(context.request.url).pathname;
+  try { path = decodeURIComponent(path); } catch (e) {}
+  if (INTERNAL.test(path)) {
+    const page = await context.env.ASSETS.fetch(new URL("/404", context.request.url)).catch(() => null);
+    return new Response(page && page.ok ? page.body : "Not found", {
+      status: 404,
+      headers: { "Content-Type": page && page.ok ? "text/html; charset=utf-8" : "text/plain; charset=utf-8", "X-Robots-Tag": "noindex", "X-Content-Type-Options": "nosniff" },
+    });
+  }
   const response = await context.next();
   const type = response.headers.get("content-type") || "";
   if (!type.includes("text/html")) return response;
