@@ -250,7 +250,7 @@ def page(p):
 <p class="disc">{DISCLAIMER}</p></section></main>'''}
 {FOOTER}
 <aside aria-label="فوری رابطہ"><a class="wafloat btn g" href="{WA}">واٹس ایپ</a><div class="bar"><a class="btn g" href="{WA}">واٹس ایپ</a><a class="btn y" href="tel:+923455583530">کال کریں</a></div></aside>
-<script src="/assets/app.js?v=4" defer></script><a class="back-to-top" href="#top" aria-label="اوپر جائیں" title="اوپر جائیں">↑</a><script src="/assets/site-update.js?v=20261122-ui" defer></script><script src="/assets/site-polish.js?v=4" defer></script><script src="/assets/chatbot.js?v=5" defer></script>{"".join(f'<script src="{j}" defer></script>' for j in p.get("js", []))}</body></html>
+<script src="/assets/app.js?v=4" defer></script><a class="back-to-top" href="#top" aria-label="اوپر جائیں" title="اوپر جائیں">↑</a><script src="/assets/site-update.js?v=20261229" defer></script><script src="/assets/site-polish.js?v=4" defer></script><script src="/assets/chatbot.js?v=6" defer></script>{"".join(f'<script src="{j}" defer></script>' for j in p.get("js", []))}</body></html>
 '''
 
 

@@ -1394,7 +1394,7 @@
 </script>
 <link rel="stylesheet" href="/assets/calc-footer.css?v=20261205c">
 <link rel="stylesheet" href="/assets/calculator-ur.css?v=3">
-<script src="/assets/calculator-ur.js?v=2" defer></script>
+<script src="/assets/calculator-ur.js?v=3" defer></script>
 </head>
 <body>
   <noscript>
@@ -1512,6 +1512,7 @@
           </label>
           <select id="modelYear" onchange="calculateBikeFees()" class="form-select" aria-label="موٹر سائیکل کا ماڈل سال">
             <option value="" selected>-- ماڈل سال منتخب کریں --</option>
+            <option value="2027">2027 ماڈل</option>
             <option value="2026">2026 ماڈل</option>
             <option value="2025">2025 ماڈل</option>
             <option value="2024">2024 ماڈل</option>
@@ -1529,8 +1530,8 @@
 
         <div id="customInvoiceWrapper" class="hidden">
           <label for="customInvoicePrice" class="field-label"> 4. انوائس قیمت (PKR) — 2% حساب (150cc سے اوپر ضروری) </label>
-          <input type="number" inputmode="numeric" id="customInvoicePrice" aria-label="2 فیصد حساب کے لیے انوائس قیمت PKR میں، اختیاری" min="0" step="1000" oninput="calculateBikeFees()" aria-describedby="invoiceHelp" placeholder="عام کیٹیگری ریٹ کے لیے خالی چھوڑ دیں" class="form-input" />
-          <p id="invoiceWarn" class="field-warn hidden" role="alert">انوائس کی رقم بہت زیادہ لگ رہی ہے — اس کی جگہ عام کیٹیگری فیس استعمال ہو رہی ہے۔</p>
+          <input type="number" inputmode="numeric" id="customInvoicePrice" aria-label="2 فیصد حساب کے لیے انوائس قیمت PKR میں" min="0" step="1000" oninput="calculateBikeFees()" aria-describedby="invoiceHelp" placeholder="انوائس کی قیمت لکھیں" class="form-input" />
+          <p id="invoiceWarn" class="field-warn hidden" role="alert">انوائس کی رقم بہت زیادہ لگ رہی ہے — براہِ کرم دوبارہ چیک کریں۔</p>
           <p id="invoiceHelp" class="field-help">150cc سے زیادہ موٹر سائیکل کی رجسٹریشن فیس شوروم انوائس قیمت کا 2% ہے۔ درست رقم کے لیے انوائس قیمت لکھیں۔</p>
         </div>
 
@@ -1564,6 +1565,7 @@
       <p lang="ur" dir="rtl" class="urdu-text" style="font-size:14px; color:#146336; font-weight:600; margin-top:10px;">
         تخمینی فیس معلوم کرنے کے لیے اوپر دیے گئے خانوں میں سروس، انجن پاور اور ماڈل سال منتخب کریں۔
       </p>
+      <p id="needInvoiceMsg" class="field-warn hidden" role="status">فیس دیکھنے کے لیے انوائس کی قیمت لکھیں۔</p>
     </div>
 
     <!-- 4. RESULTS CONTAINER -->
@@ -1803,7 +1805,7 @@
       <nav class="dl-guide-crumbs" aria-label="بریڈ کرمب">
         <a href="/ur/">ہوم</a> <span aria-hidden="true">‹</span> <a href="/ur/calculators/">فیس کیلکولیٹر</a> <span aria-hidden="true">‹</span> <span>موٹر سائیکل رجسٹریشن اور ٹرانسفر کیلکولیٹر</span>
       </nav>
-      <p class="dl-updated">آخری اپ ڈیٹ: <time datetime="2026-12-05">5 دسمبر 2026</time></p>
+      <p class="dl-updated">آخری اپ ڈیٹ: <time datetime="2026-12-29">29 دسمبر 2026</time></p>
 
       <h2 id="bikeFeeGuideHowTitle">موٹر سائیکل رجسٹریشن اور ٹرانسفر فیس کا حساب کیسے لگتا ہے؟</h2>
       <p class="dl-answer">پنجاب میں موٹر سائیکل کی فیس اس بات پر منحصر ہے کہ آپ نئی بائیک رجسٹر کروا رہے ہیں یا موجودہ بائیک ٹرانسفر کر رہے ہیں، اور ساتھ انجن کی گنجائش اور ماڈل سال پر بھی۔ کیلکولیٹر سرکاری چارجز جمع کر کے ایک تخمینہ دیتا ہے۔ حتمی رقم مریم کی دستک سسٹم کے بنائے گئے PSID پر آتی ہے۔</p>
@@ -1964,10 +1966,10 @@
         "YWJlbCI6IkVsZWN0cmljIE1vdG9yY3ljbGUgKEVWIEJpa2UgLSBUb2tlbiBFeGVt",
         "cHQpIiwicmVnRmVlIjoxMDAwLCJ0cmFuc2ZlckZlZSI6OTEwLCJzbWFydENhcmQi",
         "OjEzMDAsInBsYXRlRmVlIjoxMDAwLCJldkV4ZW1wdCI6dHJ1ZX19LCJ0b2tlbkJ5",
-        "WWVhciI6eyIyMDI2IjoxNTAwLCIyMDI1IjoxNTAwLCIyMDI0IjoxMzUwLCIyMDIz",
-        "IjoxMjAwLCIyMDIyIjoxMDUwLCIyMDIxIjo5MDAsIjIwMjAiOjc1MCwiMjAxOSI6",
-        "NjAwLCIyMDE4Ijo0NTAsIjIwMTciOjMwMCwiMjAxNiI6MTUwLCJwcmVfMjAxNiI6",
-        "MH0sImRhc3Rha0ZlZSI6OTUwfQ=="
+        "WWVhciI6eyIyMDI3IjoxNTAwLCIyMDI2IjoxNTAwLCIyMDI1IjoxNTAwLCIyMDI0",
+        "IjoxMzUwLCIyMDIzIjoxMjAwLCIyMDIyIjoxMDUwLCIyMDIxIjo5MDAsIjIwMjAi",
+        "Ojc1MCwiMjAxOSI6NjAwLCIyMDE4Ijo0NTAsIjIwMTciOjMwMCwiMjAxNiI6MTUw",
+        "LCJwcmVfMjAxNiI6MH0sImRhc3Rha0ZlZSI6OTUwfQ=="
       ].join("");
       const _SIG_TOKENS = [
         "OTA4MDc=",
@@ -1985,7 +1987,7 @@
       const EV_REG_DISCOUNT_RATE   = 0.95;  // electric vehicles: 95% of the registration fee is exempted (new registration)
       const LATE_REG_FINE          = 500;   // registration after 30 days of invoice
       const INVOICE_REG_RATE       = 0.02;  // motorcycles above 150cc: registration fee is 2% of invoice value
-      const MAX_INVOICE_PKR        = 5000000; // sanity cap on the invoice field
+      const MAX_INVOICE_PKR        = 200000000; // sanity cap on the invoice field
 
       const exciseData = Object.freeze((function() {
         try {
@@ -1996,6 +1998,7 @@
       })());
 
       const MODEL_COMPARISON_LIST = [
+        { key: "2027", label: "2027 Model" },
         { key: "2026", label: "2026 Model" },
         { key: "2025", label: "2025 Model" },
         { key: "2024", label: "2024 Model" },
@@ -2159,7 +2162,7 @@
           customInvWrapper.classList.toggle("hidden", !(catNow && catNow.invoiceRate));
           delayWrapper.classList.remove("hidden");
           taxWrapper.classList.remove("hidden");
-          if (!modelSelect.value) modelSelect.value = "2026";
+          if (!modelSelect.value) modelSelect.value = new Date().getFullYear() >= 2027 ? "2027" : "2026";
         } else {
           customInvWrapper.classList.add("hidden");
           delayWrapper.classList.add("hidden");
@@ -2514,7 +2517,11 @@
         const resultsBox = $("resultsContainer");
         const cat = exciseData && exciseData.cats ? exciseData.cats[catKey] : null;
 
-        if (!mode || !catKey || !modelYr || !cat) {
+        // Above 150cc the registration fee is 2% of the invoice: no total without a price
+        const needsInvoice = mode === "registration" && Boolean(cat && cat.invoiceRate) && !(customInvoiceVal > 0);
+        $("needInvoiceMsg").classList.toggle("hidden", !(needsInvoice && Boolean(modelYr)));
+
+        if (!mode || !catKey || !modelYr || !cat || needsInvoice) {
           blankCard.classList.remove("hidden");
           resultsBox.classList.add("hidden");
           latestShareSummaryText = "";

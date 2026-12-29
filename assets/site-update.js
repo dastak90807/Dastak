@@ -117,7 +117,7 @@
       const title = document.createElement('strong'); title.textContent = item.title;
       const detail = document.createElement('small'); detail.textContent = item.type;
       link.append(title, detail); results.append(link);
-      link.addEventListener('click', () => { if (typeof window.gtag === 'function') window.gtag('event','site_search',{search_term:input.value.trim()}); });
+      link.addEventListener('click', () => { if (typeof window.gtag === 'function') window.gtag('event','site_search',{search_term:input.value.trim().replace(/\d(?:[\s-]*\d){4,}/g,'[number]')}); });
     });
   };
   const run = async () => {
