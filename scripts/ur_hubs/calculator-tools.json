@@ -1,4 +1,7 @@
 {
+"Enter the invoice price to see your fee.": "فیس دیکھنے کے لیے انوائس کی قیمت لکھیں۔",
+"Invoice amount looks too high — please check it.": "انوائس کی رقم بہت زیادہ لگ رہی ہے — براہِ کرم دوبارہ چیک کریں۔",
+"Enter invoice price": "انوائس کی قیمت لکھیں",
 "# & Older (#+ Yrs)": "# اور پرانا (#+ سال)",
 "# & Older (#+ Yrs): total Rs. #": "# اور پرانا (#+ سال): کل Rs. #",
 "# April # (today)": "# اپریل # (آج)",
@@ -149,6 +152,8 @@
 "EV Bike Schedule": "EV بائیک شیڈول",
 "EV Bike Schedule:": "EV بائیک شیڈول:",
 "EXCISE #": "ایکسائز #",
+"EXCISE #-#": "ایکسائز #-#",
+"#-# Schedule": "#-# شیڈول",
 "Electric Motorcycle (EV Bike — Token Exempt)": "الیکٹرک موٹر سائیکل (EV بائیک — ٹوکن سے استثنیٰ)",
 "Engine Capacity": "انجن کی طاقت",
 "Engine Capacity (CC)": "انجن کی طاقت (CC)",

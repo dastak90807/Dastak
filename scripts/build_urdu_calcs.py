@@ -35,7 +35,7 @@ from sync_schema import apply as sync_schema  # noqa: E402
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = "https://www.dastak90807.com"
 DICT_FILE = os.path.join(ROOT, "scripts", "ur_hubs", "calculator-tools.json")
-JS_VER = "2"
+JS_VER = "3"
 CSS_VER = "3"
 EXACT_FILE = os.path.join(ROOT, "scripts", "ur_hubs", "calculator-exact.json")
 
@@ -52,7 +52,7 @@ PAGES = {
         crumb="ڈرائیونگ لائسنس فیس کیلکولیٹر",
     ),
     "punjab-car-token-tax-transfer-fee-calculator": dict(
-        title="پنجاب کار ٹوکن ٹیکس اور ٹرانسفر فیس کیلکولیٹر 2026",
+        title="پنجاب کار ٹوکن ٹیکس اور ٹرانسفر فیس کیلکولیٹر 2026-27",
         desc="پنجاب میں کار کا ٹوکن ٹیکس، فائلر/نان فائلر ٹیکس اور ملکیت کی منتقلی کی تخمینی فیس معلوم کریں۔ PDF رسید کے ساتھ مفت کیلکولیٹر، دستک گوجرخان۔",
         name="پنجاب کار ٹوکن ٹیکس اور ٹرانسفر فیس کیلکولیٹر",
         app_desc="پنجاب میں کار اور جیپ کے سالانہ اور لائف ٹائم ٹوکن ٹیکس (فائلر/نان فائلر) اور ملکیت کی منتقلی کی تخمینی فیس کا مفت آن لائن کیلکولیٹر۔ یہ صرف اندازہ ہے؛ حتمی سرکاری چالان (PSID) سرکاری سسٹم بناتا ہے۔",
