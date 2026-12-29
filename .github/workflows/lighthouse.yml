@@ -30,6 +30,24 @@ jobs:
           lhci collect --config=.github/lighthouserc.json
           lhci assert --config=.github/lighthouserc.json
 
+      - name: Show scores
+        if: always()
+        run: |
+          python3 -I - <<'PY' | tee -a "$GITHUB_STEP_SUMMARY"
+          import collections, glob, json, statistics
+          pages = collections.defaultdict(list)
+          for name in glob.glob(".lighthouseci/lhr-*.json"):
+              with open(name, encoding="utf-8") as handle:
+                  report = json.load(handle)
+              pages[report["requestedUrl"]].append(report["categories"])
+          print("| Page | Performance | Accessibility | Best practices | SEO |")
+          print("|---|---|---|---|---|")
+          for url, runs in sorted(pages.items()):
+              scores = [round(statistics.median(r[k]["score"] or 0 for r in runs) * 100)
+                        for k in ("performance", "accessibility", "best-practices", "seo")]
+              print("| /" + url.split("/", 3)[3] + " | " + " | ".join(map(str, scores)) + " |")
+          PY
+
       - name: Save reports
         if: always()
         uses: actions/upload-artifact@v4
