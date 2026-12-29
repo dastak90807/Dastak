@@ -1,0 +1,33 @@
+name: Check internal links
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out the site
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Check internal links (warning only)
+        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
+        with:
+          # --offline checks only files in this repository; no outside sites are contacted.
+          args: >-
+            --offline
+            --no-progress
+            --root-dir "$PWD"
+            --remap "https://www.dastak90807.com file://$PWD"
+            --fallback-extensions html
+            --index-files index.html
+            'en/**/*.html'
+            'ur/**/*.html'
+          fail: false
