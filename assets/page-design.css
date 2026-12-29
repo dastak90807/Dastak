@@ -70,3 +70,7 @@
  .downloads-page .form-card:hover::after{opacity:.95}
 }
 @media (prefers-reduced-motion:reduce){.downloads-page .form-card,.downloads-page .form-card::before,.downloads-page .form-card::after{transition:none}}
+
+/* Guide breadcrumbs match the service pages */
+.guide-article .page-intro .crumb{display:block;margin:0 0 20px;line-height:1.7;color:#51665c}
+.guide-article .page-intro .crumb a{color:#0e7c66;font-size:inherit;font-weight:400;padding:0;text-decoration:none}
