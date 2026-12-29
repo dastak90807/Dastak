@@ -1,0 +1,40 @@
+name: Lighthouse check
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lighthouse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out the site
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install Lighthouse CI
+        run: npm install --global --ignore-scripts @lhci/cli@0.18.0
+
+      # Reports stay in GitHub. The "lhci upload" step is deliberately not used.
+      - name: Test pages (warning only)
+        run: |
+          lhci collect --config=.github/lighthouserc.json
+          lhci assert --config=.github/lighthouserc.json
+
+      - name: Save reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse-reports
+          path: .lighthouseci/
+          include-hidden-files: true
+          retention-days: 14
