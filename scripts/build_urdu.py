@@ -2700,6 +2700,17 @@ for _p in PAGES:
         _p["css"] = list(_p.get("css", [])) + ["/assets/guide-video.css?v=1"]
 
 
+_FC_VIDEO = '<section id="guide-video" class="service-module"><h2>ویڈیو: دستک میں فیسیلیٹیٹر کوڈ کہاں لکھیں؟</h2><p class="answer-block">پنجاب میں مریم کی دستک ایپ میں فیسیلیٹیٹر کوڈ درج کرنے کے لیے اپنی سروس منتخب کریں، ڈور اسٹیپ ڈیلیوری دبائیں، تفصیل، تاریخ، وقت اور پتا درج کریں، پھر Optional لکھے ہوئے خانے میں کوڈ لکھ کر درخواست جمع کریں۔ یہ مختصر اردو ویڈیو یہی ترتیب دکھاتی ہے۔</p><figure class="guide-video"><button type="button" class="guide-video-play" data-video="RTOI4w_A2jg" aria-label="ویڈیو چلائیں: فیسیلیٹیٹر کوڈ کہاں لکھیں"><img src="/assets/facilitator-code-punjab-video-dastak-90807-thumb.webp" width="640" height="360" loading="lazy" decoding="async" alt=""><span class="gv-icon" aria-hidden="true"></span></button><figcaption>فیسیلیٹیٹر کوڈ پر ہماری مختصر ویڈیو دیکھیں۔ <a href="https://www.youtube.com/shorts/RTOI4w_A2jg" target="_blank" rel="noopener">یوٹیوب پر دیکھیں</a></figcaption></figure><div class="guide-video-notes"><ol><li>دستک ایپ کھولیں اور اپنی سروس منتخب کریں۔</li><li>ڈور اسٹیپ ڈیلیوری دبائیں۔</li><li>اپنی تفصیل اور پتا درج کریں۔</li><li>کوڈ والے خانے میں فیسیلیٹیٹر کوڈ لکھیں اور درخواست جمع کریں۔</li><li>اس راستے میں کچھ اپ لوڈ نہیں کرنا؛ باقی کام فیسیلیٹیٹر کرتا ہے۔</li></ol></div></section><script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "دستک میں فیسیلیٹیٹر کوڈ کہاں لکھیں؟", "description": "پنجاب میں مریم کی دستک ایپ میں فیسیلیٹیٹر کوڈ کہاں لکھنا ہے، اس پر دستک آن لائن ڈاکومنٹ فیسیلیٹیشن کی مختصر اردو ویڈیو۔", "thumbnailUrl": "https://www.dastak\\u00390807.com/assets/facilitator-code-punjab-video-dastak-\\u00390807-thumb.webp", "uploadDate": "2026-12-31T09:00:00+05:00", "duration": "PT43S", "embedUrl": "https://www.youtube-nocookie.com/embed/RTOI4w_A2jg", "inLanguage": "ur"}</script>'
+for _p in PAGES:
+    if _p["path"] == _FC[3:]:
+        _k = '<nav class="guide-contents'
+        _a = '<li><a href="#s1">'
+        if _p["body"].count(_k) != 1 or _p["body"].count(_a) != 1:
+            raise SystemExit("[build_urdu] facilitator code video: anchor not found")
+        _p["body"] = _p["body"].replace(_k, _FC_VIDEO + _k, 1).replace(_a, '<li><a href="#guide-video">ویڈیو: دستک میں فیسیلیٹیٹر کوڈ کہاں لکھیں؟</a></li>' + _a, 1) + '<script src="/assets/guide-video.js?v=1" defer></script>'
+        _p["css"] = list(_p.get("css", [])) + ["/assets/guide-video.css?v=1"]
+
+
 for _p in PAGES:
     if _p["path"] in ("/services/", "/guides/", "/calculators/", "/contact/") or _p["path"] in PHASE2_SERVICES or _p["path"] in PHASE4_PAGES or _p["path"] in PHASE5_PAGES:
         _h = _hub_convert(_p["path"].strip("/"))
