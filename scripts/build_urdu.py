@@ -1412,8 +1412,8 @@ PAGES.append(dict(
     ]))
 
 _LL = "/ur/guides/learner-license-punjab-online/"
-_LL_IMG = "/assets/learner-license-punjab-online-dastak-90807"
-_LL_HERO_ALT = "لرنر لائسنس پنجاب آن لائن 2026 کا بینر، گاڑی میں L لرنر نشان کے ساتھ نوجوان ڈرائیور، دستک آن لائن ڈاکومنٹ فیسیلیٹیشن (رجسٹرڈ فیسیلیٹیٹر کوڈ 90807)، پنجاب، پاکستان"
+_LL_IMG = "/assets/learner-license-punjab-online-dastak-90807-v2"
+_LL_HERO_ALT = "لرنر لائسنس پنجاب آن لائن کا بینر، گاڑی میں L لرنر نشان کے ساتھ نوجوان ڈرائیور، دستک آن لائن ڈاکومنٹ فیسیلیٹیشن (رجسٹرڈ فیسیلیٹیٹر کوڈ 90807)، پنجاب، پاکستان"
 _LL_X = 'target="_blank" rel="noopener noreferrer"'
 _LL_CALC = "/ur/calculators/tools/punjab-driving-license-fee-calculator"
 _LL_WA = "https://wa.me/923455583530?text=Assalam%20o%20Alaikum.%20Mujhe%20Punjab%20learner%20license%20banwana%20hai."
@@ -1436,7 +1436,7 @@ PAGES.append(dict(
     title="لرنر لائسنس پنجاب آن لائن: طریقہ، ٹیسٹ اور مدت",
     desc="پنجاب میں لرنر لائسنس آن لائن کیسے بنوائیں: دستاویزات، عمر، 180 دن کی مدت، 42 دن کا اصول اور ڈرائیونگ ٹیسٹ کی تیاری۔ مفت اردو گائیڈ 2027۔",
     h1="لرنر لائسنس پنجاب: آن لائن اپلائی کا طریقہ، ٹیسٹ اور مدت", eyebrow='<p class="eyebrow">ڈرائیونگ لائسنس گائیڈ</p>',
-    og=_LL_IMG + "-og.jpg?v=1", og_alt=_LL_HERO_ALT,
+    og=_LL_IMG + "-og.jpg", og_alt=_LL_HERO_ALT,
     crumbs=[("گائیڈز", "/ur/guides/"), ("لرنر لائسنس پنجاب", _LL)],
     body=_ll_top(guide_body(
         "پنجاب میں ہر نئے ڈرائیور کو سب سے پہلے لرنر لائسنس چاہیے۔ سرکاری دستک ایپ یا لائسنسنگ سینٹر سے شناختی کارڈ، سفید پس منظر والی تصویر اور 50 سال یا اس سے زیادہ عمر یا کمرشل لائسنس پر میڈیکل سرٹیفکیٹ کے ساتھ اپلائی کریں۔ یہ 180 دن کارآمد رہتا ہے؛ ٹیسٹ سے پہلے اسے کم از کم 42 دن رکھنا ضروری ہے۔",
