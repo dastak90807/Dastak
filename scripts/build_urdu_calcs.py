@@ -41,8 +41,8 @@ EXACT_FILE = os.path.join(ROOT, "scripts", "ur_hubs", "calculator-exact.json")
 
 PAGES = {
     "punjab-driving-license-fee-calculator": dict(
-        title="پنجاب ڈرائیونگ لائسنس فیس کیلکولیٹر 2026 | LTV، بائیک، HTV",
-        desc="پنجاب میں 2026 کی ڈرائیونگ اور ٹریفک لائسنس فیس معلوم کریں: کار، LTV، موٹر سائیکل، HTV، نیا لائسنس، 1 سے 5 سال تجدید، ڈپلیکیٹ اور IDP تجدید، جرمانے سمیت۔",
+        title="پنجاب ڈرائیونگ لائسنس فیس کیلکولیٹر 2027 | LTV، بائیک، HTV",
+        desc="پنجاب میں 2027 کی ڈرائیونگ اور ٹریفک لائسنس فیس معلوم کریں: کار، LTV، موٹر سائیکل، HTV، نیا لائسنس، 1 سے 5 سال تجدید، ڈپلیکیٹ اور IDP تجدید، جرمانے سمیت۔",
         name="پنجاب ڈرائیونگ لائسنس فیس کیلکولیٹر (DLIMS 2.0)",
         guide="calc-dl-guide-ur.html",
         answer="calc-dl-answer-ur.html",
