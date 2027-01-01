@@ -2322,7 +2322,7 @@ PAGES.append(dict(
     title="پرائیویسی پالیسی | دستک 90807",
     desc="دستک 90807 آپ کی دستاویزات اور رابطے کی معلومات کیسے استعمال کرتا ہے، انہیں کب تک رکھتا ہے، اور یہ ویب سائٹ کون سے اینالیٹکس ٹولز اور کوکیز استعمال کرتی ہے۔",
     h1="پرائیویسی پالیسی", og="/assets/punjab-document-services-online-gujar-khan-rawalpindi-dastak-90807-og.jpg?v=1",
-    crumbs=[("پرائیویسی پالیسی", "/ur/privacy/")], faqs=[], date="2026-11-29"))
+    crumbs=[("پرائیویسی پالیسی", "/ur/privacy/")], faqs=[], date="2027-01-02"))
 PHASE5_PAGES.append("/privacy/")
 PAGES.append(dict(
     path="/terms/", kind="page", en_title="Terms & Conditions",
