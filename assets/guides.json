@@ -7,6 +7,7 @@
   "vehicle": "<svg viewBox=\"0 0 24 24\" width=\"30\" height=\"30\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 11l2-5h10l2 5\"/><path d=\"M4 11h16a1 1 0 0 1 1 1v6H3v-6a1 1 0 0 1 1-1z\"/><path d=\"M6 18v2m12-2v2M6 14h2m8 0h2\"/></svg>"
  },
  "guides": [
+    {"slug": "how-to-pay-psid-punjab", "title": "How to Pay Punjab PSID Fee through Easypaisa or 1Bill", "summary": "Check the first digit: 4 is paid in the government payment section and 1 through 1Bill. Steps, common problems and proof of payment.", "category": "dastak", "date": "2027-01-02", "eyebrow": "NEW · FEE PAYMENT GUIDE", "thumb": "how-to-pay-psid-punjab-dastak-90807-thumb.webp?v=2", "thumb_w": 640, "thumb_h": 360, "thumb_alt": "How to pay a Punjab PSID fee through Easypaisa or 1Bill, guide by Dastak Online Document Facilitation, Punjab, Pakistan", "ur": {"eyebrow": "نئی · فیس ادائیگی گائیڈ", "title": "پنجاب PSID فیس ایزی پیسہ یا ون بل سے کیسے جمع کرائیں", "summary": "پہلا ہندسہ دیکھیں: 4 سرکاری ادائیگی کے حصے سے اور 1 ون بل سے۔ مراحل، عام مسائل اور ادائیگی کا ثبوت۔", "thumb_alt": "پنجاب PSID فیس ایزی پیسہ یا ون بل سے جمع کرانے کی گائیڈ، دستک آن لائن ڈاکومنٹ فیسیلیٹیشن، پنجاب، پاکستان"}},
   {
    "slug": "verify-police-character-certificate-punjab",
    "title": "Verify Police Character Certificate Online in Punjab (QR)",
