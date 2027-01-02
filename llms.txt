@@ -35,6 +35,7 @@ Doorstep facilitation in Gujar Khan, Rawalpindi, Kallar Syedan, Kahuta, Mandra, 
 - [Punjab Driving License Renewal from Abroad: Overseas Guide](https://www.dastak90807.com/en/guides/punjab-driving-license-renewal-from-abroad/): for overseas Pakistanis in the GCC, UK, Europe, North America and elsewhere; documents, Dastak app steps, PSID, e-license, card delivery to your chosen address in Pakistan; medical certificate if 50 or older or commercial licence (licences expired 5 years or more need an in-person centre visit); includes a short Urdu video: https://www.youtube.com/shorts/TYedUFxhU8w
 - [Punjab Driving License Renewal Online: Documents & Steps](https://www.dastak90807.com/en/guides/punjab-driving-license-renewal-online/)
 - [Punjab Token Tax 2026: Deadline, Penalty & How to Pay (Pakistan)](https://www.dastak90807.com/en/guides/punjab-token-tax-payment-and-penalty/)
+- [How to Pay Punjab PSID Fee through Easypaisa or 1Bill](https://www.dastak90807.com/en/guides/how-to-pay-psid-punjab/): How to pay a Punjab PSID fee in Easypaisa: which option to use for PSIDs starting with 4 or 1, what to check before paying, and common problems.
 - [Punjab Police Character Certificate Online: Apply Guide](https://www.dastak90807.com/en/guides/punjab-police-character-certificate-online/) Includes a short Urdu video: https://www.youtube.com/shorts/kY2V-vvt3PY
 - [Verify Police Character Certificate Online in Punjab (QR)](https://www.dastak90807.com/en/guides/verify-police-character-certificate-punjab/)
 - [How to Get a Domicile Certificate in Gujar Khan, Rawalpindi](https://www.dastak90807.com/en/guides/domicile-stamp-paper-gujar-khan-rawalpindi/)
@@ -131,6 +132,7 @@ Urdu pages mirror the English URLs under /ur/ (same slugs). Fees on Urdu pages f
 - [پنجاب ای لائسنس ڈاؤن لوڈ](https://www.dastak90807.com/ur/guides/punjab-e-license-download/): DLIMS سے ای ڈرائیونگ لائسنس ڈاؤن لوڈ کرنے کا طریقہ
 - [بیرون ملک سے پنجاب ڈرائیونگ لائسنس کی تجدید](https://www.dastak90807.com/ur/guides/punjab-driving-license-renewal-from-abroad/): اوورسیز پاکستانیوں کے لیے مکمل طریقہ
 - [پنجاب ٹوکن ٹیکس 2026: آخری تاریخ، جرمانہ اور ادائیگی](https://www.dastak90807.com/ur/guides/punjab-token-tax-payment-and-penalty/)
+- [پنجاب PSID فیس ایزی پیسہ یا ون بل سے کیسے جمع کرائیں](https://www.dastak90807.com/ur/guides/how-to-pay-psid-punjab/): پنجاب PSID فیس ایزی پیسہ سے جمع کرانے کا طریقہ: 4 یا 1 سے شروع ہونے والی PSID کا آپشن، ادائیگی سے پہلے کیا چیک کریں اور عام مسائل۔
 - [ڈومیسائل سرٹیفیکیٹ گوجرخان اور راولپنڈی میں کیسے بنوائیں؟](https://www.dastak90807.com/ur/guides/domicile-stamp-paper-gujar-khan-rawalpindi/)
 - [ڈرائیونگ لائسنس درخواست مسترد پنجاب: وجوہات اور حل](https://www.dastak90807.com/ur/guides/driving-license-application-rejected-punjab/): پنجاب میں لائسنس کی تجدید اور ڈپلیکیٹ کی درخواست رد ہونے کی عام وجوہات اور ان کا حل
 - [پنجاب ڈرائیونگ لائسنس ٹریکنگ آن لائن: DLIMS اور ڈیلیوری](https://www.dastak90807.com/ur/guides/how-to-track-driving-license-in-punjab/)
